@@ -39,5 +39,12 @@ impl Plugin for ComputeShaderMeshGeneratorPlugin {
 
     }
 
-
 }
+
+
+// レンダーワールド
+// 地形やボクセルなどでチャンク生成するのが本来の使用法
+#[derive(Resource, Default)]
+struct ChanksToProcess(Vec<AssetId<Mesh>>);
+
+// つづき
