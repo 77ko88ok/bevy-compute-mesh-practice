@@ -3,9 +3,9 @@ use bevy_compute_mesh_practice::*;
 // コンピュートシェーダーで満たされる空メッシュをハンドルする
 #[derive(Component, ExtractComponent, Clone)]
 #[extract_app(RenderApp)]
-strucet GenerateMesh(Hanndle<Mesh>);
+struct GenerateMesh(Handle<Mesh>);
 
-fn setup(
+pub fn setup(
 
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,

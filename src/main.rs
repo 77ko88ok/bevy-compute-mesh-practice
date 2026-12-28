@@ -11,6 +11,12 @@
 
 use bevy_compute_mesh_practice::*;
 
+mod world;
+use world::setup;
+
+// debug用
+use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
+
 // debug用
 #[cfg(feature = "debug")]
 use bevy::log::{
@@ -19,6 +25,7 @@ use bevy::log::{
 // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
 #[cfg(feature = "debug")]
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
+
 use bevy::camera::ClearColor;
 
 
@@ -46,10 +53,15 @@ fn main() {
     .add_plugins(WorldInspectorPlugin::default());
 
     #[cfg(not(feature = "debug"))]
-    app.add_plugins(DefaultPlugins);
+    app
+    .add_plugins(DefaultPlugins);
+
 
     // 本実装
     app
+    .add_plugins(DiagnosticsExplorerPlugin) // for bevy-diagnostic-explorer
+    .add_plugins(RemotePlugin::default()) // for bevy-inspector
+    .add_plugins(RemoteHttpPlugin::default()) //for bevy-inspector
     .add_plugins(
         (
             ComputeShaderMeshGeneratorPlugin,
