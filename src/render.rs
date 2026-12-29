@@ -1,7 +1,7 @@
 use bevy_compute_mesh_practice::*;
 
-pub use crate::world::GenerateMesh;
 use crate::SHADER_ASSET_PATH;
+
 
 // この例に必要なすべてのシステムとレンダーノードを整理するためのプラグイン
 
@@ -43,6 +43,10 @@ impl Plugin for ComputeShaderMeshGeneratorPlugin {
 
 }
 
+// コンピュートシェーダーで満たされる空メッシュをハンドルする
+#[derive(Component, ExtractComponent, Clone)]
+#[extract_app(RenderApp)]
+pub struct GenerateMesh(pub Handle<Mesh>);
 
 // レンダーワールド
 // 地形やボクセルなどでチャンク生成するのが本来の使用法
@@ -125,13 +129,14 @@ fn init_compute_pipeline(
 
     let shader = asset_server.load(SHADER_ASSET_PATH);
 
-    let pipeline = pipeline_cache.queue_compute_pipeline(
-        
-        ComputePassDescriptor {
+    let pipeline = pipeline_cache.queue_compute_pipeline(        
+        ComputePipelineDescriptor {
 
             label: Some("Mesh generation compute shader".into()),
 
             layout: vec![layout.clone()],
+
+            shader: shader.clone(),
 
             ..default()
 
@@ -161,11 +166,11 @@ struct DataRanges {
 fn compute_mesh(
 
     mut render_context: RenderContext,
-    chunk: Res<ChunksToProcess>,
+    chunks: Res<ChunksToProcess>,
     mesh_allocator: Res<MeshAllocator>,
     pipeline_cache: Res<PipelineCache>,
     pipeline: Res<ComputePipeline>,
-    render_queueL: Res<RenderQueue>
+    render_queue: Res<RenderQueue>
 
 ) {
     let Some(init_pipeline) = pipeline_cache.get_compute_pipeline(
@@ -174,7 +179,7 @@ fn compute_mesh(
         return;
     };
 
-    for mesh_id in &chinks.0 {
+    for mesh_id in &chunks.0 {
         
         info!(?mesh_id, "processing mesh");
 
@@ -196,11 +201,11 @@ fn compute_mesh(
 
         };
 
-        let mut uniform = UniformBuffer::from(first);
+        let mut uniforms = UniformBuffer::from(first);
 
         uniforms.write_buffer(
             render_context.render_device(),
-            render_queue,
+            &render_queue,
         );
         
         // 完全な Mesh_allocator スラブと、頂点バッファーとインデックス バッファーの最初のインデックス オフセットを渡します。
@@ -232,6 +237,8 @@ fn compute_mesh(
         pass.push_debug_group("compute_mesh");
 
         pass.set_bind_group(0, &bind_group, &[]);
+
+        pass.set_pipeline(init_pipeline);
 
         // ここでは 1,1,1 ワークグループのみをディスパッチしますが、実際のコンピューティング シェーダーはより多くのより大きなサイズのワークグループを活用します。
         pass.dispatch_workgroups(1, 1, 1);

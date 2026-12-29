@@ -12,11 +12,14 @@
 use bevy_compute_mesh_practice::*;
 
 mod world;
-use world::setup;
+use world::{
+    setup,
+};
 
 mod render;
 use render::{
     ComputeShaderMeshGeneratorPlugin,
+    GenerateMesh,
 };
 
 // debug用
