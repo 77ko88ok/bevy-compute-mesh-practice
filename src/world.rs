@@ -3,7 +3,7 @@ use bevy_compute_mesh_practice::*;
 // コンピュートシェーダーで満たされる空メッシュをハンドルする
 #[derive(Component, ExtractComponent, Clone)]
 #[extract_app(RenderApp)]
-struct GenerateMesh(Handle<Mesh>);
+pub struct GenerateMesh(Handle<Mesh>);
 
 pub fn setup(
 

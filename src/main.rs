@@ -14,6 +14,11 @@ use bevy_compute_mesh_practice::*;
 mod world;
 use world::setup;
 
+mod render;
+use render::{
+    ComputeShaderMeshGeneratorPlugin,
+};
+
 // debug用
 use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
 
@@ -59,7 +64,6 @@ fn main() {
 
     // 本実装
     app
-    .add_plugins(DiagnosticsExplorerPlugin) // for bevy-diagnostic-explorer
     .add_plugins(RemotePlugin::default()) // for bevy-inspector
     .add_plugins(RemoteHttpPlugin::default()) //for bevy-inspector
     .add_plugins(
