@@ -4,26 +4,11 @@ rustflags = ["-Z", "threads=8"]
 [unstable]
 codegen-backend = true
 
-[profile.dev]
-codegen-backend = "cranelift"
-# opt-level = 0
-# debug = "line-tables-only"
-# incremental = true
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"
 
-[profile.dev.package."*"]
-codegen-backend = "cranelift"
-# opt-level = 0
-# debug = "line-tables-only"
-# incremental = true
+# [profile.dev]
+# codegen-backend = "cranelift" # "cranelift"
 
-[profile.debug]
-codegen-backend = "llvm"
-# opt-level = 0
-# debug = "line-tables-only"
-# incremental = true
-
-[profile.debug.package."*"]
-codegen-backend = "llvm"
-# opt-level = 0
-# debug = "line-tables-only"
-# incremental = true
+# [profile.dev.package."*"]
+# codegen-backend = "cranelift" # "cranelift" #"llvm"

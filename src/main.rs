@@ -24,14 +24,9 @@ use render::{
 
 // debug用
 use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
-
-// debug用
-#[cfg(feature = "debug")]
 use bevy::log::{
     LogPlugin,
-};
-// expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
-#[cfg(feature = "debug")]
+}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
 use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
 
 use bevy::camera::ClearColor;
@@ -47,7 +42,6 @@ fn main() {
     let mut app = App::new();
 
     // debug用
-    #[cfg(feature = "debug")]
     app
     .add_plugins(
         DefaultPlugins.set(
@@ -59,11 +53,6 @@ fn main() {
     )
     .add_plugins(EguiPlugin::default())
     .add_plugins(WorldInspectorPlugin::default());
-
-    #[cfg(not(feature = "debug"))]
-    app
-    .add_plugins(DefaultPlugins);
-
 
     // 本実装
     app
