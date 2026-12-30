@@ -24,9 +24,9 @@ use render::{
 
 // debug用
 //use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
-//use bevy::log::{
-//    LogPlugin,
-//}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
+use bevy::log::{
+    LogPlugin,
+}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
 
 use bevy::camera::ClearColor;
 
@@ -51,14 +51,16 @@ fn main() {
     //    ),
     //);
 
-    app
-    .add_plugins(DefaultPlugins);
+    //app
+    //.add_plugins(DefaultPlugins);
     //app
     //.add_plugins(RemotePlugin::default()) // for bevy-inspector
     //.add_plugins(RemoteHttpPlugin::default()); //for bevy-inspector
 
-    
+    app.add_plugins(DefaultPlugins.build().disable::<LogPlugin>()); // disable LogPlugin so that you can pipe the output directly into `dot -Tsvg`
 
+    app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
+    
 
     // 本実装
     app
@@ -72,5 +74,8 @@ fn main() {
     .insert_resource(ClearColor(Color::BLACK))
     .add_systems(Startup, setup)
     .run();
+    
+    //bevy_mod_debugdump::print_schedule_graph(&mut app, Update);
+    //.run();
 
 }

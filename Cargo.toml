@@ -4,9 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = {version = "0.20" , default-features = false, features = ["3d", "ui", "bevy_remote"]} #, "dynamic_linking"]}
+bevy = {version = "0.20" , default-features = false, features = ["3d", "ui"]} #, "bevy_remote"]} #, "dynamic_linking"]}
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+bevy_mod_debugdump = "0.17.0"
 
 [profile.dev]
 opt-level = 1
@@ -20,13 +21,17 @@ debug = "line-tables-only"
 incremental = true
 codegen-units = 256
 
-[profile.debug]
+[profile.release]
 opt-level = 1
 debug = "line-tables-only"
 incremental = true
+codegen-units = 16 #default
+lto = "thin"
 
-[profile.debug.package."*"]
+[profile.release.package."*"]
 opt-level = 3
 debug = "line-tables-only"
 incremental = true
+codegen-units = 16 #default
+
 
