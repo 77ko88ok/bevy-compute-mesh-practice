@@ -7,8 +7,18 @@ codegen-backend = true
 [target.x86_64-pc-windows-msvc]
 linker = "rust-lld.exe"
 
-# [profile.dev]
-# codegen-backend = "cranelift" # "cranelift"
+[profile.dev]
+codegen-backend = "cranelift" # "cranelift"
 
-# [profile.dev.package."*"]
-# codegen-backend = "cranelift" # "cranelift" #"llvm"
+[profile.dev.package."*"]
+codegen-backend = "cranelift" # "cranelift" #"llvm"
+
+[profile.debug]
+codegen-backend = "llvm" # "cranelift"
+
+[profile.debug.package."*"]
+codegen-backend = "llvm" # "cranelift" #"llvm"
+
+# for cargo flamegraph
+#[profile.release]
+#debug = true

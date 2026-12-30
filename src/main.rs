@@ -23,11 +23,10 @@ use render::{
 };
 
 // debug用
-use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
-use bevy::log::{
-    LogPlugin,
-}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
-use bevy_inspector_egui::{bevy_egui::EguiPlugin, quick::WorldInspectorPlugin};
+//use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
+//use bevy::log::{
+//    LogPlugin,
+//}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
 
 use bevy::camera::ClearColor;
 
@@ -42,22 +41,27 @@ fn main() {
     let mut app = App::new();
 
     // debug用
+    //app
+    //.add_plugins(
+    //    DefaultPlugins.set(
+    //        LogPlugin {
+    //            filter: "wgpu=3, bevy_render=3, bevy_ecs=3".to_string(),
+    //            ..Default::default()
+    //        }
+    //    ),
+    //);
+
     app
-    .add_plugins(
-        DefaultPlugins.set(
-            LogPlugin {
-                filter: "wgpu=3, bevy_render=3, bevy_ecs=3".to_string(),
-                ..Default::default()
-            }
-        ),
-    )
-    .add_plugins(EguiPlugin::default())
-    .add_plugins(WorldInspectorPlugin::default());
+    .add_plugins(DefaultPlugins);
+    //app
+    //.add_plugins(RemotePlugin::default()) // for bevy-inspector
+    //.add_plugins(RemoteHttpPlugin::default()); //for bevy-inspector
+
+    
+
 
     // 本実装
     app
-    .add_plugins(RemotePlugin::default()) // for bevy-inspector
-    .add_plugins(RemoteHttpPlugin::default()) //for bevy-inspector
     .add_plugins(
         (
             ComputeShaderMeshGeneratorPlugin,
