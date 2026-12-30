@@ -11,6 +11,8 @@
 
 use bevy_compute_mesh_practice::*;
 
+use bevy::camera::ClearColor;
+
 mod world;
 use world::{
     setup,
@@ -22,17 +24,20 @@ use render::{
     GenerateMesh,
 };
 
-// debug用
-//use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
-use bevy::log::{
-    LogPlugin,
-}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
+//**** debug用 ****
 
-use bevy::camera::ClearColor;
+//use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
+//use bevy::log::{
+//    LogPlugin,
+//}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
+
+// **** debug用 ****
+
+// bevy_debug_view
+use bevygraph::BevyGraphPlugin;
 
 
 const SHADER_ASSET_PATH: &str = "shaders/compute_mesh.wesl";
-
 
 
 fn main() {
@@ -51,15 +56,19 @@ fn main() {
     //    ),
     //);
 
-    //app
-    //.add_plugins(DefaultPlugins);
+    // DefaultPlugins
+    app.add_plugins(DefaultPlugins);
+
+
+
+    // RemotePlugin
     //app
     //.add_plugins(RemotePlugin::default()) // for bevy-inspector
     //.add_plugins(RemoteHttpPlugin::default()); //for bevy-inspector
 
-    app.add_plugins(DefaultPlugins.build().disable::<LogPlugin>()); // disable LogPlugin so that you can pipe the output directly into `dot -Tsvg`
-
-    app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
+    // bevy_mod_debugdump
+    //app.add_plugins(DefaultPlugins.build().disable::<LogPlugin>()); // disable LogPlugin so that you can pipe the output directly into `dot -Tsvg`
+    // app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
     
 
     // 本実装
@@ -73,9 +82,15 @@ fn main() {
     )
     .insert_resource(ClearColor(Color::BLACK))
     .add_systems(Startup, setup)
-    .run();
-    
-    //bevy_mod_debugdump::print_schedule_graph(&mut app, Update);
-    //.run();
 
+    ;
+    //bevy_mod_debugdump::print_schedule_graph(&mut app, Update);
+
+    // bevy_debug_view
+    app.add_plugins(BevyGraphPlugin::default());
+
+    app.run();
+    
+
+   
 }
