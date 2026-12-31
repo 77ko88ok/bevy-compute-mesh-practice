@@ -740,14 +740,14 @@ where
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Display**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Display**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 

@@ -120,12 +120,10 @@ Derived traits depend on both the zeros and ones, so [0,1] is not equal to
 - `fn is_subset(self: &Self, other: &FixedBitSet) -> bool` - Returns `true` if the set is a subset of another, i.e. `other` contains
 - `fn is_superset(self: &Self, other: &FixedBitSet) -> bool` - Returns `true` if the set is a superset of another, i.e. `self` contains
 
-**Traits:** Send, Eq, Sync
+**Traits:** Sync, Send, Eq
 
 **Trait Implementations:**
 
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, other: Self)`
 - **Drop**
   - `fn drop(self: & mut Self)`
 - **Debug**
@@ -163,6 +161,8 @@ Derived traits depend on both the zeros and ones, so [0,1] is not equal to
   - `fn fmt(self: &Self, f: & mut Formatter) -> Result<(), Error>`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, other: &Self)`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, other: Self)`
 
 
 

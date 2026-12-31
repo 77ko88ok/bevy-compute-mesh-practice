@@ -27,8 +27,6 @@ interval.
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Default**
   - `fn default() -> Self`
 - **Clone**
@@ -39,6 +37,8 @@ interval.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 
 
 

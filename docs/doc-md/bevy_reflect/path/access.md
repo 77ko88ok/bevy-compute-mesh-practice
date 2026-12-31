@@ -37,6 +37,12 @@ Can be applied to a [`dyn Reflect`](crate::Reflect) to get a reference to the ta
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Display**
@@ -72,8 +78,6 @@ Can be applied to a [`dyn Reflect`](crate::Reflect) to get a reference to the ta
   - `fn type_ident() -> ::core::option::Option<&'static str>`
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
-- **FromReflect**
-  - `fn from_reflect(__param0: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, __value_param: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -95,14 +99,10 @@ Can be applied to a [`dyn Reflect`](crate::Reflect) to get a reference to the ta
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **FromReflect**
+  - `fn from_reflect(__param0: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 
 
 

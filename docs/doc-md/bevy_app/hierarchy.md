@@ -45,8 +45,6 @@ System set for systems added by [`ValidateParentHasComponentPlugin`].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SystemSet**
@@ -55,6 +53,8 @@ System set for systems added by [`ValidateParentHasComponentPlugin`].
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

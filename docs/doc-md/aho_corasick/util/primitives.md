@@ -52,14 +52,10 @@ panics or silent logical errors.
 - `fn from_ne_bytes_unchecked(bytes: [u8; 4]) -> PatternID` - Decode this value from the bytes given using the native endian
 - `fn to_ne_bytes(self: &Self) -> [u8; 4]` - Return the underlying integer as raw bytes in native endian
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **TryFrom**
-  - `fn try_from(value: u64) -> Result<PatternID, PatternIDError>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **TryFrom**
@@ -80,6 +76,10 @@ panics or silent logical errors.
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **TryFrom**
   - `fn try_from(value: u32) -> Result<PatternID, PatternIDError>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **TryFrom**
+  - `fn try_from(value: u64) -> Result<PatternID, PatternIDError>`
 
 
 
@@ -105,14 +105,14 @@ trait.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -159,10 +159,6 @@ panics or silent logical errors.
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **TryFrom**
-  - `fn try_from(value: u64) -> Result<StateID, StateIDError>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **TryFrom**
@@ -183,6 +179,10 @@ panics or silent logical errors.
   - `fn try_from(value: u32) -> Result<StateID, StateIDError>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **TryFrom**
+  - `fn try_from(value: u64) -> Result<StateID, StateIDError>`
 
 
 

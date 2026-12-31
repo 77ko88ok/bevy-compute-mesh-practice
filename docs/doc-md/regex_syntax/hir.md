@@ -60,12 +60,12 @@ the recursive structure of the `Hir` itself.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -113,12 +113,12 @@ and `(?i-u)k` will not match the same set of strings.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -153,12 +153,12 @@ Each byte corresponds to one character.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -177,10 +177,10 @@ The lifetime `'a` refers to the lifetime of the underlying class.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<&'a ClassBytesRange>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -200,14 +200,10 @@ in the range.
 - `fn end(self: &Self) -> u8` - Return the end of this range.
 - `fn len(self: &Self) -> usize` - Returns the number of bytes in this range.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
@@ -216,6 +212,10 @@ in the range.
   - `fn default() -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -273,10 +273,10 @@ The lifetime `'a` refers to the lifetime of the underlying class.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<&'a ClassUnicodeRange>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -300,8 +300,6 @@ in the range.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
@@ -312,6 +310,8 @@ in the range.
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -338,12 +338,12 @@ routine for building HIR values derived from the `.` regex.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -363,14 +363,14 @@ An error that can occur while translating an `Ast` to a `Hir`.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -396,14 +396,14 @@ new variant is not considered a breaking change.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -494,16 +494,16 @@ the `Properties` inlined into every `Hir` value to make it less noisy).
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Drop**
-  - `fn drop(self: & mut Self)`
 
 
 
@@ -537,12 +537,12 @@ not expose any way of building an `Hir` directly from an `HirKind`.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -567,12 +567,12 @@ is, not a sequence of decimal numbers.)
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -615,12 +615,12 @@ An assertion match is always zero-length. Also called an "empty match."
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -670,14 +670,14 @@ example, an [`Hir`] provides properties that return `LookSet`s.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -736,12 +736,12 @@ be cheap to call.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -768,12 +768,12 @@ sub-expression.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

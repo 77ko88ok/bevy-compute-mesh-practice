@@ -144,6 +144,8 @@ CPUs all methods have approximately equal performance).
   - `fn sample<R>(self: &Self, rng: & mut R)`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> NonZeroI16`
+- **Default**
+  - `fn default() -> Self`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> __m256i`
 - **Distribution**
@@ -158,14 +160,14 @@ CPUs all methods have approximately equal performance).
   - `fn sample<R>(self: &Self, rng: & mut R) -> (A, B, C, D, E, F, G, H, I, J, K)`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> i16`
-- **Default**
-  - `fn default() -> Self`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> f32`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> (A, B, C, D, E, F, G, H, I)`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> u128`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> NonZeroU64`
 - **Distribution**
@@ -188,12 +190,12 @@ CPUs all methods have approximately equal performance).
   - `fn sample<R>(self: &Self, rng: & mut R) -> (A)`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> NonZeroU128`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> char`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> NonZeroI128`
 - **Distribution**
@@ -208,8 +210,6 @@ CPUs all methods have approximately equal performance).
   - `fn sample<R>(self: &Self, rng: & mut R) -> (A, B, C, D, E, F, G, H, I, J)`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> i8`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> (A, B, C, D, E, F, G, H)`
 

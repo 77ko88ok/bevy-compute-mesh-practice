@@ -92,42 +92,44 @@ Defaults to enabling debugging-related flags if the build configuration has `deb
 - `fn from_env_or_default() -> Self` - Derive defaults from environment variables. See [`Self::with_env()`] for more information.
 - `fn with_env(self: Self) -> Self` - Takes the given flags, modifies them based on the environment variables, and returns the result.
 
-**Traits:** Copy, Eq, PublicFlags
+**Traits:** PublicFlags, Copy, Eq
 
 **Trait Implementations:**
 
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u32`
-  - `fn from_bits_retain(bits: u32) -> InstanceFlags`
-  - `fn all_named() -> InstanceFlags`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **UpperHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOr**
   - `fn bitor(self: Self, other: InstanceFlags) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Sub**
   - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Flags**
+  - `fn bits(self: &Self) -> u32`
+  - `fn from_bits_retain(bits: u32) -> InstanceFlags`
+  - `fn all_named() -> InstanceFlags`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
 - **Default**
@@ -140,8 +142,6 @@ Defaults to enabling debugging-related flags if the build configuration has `deb
   - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 
 
 

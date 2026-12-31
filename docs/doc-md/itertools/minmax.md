@@ -34,12 +34,12 @@ See [`.minmax()`](crate::Itertools::minmax) for more detail.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

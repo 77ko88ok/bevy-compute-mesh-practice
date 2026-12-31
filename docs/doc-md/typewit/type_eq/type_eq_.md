@@ -128,6 +128,11 @@ impl<X, Y, Z> Choice<2> for Branch3<Z, X, Y, Z> {
 
 **Methods:**
 
+- `fn in_array<const UL, const UR>(self: Self, other: TypeEq<Usize<UL>, Usize<UR>>) -> TypeEq<[L; UL], [R; UR]>` - Combines `TypeEq<L, R>` and `TypeEq<Usize<UL>, Usize<UR>>`
+- `fn map<F>(self: Self, func: F) -> TypeEq<CallFn<Invoke<F>, L>, CallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
+- `fn project<F>(self: Self) -> TypeEq<CallFn<Invoke<F>, L>, CallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
+- `fn unmap<F>(self: Self, func: F) -> TypeEq<UncallFn<Invoke<F>, L>, UncallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
+- `fn unproject<F>(self: Self) -> TypeEq<UncallFn<Invoke<F>, L>, UncallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
 - `fn new<T>() -> TypeEq<T, T>` - Constructs a `TypeEq<T, T>`.
 - `fn in_ref<'a>(self: Self) -> TypeEq<&'a L, &'a R>` - Converts a `TypeEq<L, R>` to `TypeEq<&L, &R>`
 - `fn in_mut<'a>(self: Self) -> TypeEq<&'a  mut L, &'a  mut R>` - Converts a `TypeEq<L, R>` to `TypeEq<&mut L, &mut R>`
@@ -142,22 +147,11 @@ impl<X, Y, Z> Choice<2> for Branch3<Z, X, Y, Z> {
 - `fn join<O>(self: TypeEq<L, R>, _other: TypeEq<R, O>) -> TypeEq<L, O>` - Joins this `TypeEq<L, R>` with a `TypeEq<R, O>`, producing a `TypeEq<L, O>`.
 - `fn with_any() -> Option<Self>` - Constructs `TypeEq<L, R>` if `L == R`, otherwise returns None.
 - `fn new_unchecked() -> TypeEq<L, R>` - Constructs a `TypeEq<L, R>`.
-- `fn in_array<const UL, const UR>(self: Self, other: TypeEq<Usize<UL>, Usize<UR>>) -> TypeEq<[L; UL], [R; UR]>` - Combines `TypeEq<L, R>` and `TypeEq<Usize<UL>, Usize<UR>>`
-- `fn map<F>(self: Self, func: F) -> TypeEq<CallFn<Invoke<F>, L>, CallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
-- `fn project<F>(self: Self) -> TypeEq<CallFn<Invoke<F>, L>, CallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
-- `fn unmap<F>(self: Self, func: F) -> TypeEq<UncallFn<Invoke<F>, L>, UncallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
-- `fn unproject<F>(self: Self) -> TypeEq<UncallFn<Invoke<F>, L>, UncallFn<Invoke<F>, R>>` - Maps the type arguments of this `TypeEq`
 
-**Traits:** TypeWitnessTypeArg, Copy, MakeTypeWitness, Eq
+**Traits:** MakeTypeWitness, Eq, TypeWitnessTypeArg, Copy
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, _: &Self) -> bool`
-- **Default**
-  - `fn default() -> Self`
-- **Hash**
-  - `fn hash<H>(self: &Self, _state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, _: &Self) -> Option<Ordering>`
 - **Debug**
@@ -166,6 +160,12 @@ impl<X, Y, Z> Choice<2> for Branch3<Z, X, Y, Z> {
   - `fn clone(self: &Self) -> Self`
 - **Ord**
   - `fn cmp(self: &Self, _: &Self) -> Ordering`
+- **PartialEq**
+  - `fn eq(self: &Self, _: &Self) -> bool`
+- **Default**
+  - `fn default() -> Self`
+- **Hash**
+  - `fn hash<H>(self: &Self, _state: & mut H)`
 
 
 

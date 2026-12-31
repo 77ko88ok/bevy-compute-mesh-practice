@@ -49,41 +49,12 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - `fn with_chroma(self: Self, chroma: f32) -> Self` - Return a copy of this color with the 'chroma' channel set to the given value.
 - `fn sequential_dispersed(index: u32) -> Self` - Generate a deterministic but [quasi-randomly distributed](https://en.wikipedia.org/wiki/Low-discrepancy_sequence)
 
-**Traits:** Gray, Copy
+**Traits:** Copy, Gray
 
 **Trait Implementations:**
 
 - **From**
-  - `fn from(value: Okhsva) -> Self`
-- **From**
   - `fn from(value: Color) -> Self`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **Hue**
-  - `fn with_hue(self: &Self, hue: f32) -> Self`
-  - `fn hue(self: &Self) -> f32`
-  - `fn set_hue(self: & mut Self, hue: f32)`
-- **Default**
-  - `fn default() -> Self`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Luminance**
   - `fn with_luminance(self: &Self, lightness: f32) -> Self`
   - `fn luminance(self: &Self) -> f32`
@@ -94,7 +65,7 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: LinearRgba) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **From**
   - `fn from(value: Xyza) -> Self`
 - **PartialEq**
@@ -133,8 +104,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn field_len(self: &Self) -> usize`
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **EuclideanDistance**
-  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **From**
   - `fn from(_: Oklaba) -> Self`
 - **From**
@@ -164,6 +133,37 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn from(value: Hsla) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **From**
+  - `fn from(value: Okhsva) -> Self`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **EuclideanDistance**
+  - `fn distance_squared(self: &Self, other: &Self) -> f32`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Hue**
+  - `fn with_hue(self: &Self, hue: f32) -> Self`
+  - `fn hue(self: &Self) -> f32`
+  - `fn set_hue(self: & mut Self, hue: f32)`
+- **Default**
+  - `fn default() -> Self`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

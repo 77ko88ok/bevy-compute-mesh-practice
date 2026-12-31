@@ -41,10 +41,10 @@ A [`ReflectComponent`] for type `T` can be obtained via
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **CreateTypeData**
   - `fn create_type_data(_input: ()) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

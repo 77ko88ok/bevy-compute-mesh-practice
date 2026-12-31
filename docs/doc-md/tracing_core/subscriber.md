@@ -40,10 +40,10 @@ in order to determine whether that span should be enabled or disabled.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -66,6 +66,10 @@ never being interested in any callsite, and dropping all spans and events.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Subscriber**
@@ -77,10 +81,6 @@ never being interested in any callsite, and dropping all spans and events.
   - `fn enabled(self: &Self, _metadata: &Metadata) -> bool`
   - `fn enter(self: &Self, _span: &span::Id)`
   - `fn exit(self: &Self, _span: &span::Id)`
-- **Default**
-  - `fn default() -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

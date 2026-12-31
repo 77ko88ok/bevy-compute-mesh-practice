@@ -90,16 +90,16 @@ This error is returned when [`Choose::new`] is given an empty slice.
 
 **Unit Struct**
 
-**Traits:** Error, Copy
+**Traits:** Copy, Error
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

@@ -36,8 +36,6 @@ Format a [`Uuid`] as a braced hyphenated string, like
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
@@ -68,6 +66,8 @@ Format a [`Uuid`] as a braced hyphenated string, like
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -152,8 +152,6 @@ Format a [`Uuid`] as a simple string, like
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
   - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
 - **Serialize**
@@ -184,6 +182,8 @@ Format a [`Uuid`] as a simple string, like
   - `fn clone(self: &Self) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

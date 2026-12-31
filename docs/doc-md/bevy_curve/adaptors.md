@@ -55,7 +55,7 @@ Curves of this type are produced by [`CurveExt::chain`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -88,7 +88,7 @@ Curves of this type are produced by [`CurveExt::chain`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -185,9 +185,9 @@ This is a curve that holds an inner value and always produces a clone of that va
 - **FromReflect**
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **IterableCurve**
   - `fn domain(self: &Self) -> Interval`
   - `fn sample_iter_unchecked(self: &Self, _t: f32) -> impl Trait`
@@ -221,7 +221,7 @@ valid [`ContinuationCurve`].
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -254,7 +254,7 @@ valid [`ContinuationCurve`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -316,7 +316,7 @@ sample times before sampling. Curves of this type are produced by [`CurveExt::re
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -349,7 +349,7 @@ sample times before sampling. Curves of this type are produced by [`CurveExt::re
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -414,7 +414,7 @@ The original curve's domain must be bounded to get a valid [`ForeverCurve`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -443,7 +443,7 @@ The original curve's domain must be bounded to get a valid [`ForeverCurve`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -485,7 +485,7 @@ output of type `T`. The value of this curve when sampled at time `t` is just `f(
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **TypePath**
@@ -500,7 +500,7 @@ output of type `T`. The value of this curve when sampled at time `t` is just `f(
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -558,7 +558,7 @@ produced by [`CurveExt::graph`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -591,7 +591,7 @@ produced by [`CurveExt::graph`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -630,7 +630,7 @@ Curves of this type are produced by [`CurveExt::reparametrize_linear`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -663,7 +663,7 @@ Curves of this type are produced by [`CurveExt::reparametrize_linear`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -741,7 +741,7 @@ given function. Curves of this type are produced by [`CurveExt::map`].
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **TypePath**
@@ -756,7 +756,7 @@ given function. Curves of this type are produced by [`CurveExt::map`].
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 
@@ -790,7 +790,7 @@ The original curve's domain must be right-finite to get a valid [`PingPongCurve`
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -819,7 +819,7 @@ The original curve's domain must be right-finite to get a valid [`PingPongCurve`
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -870,7 +870,7 @@ Curves of this type are produced by [`CurveExt::reparametrize`].
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **TypePath**
@@ -885,7 +885,7 @@ Curves of this type are produced by [`CurveExt::reparametrize`].
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -970,7 +970,7 @@ The original curve's domain must be bounded to get a valid [`RepeatCurve`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -999,7 +999,7 @@ The original curve's domain must be bounded to get a valid [`RepeatCurve`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
@@ -1034,7 +1034,7 @@ The original curve's domain must be bounded to get a valid [`ReverseCurve`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**
@@ -1067,7 +1067,7 @@ The original curve's domain must be bounded to get a valid [`ReverseCurve`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -1114,7 +1114,7 @@ of this type are produced by [`CurveExt::zip`].
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -1143,7 +1143,7 @@ of this type are produced by [`CurveExt::zip`].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Curve**

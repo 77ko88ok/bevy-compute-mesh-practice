@@ -32,14 +32,14 @@ A thread-safe cell which can be written to only once.
 
 **Trait Implementations:**
 
-- **Drop**
-  - `fn drop(self: & mut Self)`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 
 
 

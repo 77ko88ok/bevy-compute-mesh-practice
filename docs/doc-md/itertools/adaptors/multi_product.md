@@ -31,13 +31,13 @@ for more information.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn count(self: Self) -> usize`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn last(self: Self) -> Option<<Self as >::Item>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 

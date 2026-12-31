@@ -72,17 +72,17 @@ This is only valid during scene spawning and should **never** be used as a [`Com
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Template**
+  - `fn build_template(self: &Self, context: & mut TemplateContext) -> Result<<Self as >::Output>`
+  - `fn clone_template(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **From**
   - `fn from(entity: Entity) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Template**
-  - `fn build_template(self: &Self, context: & mut TemplateContext) -> Result<<Self as >::Output>`
-  - `fn clone_template(self: &Self) -> Self`
 
 
 
@@ -307,15 +307,15 @@ A [`Template`] for [`Option`].
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: Option<T>) -> Self`
-- **From**
-  - `fn from(value: T) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **Template**
   - `fn build_template(self: &Self, context: & mut TemplateContext) -> Result<<Self as >::Output>`
   - `fn clone_template(self: &Self) -> Self`
+- **From**
+  - `fn from(value: Option<T>) -> Self`
+- **From**
+  - `fn from(value: T) -> Self`
 
 
 
@@ -343,20 +343,20 @@ The uniqueness of this is ensured by the following factors:
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Equivalent**
-  - `fn equivalent(self: &Self, key: &Hashed<InnerSceneEntityReference>) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Equivalent**
+  - `fn equivalent(self: &Self, key: &Hashed<InnerSceneEntityReference>) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

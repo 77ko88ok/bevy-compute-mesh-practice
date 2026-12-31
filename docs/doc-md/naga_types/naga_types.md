@@ -96,9 +96,9 @@ Pipeline binding information for global resources.
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
@@ -137,9 +137,9 @@ Stage of the programmable pipeline.
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
@@ -168,9 +168,9 @@ Stage of the programmable pipeline.
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
@@ -249,9 +249,9 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpuvertexformat).
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 

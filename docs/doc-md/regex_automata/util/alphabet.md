@@ -55,10 +55,10 @@ iterator was created from.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<Unit>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -140,12 +140,12 @@ assert_ne!(classes.get(b'a'), classes.get(b'A'));
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> ByteClasses`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -201,16 +201,16 @@ singleton equivalence class.
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 
 
 

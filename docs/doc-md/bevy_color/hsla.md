@@ -50,33 +50,10 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - `fn with_lightness(self: Self, lightness: f32) -> Self` - Return a copy of this color with the lightness channel set to the given value.
 - `fn sequential_dispersed(index: u32) -> Self` - Generate a deterministic but [quasi-randomly distributed](https://en.wikipedia.org/wiki/Low-discrepancy_sequence)
 
-**Traits:** Copy, Gray
+**Traits:** Gray, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **From**
-  - `fn from(value: Xyza) -> Self`
-- **Alpha**
-  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
-  - `fn alpha(self: &Self) -> f32`
-  - `fn set_alpha(self: & mut Self, alpha: f32)`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **From**
-  - `fn from(value: LinearRgba) -> Self`
-- **From**
-  - `fn from(value: Hwba) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Luminance**
-  - `fn with_luminance(self: &Self, lightness: f32) -> Self`
-  - `fn luminance(self: &Self) -> f32`
-  - `fn darker(self: &Self, amount: f32) -> Self`
-  - `fn lighter(self: &Self, amount: f32) -> Self`
-- **From**
-  - `fn from(value: Oklaba) -> Self`
 - **FromReflect**
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **From**
@@ -115,8 +92,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **From**
   - `fn from(value: Lcha) -> Self`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **ColorToComponents**
   - `fn to_f32_array(self: Self) -> [f32; 4]`
   - `fn to_f32_array_no_alpha(self: Self) -> [f32; 3]`
@@ -147,7 +122,9 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn hue(self: &Self) -> f32`
   - `fn set_hue(self: & mut Self, hue: f32)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **From**
+  - `fn from(value: Color) -> Self`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -167,6 +144,29 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **From**
+  - `fn from(value: Xyza) -> Self`
+- **Alpha**
+  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
+  - `fn alpha(self: &Self) -> f32`
+  - `fn set_alpha(self: & mut Self, alpha: f32)`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **From**
+  - `fn from(value: LinearRgba) -> Self`
+- **From**
+  - `fn from(value: Hwba) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Luminance**
+  - `fn with_luminance(self: &Self, lightness: f32) -> Self`
+  - `fn luminance(self: &Self) -> f32`
+  - `fn darker(self: &Self, amount: f32) -> Self`
+  - `fn lighter(self: &Self, amount: f32) -> Self`
+- **From**
+  - `fn from(value: Oklaba) -> Self`
 
 
 

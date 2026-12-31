@@ -39,12 +39,12 @@ A `Value` which serializes as a string using `fmt::Debug`.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Value**
   - `fn record(self: &Self, key: &Field, visitor: & mut dyn Visit)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -64,14 +64,14 @@ avoid an unnecessary evaluation.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Value**
   - `fn record(self: &Self, key: &Field, visitor: & mut dyn Visit)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -92,12 +92,12 @@ When a field's value is `Empty`. it will not be recorded.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Value**
   - `fn record(self: &Self, _: &Field, _: & mut dyn Visit)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -124,6 +124,10 @@ and use the key for that name for all other accesses.
 
 **Trait Implementations:**
 
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **AsRef**
@@ -132,10 +136,6 @@ and use the key for that name for all other accesses.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -168,11 +168,11 @@ callsites. However, the equality of field names is checked in debug builds.
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
@@ -185,10 +185,10 @@ An iterator over a set of fields.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<Field>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<Field>`
 
 
 
@@ -228,9 +228,9 @@ A set of fields and values for a span.
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 

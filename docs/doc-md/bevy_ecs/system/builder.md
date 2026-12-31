@@ -97,15 +97,15 @@ See the [`FilteredResourcesMut`] docs for examples.
 
 **Methods:**
 
-- `fn new(f: T) -> Self` - Creates a [`SystemParamBuilder`] for a [`FilteredResourcesMut`] that accepts a callback to configure the [`FilteredResourcesMutBuilder`].
 - `fn new_box<impl FnOnce(&mut FilteredResourcesMutBuilder) + 'a>(f: impl Trait) -> Self` - Creates a [`SystemParamBuilder`] for a [`FilteredResourcesMut`] that accepts a callback to configure the [`FilteredResourcesMutBuilder`].
+- `fn new(f: T) -> Self` - Creates a [`SystemParamBuilder`] for a [`FilteredResourcesMut`] that accepts a callback to configure the [`FilteredResourcesMutBuilder`].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <FilteredResourcesMut<'w, 's> as SystemParam>::State`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -128,10 +128,10 @@ See the [`FilteredResources`] docs for examples.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <FilteredResources<'w, 's> as SystemParam>::State`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -148,10 +148,10 @@ A [`SystemParamBuilder`] for a [`If`].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <If<P> as SystemParam>::State`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -234,10 +234,10 @@ A [`SystemParamBuilder`] for an [`Option`].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <Option<P> as SystemParam>::State`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -298,14 +298,14 @@ let system = (
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <P as >::State`
+- **Default**
+  - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -393,6 +393,14 @@ fn buildable_system_with_vec(mut set: ParamSet<Vec<Query<&mut Health>>>) {
 **Trait Implementations:**
 
 - **SystemParamBuilder**
+  - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2) as SystemParam>::State`
+- **SystemParamBuilder**
+  - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2, P3, P4, P5) as SystemParam>::State`
+- **SystemParamBuilder**
+  - `fn build(self: Self, world: & mut World) -> <Vec<P> as SystemParam>::State`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <(P0) as SystemParam>::State`
 - **SystemParamBuilder**
   - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2, P3) as SystemParam>::State`
@@ -408,14 +416,6 @@ fn buildable_system_with_vec(mut set: ParamSet<Vec<Query<&mut Health>>>) {
   - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2, P3, P4, P5, P6, P7) as SystemParam>::State`
 - **Default**
   - `fn default() -> Self`
-- **SystemParamBuilder**
-  - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2) as SystemParam>::State`
-- **SystemParamBuilder**
-  - `fn build(self: Self, world: & mut World) -> <(P0, P1, P2, P3, P4, P5) as SystemParam>::State`
-- **SystemParamBuilder**
-  - `fn build(self: Self, world: & mut World) -> <Vec<P> as SystemParam>::State`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -471,15 +471,15 @@ let system = (vec![
 
 **Methods:**
 
-- `fn new_box<impl FnOnce(&mut QueryBuilder<D, F>) + 'a>(f: impl Trait) -> Self` - Creates a [`SystemParamBuilder`] for a [`Query`] that accepts a callback to configure the [`QueryBuilder`].
 - `fn new<D, F>(f: T) -> Self` - Creates a [`SystemParamBuilder`] for a [`Query`] that accepts a callback to configure the [`QueryBuilder`].
+- `fn new_box<impl FnOnce(&mut QueryBuilder<D, F>) + 'a>(f: impl Trait) -> Self` - Creates a [`SystemParamBuilder`] for a [`Query`] that accepts a callback to configure the [`QueryBuilder`].
 
 **Trait Implementations:**
 
-- **SystemParamBuilder**
-  - `fn build(self: Self, world: & mut World) -> QueryState<D, F>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **SystemParamBuilder**
+  - `fn build(self: Self, world: & mut World) -> QueryState<D, F>`
 
 
 

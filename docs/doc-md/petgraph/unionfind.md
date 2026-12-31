@@ -29,14 +29,6 @@ inverse of **f(x) = A(x, x)** with **A** being the extremely fast-growing Ackerm
 
 **Methods:**
 
-- `fn with_capacity(capacity: usize) -> Self` - Constructs a new, empty `UnionFind<K>` with at least the specified capacity.
-- `fn capacity(self: &Self) -> usize` - Returns the total number of elements the `UnionFind` can hold without reallocating.
-- `fn reserve(self: & mut Self, additional: usize)` - Reserves capacity for at least `additional` more elements to be inserted
-- `fn reserve_exact(self: & mut Self, additional: usize)` - Reserves the minimum capacity for at least `additional` more elements to
-- `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve capacity for at least `additional` more elements to be inserted
-- `fn try_reserve_exact(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve the minimum capacity for at least `additional`
-- `fn shrink_to_fit(self: & mut Self)` - Shrinks the capacity of the `UnionFind` as much as possible.
-- `fn shrink_to(self: & mut Self, min_capacity: usize)` - Shrinks the capacity of the `UnionFind` with a lower bound.
 - `fn new(n: usize) -> Self` - Create a new `UnionFind` of `n` disjoint sets.
 - `fn new_empty() -> Self` - Create a new `UnionFind` with no elements.
 - `fn len(self: &Self) -> usize` - Returns the number of elements in the union-find data-structure.
@@ -51,15 +43,23 @@ inverse of **f(x) = A(x, x)** with **A** being the extremely fast-growing Ackerm
 - `fn union(self: & mut Self, x: K, y: K) -> bool` - Unify the two sets containing `x` and `y`.
 - `fn try_union(self: & mut Self, x: K, y: K) -> Result<bool, K>` - Unify the two sets containing `x` and `y`.
 - `fn into_labeling(self: Self) -> Vec<K>` - Return a vector mapping each element to its representative.
+- `fn with_capacity(capacity: usize) -> Self` - Constructs a new, empty `UnionFind<K>` with at least the specified capacity.
+- `fn capacity(self: &Self) -> usize` - Returns the total number of elements the `UnionFind` can hold without reallocating.
+- `fn reserve(self: & mut Self, additional: usize)` - Reserves capacity for at least `additional` more elements to be inserted
+- `fn reserve_exact(self: & mut Self, additional: usize)` - Reserves the minimum capacity for at least `additional` more elements to
+- `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve capacity for at least `additional` more elements to be inserted
+- `fn try_reserve_exact(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve the minimum capacity for at least `additional`
+- `fn shrink_to_fit(self: & mut Self)` - Shrinks the capacity of the `UnionFind` as much as possible.
+- `fn shrink_to(self: & mut Self, min_capacity: usize)` - Shrinks the capacity of the `UnionFind` with a lower bound.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

@@ -172,16 +172,16 @@ assert_eq!(world.resource::<Alarm>().0, true);
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **SystemParam**
   - `fn init_state(world: & mut World) -> <Self as >::State`
   - `fn init_access(_state: &<Self as >::State, system_meta: & mut SystemMeta, _system_access: & mut SystemAccess, _world: & mut World)`
   - `fn apply(state: & mut <Self as >::State, system_meta: &SystemMeta, world: & mut World)`
   - `fn queue(state: & mut <Self as >::State, system_meta: &SystemMeta, world: DeferredWorld)`
   - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, _system_meta: &SystemMeta, _world: UnsafeWorldCell<'w>, _change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 
@@ -462,16 +462,16 @@ fn reset_to_system(value: Config) -> impl FnMut(ResMut<MyU32Wrapper>) {
 
 **Trait Implementations:**
 
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **SystemParam**
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn init_access(_state: &<Self as >::State, _system_meta: & mut SystemMeta, _system_access: & mut SystemAccess, _world: & mut World)`
-  - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, _system_meta: &SystemMeta, _world: UnsafeWorldCell<'w>, _change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **SystemParam**
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn init_access(_state: &<Self as >::State, _system_meta: & mut SystemMeta, _system_access: & mut SystemAccess, _world: & mut World)`
+  - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, _system_meta: &SystemMeta, _world: UnsafeWorldCell<'w>, _change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 
 
 
@@ -809,10 +809,10 @@ struct GenericParam<'w, 's, T: SystemParam> {
   - `fn apply(state: & mut <Self as >::State, system_meta: &SystemMeta, world: & mut World)`
   - `fn queue(state: & mut <Self as >::State, system_meta: &SystemMeta, world: DeferredWorld)`
   - `fn get_param<'world, 'state>(state: &'state  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'world>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 
@@ -853,16 +853,16 @@ on a [`Mut<T>`](crate::change_detection::Mut) or [`ResMut<T>`](ResMut).
 - `fn this_run(self: &Self) -> Tick` - Returns the current [`World`] change tick seen by the system.
 - `fn last_run(self: &Self) -> Tick` - Returns the [`World`] change tick seen by the system the previous time it ran.
 
-**Traits:** Copy, ReadOnlySystemParam
+**Traits:** ReadOnlySystemParam, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SystemParam**
   - `fn init_state(_world: & mut World) -> <Self as >::State`
   - `fn init_access(_state: &<Self as >::State, _system_meta: & mut SystemMeta, _system_access: & mut SystemAccess, _world: & mut World)`
   - `fn get_param<'w, 's>(_state: &'s  mut <Self as >::State, system_meta: &SystemMeta, _world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 
@@ -1096,14 +1096,14 @@ and handled using the unified error handling mechanisms defined in [`bevy_ecs::e
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> Result<(), core::fmt::Error>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

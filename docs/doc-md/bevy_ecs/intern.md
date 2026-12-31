@@ -78,6 +78,30 @@ assert_ne!(interner_1.intern(&Value(42)), interner_2.intern(&Value(42)));
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **ScheduleLabel**
+  - `fn dyn_clone(self: &Self) -> $crate::label::Box<dyn ScheduleLabel>`
+  - `fn intern(self: &Self) -> Self`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **From**
+  - `fn from(value: &Interned<T>) -> Self`
+- **SystemSet**
+  - `fn system_type(self: &Self) -> Option<TypeId>`
+  - `fn is_anonymous(self: &Self) -> bool`
+  - `fn dyn_clone(self: &Self) -> $crate::label::Box<dyn SystemSet>`
+  - `fn intern(self: &Self) -> Self`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -118,30 +142,6 @@ assert_ne!(interner_1.intern(&Value(42)), interner_2.intern(&Value(42)));
   - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
   - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **ScheduleLabel**
-  - `fn dyn_clone(self: &Self) -> $crate::label::Box<dyn ScheduleLabel>`
-  - `fn intern(self: &Self) -> Self`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **From**
-  - `fn from(value: &Interned<T>) -> Self`
-- **SystemSet**
-  - `fn system_type(self: &Self) -> Option<TypeId>`
-  - `fn is_anonymous(self: &Self) -> bool`
-  - `fn dyn_clone(self: &Self) -> $crate::label::Box<dyn SystemSet>`
-  - `fn intern(self: &Self) -> Self`
 
 
 
@@ -164,8 +164,8 @@ To use an [`Interner<T>`], `T` must implement [`Internable`].
 
 **Methods:**
 
-- `fn intern(self: &Self, value: &T) -> Interned<T>` - Return the [`Interned<T>`] corresponding to `value`.
 - `fn new() -> Self` - Creates a new empty interner
+- `fn intern(self: &Self, value: &T) -> Interned<T>` - Return the [`Interned<T>`] corresponding to `value`.
 
 **Trait Implementations:**
 

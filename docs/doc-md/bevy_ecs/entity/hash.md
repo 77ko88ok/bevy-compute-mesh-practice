@@ -21,12 +21,6 @@ A [`BuildHasher`] that results in a [`EntityHasher`].
 
 **Trait Implementations:**
 
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **BuildHasher**
-  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -76,6 +70,12 @@ A [`BuildHasher`] that results in a [`EntityHasher`].
   - `fn field_len(self: &Self) -> usize`
   - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **BuildHasher**
+  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 
 
 

@@ -118,6 +118,9 @@ A container for compile-time enum variant info.
 
 **Methods:**
 
+- `fn as_struct_variant(self: &Self) -> Result<&StructVariantInfo, VariantInfoError>` - Attempts a cast to [`StructVariantInfo`].
+- `fn as_tuple_variant(self: &Self) -> Result<&TupleVariantInfo, VariantInfoError>` - Attempts a cast to [`TupleVariantInfo`].
+- `fn as_unit_variant(self: &Self) -> Result<&UnitVariantInfo, VariantInfoError>` - Attempts a cast to [`UnitVariantInfo`].
 - `fn name(self: &Self) -> &'static str` - The name of the enum variant.
 - `fn variant_type(self: &Self) -> VariantType` - Returns the [type] of this variant.
 - `fn custom_attributes(self: &Self) -> &$crate::attributes::CustomAttributes` - Returns the custom attributes for this variant.
@@ -125,16 +128,13 @@ A container for compile-time enum variant info.
 - `fn get_attribute_by_id(self: &Self, id: ::core::any::TypeId) -> Option<&dyn $crate::Reflect>` - Gets a custom attribute by its [`TypeId`](core::any::TypeId).
 - `fn has_attribute<T>(self: &Self) -> bool` - Returns `true` if this variant has a custom attribute of the specified type.
 - `fn has_attribute_by_id(self: &Self, id: ::core::any::TypeId) -> bool` - Returns `true` if this variant has a custom attribute with the specified [`TypeId`](::core::any::TypeId).
-- `fn as_struct_variant(self: &Self) -> Result<&StructVariantInfo, VariantInfoError>` - Attempts a cast to [`StructVariantInfo`].
-- `fn as_tuple_variant(self: &Self) -> Result<&TupleVariantInfo, VariantInfoError>` - Attempts a cast to [`TupleVariantInfo`].
-- `fn as_unit_variant(self: &Self) -> Result<&UnitVariantInfo, VariantInfoError>` - Attempts a cast to [`UnitVariantInfo`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -173,14 +173,14 @@ Describes the form of an enum variant.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

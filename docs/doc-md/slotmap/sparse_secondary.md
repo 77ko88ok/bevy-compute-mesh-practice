@@ -177,13 +177,13 @@ This iterator is created by [`SparseSecondaryMap::keys`].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<K>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -275,8 +275,6 @@ ammo[alice] = 0;
 
 **Methods:**
 
-- `fn new() -> Self` - Constructs a new, empty [`SparseSecondaryMap`].
-- `fn with_capacity(capacity: usize) -> Self` - Creates an empty [`SparseSecondaryMap`] with the given capacity of slots.
 - `fn with_hasher(hash_builder: S) -> Self` - Creates an empty [`SparseSecondaryMap`] which will use the given hash
 - `fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> Self` - Creates an empty [`SparseSecondaryMap`] with the given capacity of slots,
 - `fn len(self: &Self) -> usize` - Returns the number of elements in the secondary map.
@@ -302,13 +300,13 @@ ammo[alice] = 0;
 - `fn values(self: &Self) -> Values<K, V>` - An iterator visiting all values in an arbitrary order. The iterator
 - `fn values_mut(self: & mut Self) -> ValuesMut<K, V>` - An iterator visiting all values mutably in an arbitrary order. The
 - `fn entry(self: & mut Self, key: K) -> Option<Entry<K, V>>` - Gets the given key's corresponding [`Entry`] in the map for in-place
+- `fn new() -> Self` - Constructs a new, empty [`SparseSecondaryMap`].
+- `fn with_capacity(capacity: usize) -> Self` - Creates an empty [`SparseSecondaryMap`] with the given capacity of slots.
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
 - **IntoIterator**
@@ -327,6 +325,8 @@ ammo[alice] = 0;
   - `fn from_iter<I>(iter: I) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 
 
 

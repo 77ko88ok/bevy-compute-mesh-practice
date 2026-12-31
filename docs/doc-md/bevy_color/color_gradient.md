@@ -25,26 +25,17 @@ A curve whose samples are defined by a collection of colors.
 
 **Trait Implementations:**
 
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Curve**
   - `fn domain(self: &Self) -> Interval`
   - `fn sample_clamped(self: &Self, t: f32) -> T`
   - `fn sample_unchecked(self: &Self, t: f32) -> T`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -65,9 +56,6 @@ A curve whose samples are defined by a collection of colors.
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -84,6 +72,18 @@ A curve whose samples are defined by a collection of colors.
   - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
   - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 

@@ -286,7 +286,7 @@ detail about each choice.
 - `ContiguousNFA` - Use a contiguous NFA.
 - `DFA` - Use a DFA. Warning: DFAs typically use a large amount of memory.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
@@ -323,10 +323,10 @@ The lifetime `'h` refers to the lifetime of the haystack being searched.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<Match>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<Match>`
 
 
 
@@ -354,10 +354,10 @@ The lifetime `'h` refers to the lifetime of the haystack being searched.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<Match>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<Match>`
 
 
 

@@ -32,14 +32,10 @@ A [`SystemSet`] implicitly created when using
 
 **Tuple Struct**: `()`
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **SystemSet**
   - `fn is_anonymous(self: &Self) -> bool`
   - `fn dyn_clone(self: &Self) -> Box<dyn SystemSet>`
@@ -47,6 +43,10 @@ A [`SystemSet`] implicitly created when using
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -251,10 +251,6 @@ This kind of set is automatically populated and thus has some special rules:
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, _other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **SystemSet**
@@ -262,6 +258,10 @@ This kind of set is automatically populated and thus has some special rules:
   - `fn dyn_clone(self: &Self) -> Box<dyn SystemSet>`
 - **Hash**
   - `fn hash<H>(self: &Self, _state: & mut H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, _other: &Self) -> bool`
 
 
 

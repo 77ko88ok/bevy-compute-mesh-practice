@@ -92,9 +92,6 @@ of service resistance in the context of a game engine.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, source: &Self)`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **Deref**
@@ -121,6 +118,9 @@ of service resistance in the context of a game engine.
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, source: &Self)`
 
 
 

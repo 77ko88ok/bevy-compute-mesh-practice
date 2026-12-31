@@ -26,18 +26,18 @@ Error that may be returned when calling [`UnsafeEntityCell::get_mut_by_id`].
 - `ComponentIsImmutable` - The [`Component`] is immutable. Creating a mutable reference violates its
 - `ComponentNotFound` - This [`Entity`] does not have the desired [`Component`].
 
-**Traits:** Error, Eq, Copy
+**Traits:** Copy, Error, Eq
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Display**
-  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Display**
+  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 
 
 
@@ -76,10 +76,10 @@ An interior-mutable reference to a particular [`Entity`] and all of its componen
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ContainsEntity**
   - `fn entity(self: &Self) -> Entity`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -183,7 +183,7 @@ fn split_world_access(world: &mut World) -> (OnlyResourceAccessWorld<'_>, OnlyCo
 - `fn get_non_send_mut_by_id(self: Self, component_id: ComponentId) -> Option<MutUntyped<'w>>` - Gets mutable access to `!Send` data with the id [`ComponentId`] if it exists.
 - `fn fallback_error_handler(self: &Self) -> ErrorHandler` - Convenience method for accessing the world's fallback error handler,
 
-**Traits:** Sync, Copy, Send
+**Traits:** Copy, Send, Sync
 
 **Trait Implementations:**
 

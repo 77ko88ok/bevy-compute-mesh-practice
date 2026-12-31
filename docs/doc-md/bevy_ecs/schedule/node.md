@@ -36,10 +36,10 @@ Error returned when there are ambiguous system conflicts detected.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -72,8 +72,6 @@ Compact storage of a [`NodeId`] pair.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from((a, b): (NodeId, NodeId)) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
@@ -82,6 +80,8 @@ Compact storage of a [`NodeId`] pair.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **From**
+  - `fn from((a, b): (NodeId, NodeId)) -> Self`
 
 
 
@@ -134,14 +134,14 @@ component list is empty, the systems conflict on [`World`] access in general
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -168,6 +168,10 @@ Unique identifier for a system or system set stored in a [`ScheduleGraph`].
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **GraphNodeId**
@@ -182,10 +186,6 @@ Unique identifier for a system or system set stored in a [`ScheduleGraph`].
   - `fn from(system: SystemKey) -> Self`
 - **From**
   - `fn from(set: SystemSetKey) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 
 
 
@@ -197,10 +197,16 @@ A unique identifier for a system in a [`ScheduleGraph`].
 
 **Tuple Struct**: `()`
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Default**
   - `fn default() -> Self`
 - **Ord**
@@ -217,12 +223,6 @@ A unique identifier for a system in a [`ScheduleGraph`].
   - `fn data(self: &Self) -> $crate::KeyData`
 - **GraphNodeId**
   - `fn kind(self: &Self) -> &'static str`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -238,6 +238,12 @@ A unique identifier for a system set in a [`ScheduleGraph`].
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **From**
@@ -254,12 +260,6 @@ A unique identifier for a system set in a [`ScheduleGraph`].
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Key**
   - `fn data(self: &Self) -> $crate::KeyData`
-- **Default**
-  - `fn default() -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -366,12 +366,12 @@ Container for systems in a schedule.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Index**
   - `fn index(self: &Self, key: SystemKey) -> &<Self as >::Output`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, key: SystemKey) -> & mut <Self as >::Output`
-- **Default**
-  - `fn default() -> Self`
 
 
 

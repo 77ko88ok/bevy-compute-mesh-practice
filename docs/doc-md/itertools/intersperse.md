@@ -76,14 +76,14 @@ See [`.intersperse_with()`](crate::Itertools::intersperse_with) for more informa
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

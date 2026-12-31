@@ -213,10 +213,10 @@ log = { version = "0.4", features = ["max_level_debug", "release_max_level_warn"
 
 **Trait Implementations:**
 
-- **Plugin**
-  - `fn build(self: &Self, app: & mut App)`
 - **Default**
   - `fn default() -> Self`
+- **Plugin**
+  - `fn build(self: &Self, app: & mut App)`
 
 
 

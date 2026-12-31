@@ -29,23 +29,23 @@ ID of the world passed to [`FromWorld::from_world`].
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **SparseSetIndex**
+  - `fn sparse_set_index(self: &Self) -> usize`
+  - `fn get_sparse_set_index(value: usize) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SystemParam**
   - `fn init_state(_: & mut World) -> <Self as >::State`
   - `fn init_access(_state: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, _world: & mut World)`
   - `fn get_param<'world, 'state>(_: &'state  mut <Self as >::State, _: &SystemMeta, world: UnsafeWorldCell<'world>, _: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **SparseSetIndex**
-  - `fn sparse_set_index(self: &Self) -> usize`
-  - `fn get_sparse_set_index(value: usize) -> Self`
 - **FromWorld**
   - `fn from_world(world: & mut World) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

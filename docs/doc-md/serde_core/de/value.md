@@ -116,8 +116,6 @@ deserializer. Always calls [`Visitor::visit_borrowed_bytes`].
 
 **Trait Implementations:**
 
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -154,6 +152,8 @@ deserializer. Always calls [`Visitor::visit_borrowed_bytes`].
   - `fn deserialize_enum<V>(self: Self, name: &'static str, variants: &'static [&'static str], visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -176,12 +176,6 @@ deserializer.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
-- **EnumAccess**
-  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_enum<V>(self: Self, name: &str, variants: &'static [&'static str], visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
@@ -216,6 +210,12 @@ deserializer.
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
+- **EnumAccess**
+  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -237,8 +237,6 @@ A deserializer holding a `&[u8]`. Always calls [`Visitor::visit_bytes`].
 
 **Trait Implementations:**
 
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -275,6 +273,8 @@ A deserializer holding a `&[u8]`. Always calls [`Visitor::visit_bytes`].
   - `fn deserialize_enum<V>(self: Self, name: &'static str, variants: &'static [&'static str], visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -296,6 +296,10 @@ a `char`.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -330,10 +334,6 @@ a `char`.
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -353,8 +353,6 @@ A deserializer holding a `Cow<str>`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_enum<V>(self: Self, name: &str, variants: &'static [&'static str], visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
@@ -393,6 +391,8 @@ A deserializer holding a `Cow<str>`.
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **EnumAccess**
   - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -411,8 +411,6 @@ A deserializer holding an `EnumAccess`.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -449,6 +447,8 @@ A deserializer holding an `EnumAccess`.
   - `fn clone(self: &Self) -> Self`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -461,6 +461,10 @@ A minimal representation of all possible errors that can occur using the
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Error**
@@ -471,10 +475,6 @@ A minimal representation of all possible errors that can occur using the
   - `fn clone(self: &Self) -> Self`
 - **Error**
   - `fn description(self: &Self) -> &str`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -496,10 +496,6 @@ an `f32`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -534,6 +530,10 @@ an `f32`.
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -614,8 +614,6 @@ an `i128`.
 
 **Trait Implementations:**
 
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -652,6 +650,8 @@ an `i128`.
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -732,6 +732,8 @@ an `i32`.
 
 **Trait Implementations:**
 
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -768,8 +770,6 @@ an `i32`.
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -850,6 +850,8 @@ an `i8`.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
@@ -886,8 +888,6 @@ an `i8`.
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -909,6 +909,8 @@ an `isize`.
 
 **Trait Implementations:**
 
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -945,8 +947,6 @@ an `isize`.
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -965,6 +965,8 @@ A deserializer holding a `MapAccess`.
 
 **Trait Implementations:**
 
+- **EnumAccess**
+  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserializer**
@@ -1003,8 +1005,6 @@ A deserializer holding a `MapAccess`.
   - `fn clone(self: &Self) -> Self`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **EnumAccess**
-  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
 
 
 
@@ -1021,18 +1021,11 @@ A deserializer that iterates over a map.
 
 **Methods:**
 
-- `fn new(iter: I) -> Self` - Construct a new `MapDeserializer<I, E>`.
 - `fn end(self: Self) -> Result<(), E>` - Check for remaining elements after passing a `MapDeserializer` to
+- `fn new(iter: I) -> Self` - Construct a new `MapDeserializer<I, E>`.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
-- **MapAccess**
-  - `fn next_key_seed<T>(self: & mut Self, seed: T) -> Result<Option<<T as >::Value>, <Self as >::Error>`
-  - `fn next_value_seed<T>(self: & mut Self, seed: T) -> Result<<T as >::Value, <Self as >::Error>`
-  - `fn next_entry_seed<TK, TV>(self: & mut Self, kseed: TK, vseed: TV) -> Result<Option<(<TK as >::Value, <TV as >::Value)>, <Self as >::Error>`
-  - `fn size_hint(self: &Self) -> Option<usize>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deserializer**
@@ -1072,6 +1065,13 @@ A deserializer that iterates over a map.
 - **SeqAccess**
   - `fn next_element_seed<T>(self: & mut Self, seed: T) -> Result<Option<<T as >::Value>, <Self as >::Error>`
   - `fn size_hint(self: &Self) -> Option<usize>`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
+- **MapAccess**
+  - `fn next_key_seed<T>(self: & mut Self, seed: T) -> Result<Option<<T as >::Value>, <Self as >::Error>`
+  - `fn next_value_seed<T>(self: & mut Self, seed: T) -> Result<<T as >::Value, <Self as >::Error>`
+  - `fn next_entry_seed<TK, TV>(self: & mut Self, kseed: TK, vseed: TV) -> Result<Option<(<TK as >::Value, <TV as >::Value)>, <Self as >::Error>`
+  - `fn size_hint(self: &Self) -> Option<usize>`
 
 
 
@@ -1090,6 +1090,8 @@ A deserializer holding a `SeqAccess`.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1126,8 +1128,6 @@ A deserializer holding a `SeqAccess`.
   - `fn clone(self: &Self) -> Self`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -1148,6 +1148,8 @@ A deserializer that iterates over a sequence.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1187,8 +1189,6 @@ A deserializer that iterates over a sequence.
 - **SeqAccess**
   - `fn next_element_seed<V>(self: & mut Self, seed: V) -> Result<Option<<V as >::Value>, <Self as >::Error>`
   - `fn size_hint(self: &Self) -> Option<usize>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1210,10 +1210,6 @@ A deserializer holding a `&str`.
 
 **Trait Implementations:**
 
-- **EnumAccess**
-  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deserializer**
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
   - `fn deserialize_enum<V>(self: Self, name: &str, variants: &'static [&'static str], visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
@@ -1250,6 +1246,10 @@ A deserializer holding a `&str`.
   - `fn into_deserializer(self: Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
+- **EnumAccess**
+  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1268,8 +1268,6 @@ A deserializer holding a `String`.
 
 **Trait Implementations:**
 
-- **EnumAccess**
-  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deserializer**
@@ -1308,6 +1306,8 @@ A deserializer holding a `String`.
   - `fn into_deserializer(self: Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
+- **EnumAccess**
+  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
 
 
 
@@ -1388,8 +1388,6 @@ a `u16`.
 
 **Trait Implementations:**
 
-- **IntoDeserializer**
-  - `fn into_deserializer(self: Self) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -1426,6 +1424,8 @@ a `u16`.
   - `fn deserialize_identifier<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_ignored_any<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
+- **IntoDeserializer**
+  - `fn into_deserializer(self: Self) -> Self`
 
 
 
@@ -1446,10 +1446,6 @@ A deserializer holding a `u32`.
 
 **Trait Implementations:**
 
-- **EnumAccess**
-  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1486,6 +1482,10 @@ A deserializer holding a `u32`.
   - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
+- **EnumAccess**
+  - `fn variant_seed<T>(self: Self, seed: T) -> Result<(<T as >::Value, <Self as >::Variant), <Self as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1507,10 +1507,6 @@ a `u64`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1545,6 +1541,10 @@ a `u64`.
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -1624,6 +1624,8 @@ A deserializer holding a `()`.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1660,8 +1662,6 @@ A deserializer holding a `()`.
   - `fn clone(self: &Self) -> Self`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -1683,6 +1683,10 @@ a `usize`.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 - **Deserializer**
   - `fn deserialize_bool<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
   - `fn deserialize_i8<V>(self: Self, visitor: V) -> $crate::__private::Result<<V as >::Value, <Self as $crate::de::Deserializer>::Error>`
@@ -1717,10 +1721,6 @@ a `usize`.
   - `fn deserialize_any<V>(self: Self, visitor: V) -> Result<<V as >::Value, <Self as >::Error>`
 - **IntoDeserializer**
   - `fn into_deserializer(self: Self) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, formatter: & mut fmt::Formatter) -> fmt::Result`
 
 
 

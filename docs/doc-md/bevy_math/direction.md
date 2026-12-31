@@ -74,7 +74,7 @@ A normalized vector pointing in a direction in 2D space
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Neg**
   - `fn neg(self: Self) -> <Self as >::Output`
 - **RelativeEq**
@@ -93,7 +93,7 @@ A normalized vector pointing in a direction in 2D space
 - **From**
   - `fn from(q: CompassQuadrant) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -198,7 +198,7 @@ A normalized vector pointing in a direction in 3D space
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **StableInterpolate**
   - `fn interpolate_stable(self: &Self, other: &Self, t: f32) -> Self`
 - **Neg**
@@ -210,7 +210,7 @@ A normalized vector pointing in a direction in 3D space
 - **Mul**
   - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -304,7 +304,7 @@ This may or may not be faster than [`Dir3`]: make sure to benchmark!
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Neg**
   - `fn neg(self: Self) -> <Self as >::Output`
 - **TryFrom**
@@ -318,7 +318,7 @@ This may or may not be faster than [`Dir3`]: make sure to benchmark!
 - **Mul**
   - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -366,7 +366,7 @@ A normalized vector pointing in a direction in 4D space
 - **Mul**
   - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -431,7 +431,7 @@ A normalized vector pointing in a direction in 4D space
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Neg**
   - `fn neg(self: Self) -> <Self as >::Output`
 

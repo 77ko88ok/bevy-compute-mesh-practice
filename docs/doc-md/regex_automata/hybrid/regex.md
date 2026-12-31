@@ -85,12 +85,12 @@ assert_eq!(b"foo\xFFarzz", &haystack[got.unwrap().range()]);
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Builder`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Default**
+  - `fn default() -> Builder`
 
 
 
@@ -225,6 +225,10 @@ assert_eq!(expected, got);
 
 **Methods:**
 
+- `fn try_search(self: &Self, cache: & mut Cache, input: &Input) -> Result<Option<Match>, MatchError>` - Returns the start and end offset of the leftmost match. If no match
+- `fn forward(self: &Self) -> &DFA` - Return the underlying lazy DFA responsible for forward matching.
+- `fn reverse(self: &Self) -> &DFA` - Return the underlying lazy DFA responsible for reverse matching.
+- `fn pattern_len(self: &Self) -> usize` - Returns the total number of patterns matched by this regex.
 - `fn is_match<'h, I>(self: &Self, cache: & mut Cache, input: I) -> bool` - Returns true if and only if this regex matches the given haystack.
 - `fn find<'h, I>(self: &Self, cache: & mut Cache, input: I) -> Option<Match>` - Returns the start and end offset of the leftmost match. If no match
 - `fn find_iter<'r, 'c, 'h, I>(self: &'r Self, cache: &'c  mut Cache, input: I) -> FindMatches<'r, 'c, 'h>` - Returns an iterator over all non-overlapping leftmost matches in the
@@ -233,10 +237,6 @@ assert_eq!(expected, got);
 - `fn builder() -> Builder` - Return a builder for configuring the construction of a `Regex`.
 - `fn create_cache(self: &Self) -> Cache` - Create a new cache for this `Regex`.
 - `fn reset_cache(self: &Self, cache: & mut Cache)` - Reset the given cache such that it can be used for searching with the
-- `fn try_search(self: &Self, cache: & mut Cache, input: &Input) -> Result<Option<Match>, MatchError>` - Returns the start and end offset of the leftmost match. If no match
-- `fn forward(self: &Self) -> &DFA` - Return the underlying lazy DFA responsible for forward matching.
-- `fn reverse(self: &Self) -> &DFA` - Return the underlying lazy DFA responsible for reverse matching.
-- `fn pattern_len(self: &Self) -> usize` - Returns the total number of patterns matched by this regex.
 
 **Trait Implementations:**
 

@@ -29,7 +29,7 @@ Add the following to your `Cargo.toml`:
 
 ```toml
 [dependencies.uuid]
-version = "1.29.3"
+version = "1.30.0"
 # Lets you generate random UUIDs
 features = [
     "v4",
@@ -90,15 +90,14 @@ Some UUID versions supersede others. Prefer version 6 over version 1 and version
 
 Other crate features can also be useful beyond the version support:
 
+* `js` - adds platform support for WebAssembly targets using JavaScript interop.
 * `serde` - adds the ability to serialize and deserialize a UUID using
   `serde`.
 * `arbitrary` - adds an `Arbitrary` trait implementation to `Uuid` for
   fuzzing.
-* `fast-rng` - uses a faster algorithm for generating random UUIDs when available.
-  This feature requires more dependencies to compile, but is just as suitable for
-  UUIDs as the default algorithm.
-* `rng-rand` - forces `rand` as the backend for randomness.
-* `rng-getrandom` - forces `getrandom` as the backend for randomness.
+* `rng-rand` - forces `rand` as the backend for randomness using `rand::ThreadLocalRng`.
+* `rng-getrandom` - forces `getrandom` as the backend for randomness using its configured backend.
+  This feature takes precedence over `rng-rand`.
 * `bytemuck` - adds a `Pod` trait implementation to `Uuid` for byte manipulation
 
 # Unstable features
@@ -127,7 +126,7 @@ For WebAssembly, enable the `js` feature:
 
 ```toml
 [dependencies.uuid]
-version = "1.29.3"
+version = "1.30.0"
 features = [
     "v4",
     "v7",
@@ -142,7 +141,7 @@ disable default features when building `uuid`:
 
 ```toml
 [dependencies.uuid]
-version = "1.29.3"
+version = "1.30.0"
 default-features = false
 ```
 

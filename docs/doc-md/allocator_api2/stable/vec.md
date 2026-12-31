@@ -267,11 +267,6 @@ The order has changed in the past and may change again.
 
 **Methods:**
 
-- `fn dedup(self: & mut Self)` - Removes consecutive repeated elements in the vector according to the
-- `fn into_flattened(self: Self) -> Vec<T, A>` - Takes a `Vec<[T; N]>` and flattens it into a `Vec<T>`.
-- `fn resize(self: & mut Self, new_len: usize, value: T)` - Resizes the `Vec` in-place so that `len` is equal to `new_len`.
-- `fn extend_from_slice(self: & mut Self, other: &[T])` - Clones and appends all elements in a slice to the `Vec`.
-- `fn extend_from_within<R>(self: & mut Self, src: R)` - Copies elements from `src` range to the end of the vector.
 - `fn new() -> Self` - Constructs a new, empty `Vec<T>`.
 - `fn with_capacity(capacity: usize) -> Self` - Constructs a new, empty `Vec<T>` with at least the specified capacity.
 - `fn from_raw_parts(ptr: *mut T, length: usize, capacity: usize) -> Self` - Creates a `Vec<T>` directly from a pointer, a capacity, and a length.
@@ -316,80 +311,85 @@ The order has changed in the past and may change again.
 - `fn leak<'a>(self: Self) -> &'a  mut [T]` - Consumes and leaks the `Vec`, returning a mutable reference to the contents,
 - `fn spare_capacity_mut(self: & mut Self) -> & mut [MaybeUninit<T>]` - Returns the remaining spare capacity of the vector as a slice of
 - `fn split_at_spare_mut(self: & mut Self) -> (& mut [T], & mut [MaybeUninit<T>])` - Returns vector content as a slice of `T`, along with the remaining spare
+- `fn dedup(self: & mut Self)` - Removes consecutive repeated elements in the vector according to the
+- `fn into_flattened(self: Self) -> Vec<T, A>` - Takes a `Vec<[T; N]>` and flattens it into a `Vec<T>`.
+- `fn resize(self: & mut Self, new_len: usize, value: T)` - Resizes the `Vec` in-place so that `len` is equal to `new_len`.
+- `fn extend_from_slice(self: & mut Self, other: &[T])` - Clones and appends all elements in a slice to the `Vec`.
+- `fn extend_from_within<R>(self: & mut Self, src: R)` - Copies elements from `src` range to the end of the vector.
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, other: &Self)`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
-- **From**
-  - `fn from(s: Box<[T; N], A>) -> Self` - Convert a boxed array into a vector by transferring ownership of
-- **PartialEq**
-  - `fn eq(self: &Self, other: &&[U]) -> bool`
-  - `fn ne(self: &Self, other: &&[U]) -> bool`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &&[U; N]) -> bool`
-  - `fn ne(self: &Self, other: &&[U; N]) -> bool`
-- **From**
-  - `fn from(s: Box<[T], A>) -> Self` - Convert a boxed slice into a vector by transferring ownership of
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter` - Creates a consuming iterator, that is, one that moves each value out of
-- **FromIterator**
-  - `fn from_iter<I>(iter: I) -> Vec<T>`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
-- **From**
-  - `fn from(s: &str) -> Vec<u8>` - Allocate a `Vec<u8>` and fill it with a UTF-8 string.
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **From**
-  - `fn from(s: [T; N]) -> Vec<T>`
-- **From**
-  - `fn from(s: & mut [T]) -> Vec<T>` - Allocate a `Vec<T>` and fill it by cloning `s`'s items.
-- **From**
-  - `fn from(s: &[T]) -> Vec<T>` - Allocate a `Vec<T>` and fill it by cloning `s`'s items.
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut [T]`
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut [T]`
+- **From**
+  - `fn from(s: Box<[T; N], A>) -> Self` - Convert a boxed array into a vector by transferring ownership of
 - **PartialEq**
   - `fn eq(self: &Self, other: && mut [U]) -> bool`
   - `fn ne(self: &Self, other: && mut [U]) -> bool`
 - **Deref**
   - `fn deref(self: &Self) -> &[T]`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &[T]`
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut Vec<T, A>`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &Vec<T, A>`
+- **From**
+  - `fn from(s: Box<[T], A>) -> Self` - Convert a boxed slice into a vector by transferring ownership of
 - **PartialEq**
   - `fn eq(self: &Self, other: &Vec<U, A2>) -> bool`
   - `fn ne(self: &Self, other: &Vec<U, A2>) -> bool`
 - **PartialEq**
   - `fn eq(self: &Self, other: &[U; N]) -> bool`
   - `fn ne(self: &Self, other: &[U; N]) -> bool`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, index: I) -> & mut <Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, index: I) -> &<Self as >::Output`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
+- **From**
+  - `fn from(s: &str) -> Vec<u8>` - Allocate a `Vec<u8>` and fill it with a UTF-8 string.
+- **PartialEq**
+  - `fn eq(self: &Self, other: &[U]) -> bool`
+  - `fn ne(self: &Self, other: &[U]) -> bool`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **From**
+  - `fn from(s: [T; N]) -> Vec<T>`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **From**
+  - `fn from(s: & mut [T]) -> Vec<T>` - Allocate a `Vec<T>` and fill it by cloning `s`'s items.
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, other: &Self)`
+- **From**
+  - `fn from(s: &[T]) -> Vec<T>` - Allocate a `Vec<T>` and fill it by cloning `s`'s items.
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut [T]`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[T]`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut Vec<T, A>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &&[U]) -> bool`
+  - `fn ne(self: &Self, other: &&[U]) -> bool`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &&[U; N]) -> bool`
+  - `fn ne(self: &Self, other: &&[U; N]) -> bool`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &Vec<T, A>`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter` - Creates a consuming iterator, that is, one that moves each value out of
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Vec<T>` - Creates an empty `Vec<T>`.
+- **FromIterator**
+  - `fn from_iter<I>(iter: I) -> Vec<T>`
 - **Drop**
   - `fn drop(self: & mut Self)`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, index: I) -> & mut <Self as >::Output`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> Ordering`
-- **Index**
-  - `fn index(self: &Self, index: I) -> &<Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &[U]) -> bool`
-  - `fn ne(self: &Self, other: &[U]) -> bool`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
 
 
 

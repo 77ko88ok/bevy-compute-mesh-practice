@@ -128,6 +128,8 @@ not return the archetype with the same components. The only exception to this is
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
@@ -138,8 +140,6 @@ not return the archetype with the same components. The only exception to this is
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -172,16 +172,16 @@ retrieved via [`Entities::get`].
 - `fn index(self: Self) -> usize` - Gets the index of the row.
 - `fn index_u32(self: Self) -> u32` - Gets the index of the row.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -208,11 +208,11 @@ For more information, see the *[module level documentation]*.
 **Trait Implementations:**
 
 - **Index**
-  - `fn index(self: &Self, index: RangeFrom<ArchetypeGeneration>) -> &<Self as >::Output`
-- **Index**
   - `fn index(self: &Self, index: ArchetypeId) -> &<Self as >::Output`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, index: ArchetypeId) -> & mut <Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, index: RangeFrom<ArchetypeGeneration>) -> &<Self as >::Output`
 
 
 

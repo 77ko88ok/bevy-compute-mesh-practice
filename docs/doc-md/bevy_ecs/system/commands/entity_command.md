@@ -121,7 +121,7 @@ An error that occurs when running an [`EntityCommand`] on a specific entity.
 **Trait Implementations:**
 
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**

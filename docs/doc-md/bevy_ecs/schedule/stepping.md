@@ -55,14 +55,14 @@ Resource for controlling system stepping behavior
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 

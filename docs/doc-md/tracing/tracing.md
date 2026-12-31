@@ -1038,6 +1038,46 @@ macro_rules! record_all {
 
 
 
+## tracing::span
+
+*Declarative Macro*
+
+Constructs a new span.
+
+See [the top-level documentation][lib] for details on the syntax accepted by
+this macro.
+
+[lib]: crate#using-the-macros
+
+# Examples
+
+Creating a new span:
+```
+# use tracing::{span, Level};
+# fn main() {
+let span = span!(Level::TRACE, "my span");
+let _enter = span.enter();
+// do work inside the span...
+# }
+```
+
+```rust
+macro_rules! span {
+    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
+    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
+    (target: $target:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
+    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
+    (parent: $parent:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
+    (parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
+    (target: $target:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
+    (target: $target:expr, $lvl:expr, $name:expr) => { ... };
+    ($lvl:expr, $name:expr, $($fields:tt)*) => { ... };
+    ($lvl:expr, $name:expr) => { ... };
+}
+```
+
+
+
 ## Module: span
 
  Spans represent periods of time in which a program was executing in a
@@ -1359,46 +1399,6 @@ macro_rules! record_all {
  [`follows_from`]: Span::follows_from()
  [guard]: Entered
  [parent]: #span-relationships
-
-
-
-## tracing::span
-
-*Declarative Macro*
-
-Constructs a new span.
-
-See [the top-level documentation][lib] for details on the syntax accepted by
-this macro.
-
-[lib]: crate#using-the-macros
-
-# Examples
-
-Creating a new span:
-```
-# use tracing::{span, Level};
-# fn main() {
-let span = span!(Level::TRACE, "my span");
-let _enter = span.enter();
-// do work inside the span...
-# }
-```
-
-```rust
-macro_rules! span {
-    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
-    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
-    (target: $target:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
-    (target: $target:expr, parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
-    (parent: $parent:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
-    (parent: $parent:expr, $lvl:expr, $name:expr) => { ... };
-    (target: $target:expr, $lvl:expr, $name:expr, $($fields:tt)*) => { ... };
-    (target: $target:expr, $lvl:expr, $name:expr) => { ... };
-    ($lvl:expr, $name:expr, $($fields:tt)*) => { ... };
-    ($lvl:expr, $name:expr) => { ... };
-}
-```
 
 
 

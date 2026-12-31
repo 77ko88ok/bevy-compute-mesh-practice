@@ -55,13 +55,13 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpuaddressmode).
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
@@ -87,13 +87,13 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufiltermode).
 **Trait Implementations:**
 
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
@@ -133,9 +133,9 @@ Subresource range within an image
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 
@@ -159,7 +159,7 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpumipmapfiltermode).
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
@@ -167,7 +167,7 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpumipmapfiltermode).
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
@@ -192,13 +192,13 @@ Color variation to use when sampler addressing mode is [`AddressMode::ClampToBor
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
@@ -241,7 +241,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpusamplerdescriptor).
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
@@ -249,7 +249,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpusamplerdescriptor).
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Default**
   - `fn default() -> Self`
 
@@ -277,11 +277,11 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpustoragetextureaccess).
 **Trait Implementations:**
 
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -312,11 +312,11 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpuimagecopybuffer).
 **Trait Implementations:**
 
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
@@ -350,7 +350,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpuimagedatalayout).
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **Clone**
@@ -358,7 +358,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpuimagedatalayout).
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 
@@ -389,11 +389,11 @@ https://gpuweb.github.io/gpuweb/#dictdef-gpuimagecopytexture).
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 
@@ -430,20 +430,20 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputextureaspect).
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -457,14 +457,10 @@ Order in which texture data is laid out in memory.
 - `LayerMajor` - The texture is laid out densely in memory as:
 - `MipMajor` - The texture is laid out densely in memory as:
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
@@ -475,6 +471,10 @@ Order in which texture data is laid out in memory.
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 
 
 
@@ -513,7 +513,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gputexturedescriptor).
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
@@ -523,7 +523,7 @@ https://gpuweb.github.io/gpuweb/#dictdef-gputexturedescriptor).
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 
@@ -541,22 +541,22 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputexturedimension).
 - `D2` - 2D texture
 - `D3` - 3D texture
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -579,6 +579,8 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputexturesampletype).
 
 **Trait Implementations:**
 
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **Clone**
@@ -588,11 +590,9 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputexturesampletype).
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 
 
 
@@ -610,6 +610,8 @@ Specifies a particular set of subresources in a texture.
 
 **Trait Implementations:**
 
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
@@ -617,9 +619,7 @@ Specifies a particular set of subresources in a texture.
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 
@@ -640,9 +640,9 @@ A texture transition for use with `CommandEncoder::transition_resources`.
 **Trait Implementations:**
 
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
@@ -693,18 +693,14 @@ https://gpuweb.github.io/gpuweb/#typedefdef-gputextureusageflags).
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+- **LowerHex**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **BitAnd**
   - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
 - **IntoIterator**
@@ -713,18 +709,20 @@ https://gpuweb.github.io/gpuweb/#typedefdef-gputextureusageflags).
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u32`
-  - `fn from_bits_retain(bits: u32) -> TextureUsages`
-  - `fn all_named() -> TextureUsages`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **UpperHex**
@@ -733,14 +731,16 @@ https://gpuweb.github.io/gpuweb/#typedefdef-gputextureusageflags).
   - `fn bitor(self: Self, other: TextureUsages) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 - **Sub**
   - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Flags**
+  - `fn bits(self: &Self) -> u32`
+  - `fn from_bits_retain(bits: u32) -> TextureUsages`
+  - `fn all_named() -> TextureUsages`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
-- **LowerHex**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 
 
 
@@ -781,12 +781,26 @@ Similar to `TextureUsages`, but used only for `CommandEncoder::transition_resour
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Sub**
+  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Flags**
+  - `fn bits(self: &Self) -> u16`
+  - `fn from_bits_retain(bits: u16) -> TextureUses`
+  - `fn all_named() -> TextureUses`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
 - **BitAnd**
@@ -799,36 +813,22 @@ Similar to `TextureUsages`, but used only for `CommandEncoder::transition_resour
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u16`
-  - `fn from_bits_retain(bits: u16) -> TextureUses`
-  - `fn all_named() -> TextureUses`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **UpperHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOr**
   - `fn bitor(self: Self, other: TextureUses) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Sub**
-  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -869,11 +869,11 @@ https://gpuweb.github.io/gpuweb/#dictdef-gputextureviewdescriptor).
 **Trait Implementations:**
 
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
@@ -908,20 +908,20 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputextureviewdimension).
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
 
 
 

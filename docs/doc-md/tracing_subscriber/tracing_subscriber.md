@@ -65,7 +65,7 @@ First, add this to your `Cargo.toml` file:
 tracing-subscriber = "0.3"
 ```
 
-*Compiler support: [requires `rustc` 1.65+][msrv]*
+*Compiler support: [requires `rustc` 1.71+][msrv]*
 
 [msrv]: super#supported-rust-versions
 

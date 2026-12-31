@@ -134,8 +134,6 @@ assert_eq!(value.unwrap().as_str(), "Hello, World!");
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &OnceCell<T>) -> bool`
 - **From**
   - `fn from(value: T) -> Self`
 - **Clone**
@@ -145,6 +143,8 @@ assert_eq!(value.unwrap().as_str(), "Hello, World!");
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> OnceCell<T>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &OnceCell<T>) -> bool`
 
 
 

@@ -61,8 +61,6 @@ Trait implemented for
 
 **Methods:**
 
-- `fn stride(self: Self) -> SizeValue`
-- `fn el_padding(self: Self) -> u64`
 - `fn col_padding(self: Self) -> u64`
 - `fn from_alignment_and_size(alignment: u64, size: u64) -> Self`
 - `fn alignment(self: Self) -> AlignmentValue`
@@ -74,6 +72,8 @@ Trait implemented for
 - `fn offset(self: Self, i: usize) -> u64`
 - `fn last_offset(self: Self) -> u64`
 - `fn padding(self: Self, i: usize) -> u64`
+- `fn stride(self: Self) -> SizeValue`
+- `fn el_padding(self: Self) -> u64`
 
 
 

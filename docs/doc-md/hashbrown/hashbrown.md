@@ -14,7 +14,45 @@
 
 - [`TryReserveError`](#tryreserveerror) - The error type for `try_reserve` methods.
 
+**Traits**
+
+- [`Equivalent`](#equivalent) - Key equivalence trait.
+
+**Type Aliases**
+
+- [`DefaultHashBuilder`](#defaulthashbuilder) - Default hasher for [`HashMap`] and [`HashSet`].
+
 ---
+
+## hashbrown::DefaultHashBuilder
+
+*Type Alias*: `foldhash::fast::RandomState`
+
+Default hasher for [`HashMap`] and [`HashSet`].
+
+
+
+## hashbrown::Equivalent
+
+*Trait*
+
+Key equivalence trait.
+
+This trait defines the function used to compare the input value with the
+map keys (or set values) during a lookup operation such as [`HashMap::get`]
+or [`HashSet::contains`].
+It is provided with a blanket implementation based on the
+[`Borrow`](core::borrow::Borrow) trait.
+
+# Correctness
+
+Equivalent values must hash to the same value.
+
+**Methods:**
+
+- `equivalent`: Checks if this value is equivalent to the given key.
+
+
 
 ## hashbrown::TryReserveError
 

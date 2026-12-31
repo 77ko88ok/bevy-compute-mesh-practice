@@ -48,8 +48,6 @@ Animation system set. This exists in [`PostUpdate`].
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
@@ -58,6 +56,8 @@ Animation system set. This exists in [`PostUpdate`].
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SystemSet**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::SystemSet>`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -75,8 +75,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **ScheduleLabel**
-  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -87,6 +85,8 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **ScheduleLabel**
+  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 
 
 
@@ -105,10 +105,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
@@ -117,6 +113,10 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -135,10 +135,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
@@ -147,6 +143,10 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -235,8 +235,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **ScheduleLabel**
-  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -247,6 +245,8 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **ScheduleLabel**
+  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 
 
 
@@ -332,18 +332,18 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -405,10 +405,6 @@ See [`RenderPlugin`] and [`PipelinedRenderingPlugin`] for more details.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
@@ -417,6 +413,10 @@ See [`RenderPlugin`] and [`PipelinedRenderingPlugin`] for more details.
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -482,8 +482,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **ScheduleLabel**
-  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -494,6 +492,8 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **ScheduleLabel**
+  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 
 
 
@@ -516,18 +516,18 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
+- **Default**
+  - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -545,18 +545,18 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -614,8 +614,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **ScheduleLabel**
-  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -626,6 +624,8 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **ScheduleLabel**
+  - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 
 
 
@@ -708,10 +708,6 @@ This runs after [`Update`] and before [`PostUpdate`]. See the [`Main`] schedule 
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
@@ -720,6 +716,10 @@ This runs after [`Update`] and before [`PostUpdate`]. See the [`Main`] schedule 
   - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
+- **Default**
+  - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -737,8 +737,6 @@ See the [`Main`] schedule for some details about how schedules are run.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ScheduleLabel**
   - `fn dyn_clone(self: &Self) -> alloc::boxed::Box<dyn bevy_ecs::schedule::ScheduleLabel>`
 - **Default**
@@ -749,6 +747,8 @@ See the [`Main`] schedule for some details about how schedules are run.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

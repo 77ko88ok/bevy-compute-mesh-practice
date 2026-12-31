@@ -32,8 +32,6 @@ See [`multipeek()`] for more information.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -42,6 +40,8 @@ See [`multipeek()`] for more information.
   - `fn peeking_next<F>(self: & mut Self, accept: F) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

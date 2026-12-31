@@ -36,17 +36,17 @@ This iterator is created by [`SecondaryMap::drain`].
 - K
 - V
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<(K, V)>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Drop**
   - `fn drop(self: & mut Self)`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<(K, V)>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 
@@ -96,7 +96,7 @@ provided by the [`IntoIterator`] trait.
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
@@ -125,13 +125,13 @@ This iterator is created by [`SecondaryMap::iter`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, &'a V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -177,13 +177,13 @@ This iterator is created by [`SecondaryMap::keys`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<K>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -298,12 +298,6 @@ ammo[alice] = 0;
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 - **FromIterator**
   - `fn from_iter<I>(iter: I) -> Self`
 - **Default**
@@ -318,6 +312,12 @@ ammo[alice] = 0;
   - `fn index(self: &Self, key: K) -> &V`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 
 
 
@@ -385,7 +385,7 @@ This iterator is created by [`SecondaryMap::values_mut`].
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 

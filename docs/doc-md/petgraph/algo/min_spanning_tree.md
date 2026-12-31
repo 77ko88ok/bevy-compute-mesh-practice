@@ -29,12 +29,12 @@ then iterate Edge elements from computed minimum spanning forest.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

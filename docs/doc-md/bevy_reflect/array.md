@@ -100,10 +100,10 @@ A container for compile-time array info.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -151,24 +151,10 @@ can be mutated— just that the _number_ of items cannot change.
 
 **Trait Implementations:**
 
-- **FromIterator**
-  - `fn from_iter<I>(values: I) -> Self`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Array**
-  - `fn get(self: &Self, index: usize) -> Option<&dyn PartialReflect>`
-  - `fn get_mut(self: & mut Self, index: usize) -> Option<& mut dyn PartialReflect>`
-  - `fn len(self: &Self) -> usize`
-  - `fn iter(self: &Self) -> ArrayIter`
-  - `fn drain(self: Box<Self>) -> Vec<Box<dyn PartialReflect>>`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> Option<&'static TypeInfo>`
   - `fn into_partial_reflect(self: Box<Self>) -> Box<dyn PartialReflect>`
@@ -190,6 +176,20 @@ can be mutated— just that the _number_ of items cannot change.
   - `fn is_dynamic(self: &Self) -> bool`
 - **FromIterator**
   - `fn from_iter<I>(values: I) -> Self`
+- **FromIterator**
+  - `fn from_iter<I>(values: I) -> Self`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Array**
+  - `fn get(self: &Self, index: usize) -> Option<&dyn PartialReflect>`
+  - `fn get_mut(self: & mut Self, index: usize) -> Option<& mut dyn PartialReflect>`
+  - `fn len(self: &Self) -> usize`
+  - `fn iter(self: &Self) -> ArrayIter`
+  - `fn drain(self: Box<Self>) -> Vec<Box<dyn PartialReflect>>`
 
 
 

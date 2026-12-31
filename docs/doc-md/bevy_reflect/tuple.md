@@ -39,6 +39,8 @@ A tuple which allows fields to be added at runtime.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **TypePath**
   - `fn type_path() -> &'static str`
   - `fn short_type_path() -> &'static str`
@@ -75,8 +77,6 @@ A tuple which allows fields to be added at runtime.
   - `fn field_len(self: &Self) -> usize`
   - `fn iter_fields(self: &Self) -> TupleFieldIter`
   - `fn drain(self: Box<Self>) -> Vec<Box<dyn PartialReflect>>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

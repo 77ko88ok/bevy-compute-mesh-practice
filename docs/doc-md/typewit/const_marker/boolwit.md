@@ -227,7 +227,7 @@ impl Boolean for Bool<false> {
 - `fn unwrap_false(self: Self) -> TypeEq<B, Bool<false>>` - Gets a proof of `B == Bool<false>`.
 - `fn expect_false(self: Self, msg: &str) -> TypeEq<B, Bool<false>>` - Gets a proof of `B == Bool<false>`.
 
-**Traits:** MakeTypeWitness, Copy, TypeWitnessTypeArg
+**Traits:** TypeWitnessTypeArg, MakeTypeWitness, Copy
 
 **Trait Implementations:**
 

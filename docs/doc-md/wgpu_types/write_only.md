@@ -61,7 +61,7 @@ with some changes to ownership intended to minimize the pain of explicit reborro
 - `fn write(self: Self, value: T)` - Writes `value` into the memory pointed to by `self`.
 - `fn as_raw_ptr(self: & mut Self) -> NonNull<T>` - Returns a raw pointer to the memory this [`WriteOnly`] refers to.
 
-**Traits:** Sync, Send
+**Traits:** Send, Sync
 
 **Trait Implementations:**
 
@@ -102,13 +102,13 @@ See also [`WriteOnly::write_iter()`].
 
 **Trait Implementations:**
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 

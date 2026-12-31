@@ -116,21 +116,6 @@ but can be done by adding your message as a resource instead of using
 
 **Trait Implementations:**
 
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -147,12 +132,11 @@ but can be done by adding your message as a resource instead of using
   - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
   - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
-- **Component**
-  - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
-  - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
-  - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **TypePath**
@@ -173,6 +157,22 @@ but can be done by adding your message as a resource instead of using
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **FromReflect**
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **Component**
+  - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
+  - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
+  - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 

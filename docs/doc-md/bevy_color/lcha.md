@@ -53,53 +53,21 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: Srgba) -> Self`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **Alpha**
-  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
-  - `fn alpha(self: &Self) -> f32`
-  - `fn set_alpha(self: & mut Self, alpha: f32)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **From**
-  - `fn from(value: Oklcha) -> Self`
-- **From**
-  - `fn from(value: Okhwba) -> Self`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **From**
-  - `fn from(value: Okhsla) -> Self`
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Default**
   - `fn default() -> Self`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Hue**
   - `fn with_hue(self: &Self, hue: f32) -> Self`
   - `fn hue(self: &Self) -> f32`
   - `fn set_hue(self: & mut Self, hue: f32)`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **From**
   - `fn from(value: Hsla) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Mix**
   - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
 - **From**
@@ -108,8 +76,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **FromReflect**
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **From**
   - `fn from(value: Oklaba) -> Self`
 - **From**
@@ -132,6 +98,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
   - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
+- **From**
+  - `fn from(value: Color) -> Self`
 - **From**
   - `fn from(value: Hsva) -> Self`
 - **From**
@@ -162,6 +130,38 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn from_vec3(color: Vec3) -> Self`
 - **From**
   - `fn from(value: Xyza) -> Self`
+- **From**
+  - `fn from(value: Srgba) -> Self`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **Alpha**
+  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
+  - `fn alpha(self: &Self) -> f32`
+  - `fn set_alpha(self: & mut Self, alpha: f32)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **From**
+  - `fn from(value: Oklcha) -> Self`
+- **From**
+  - `fn from(value: Okhwba) -> Self`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **From**
+  - `fn from(value: Okhsla) -> Self`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
 
 
 

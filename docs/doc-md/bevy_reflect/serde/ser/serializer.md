@@ -63,8 +63,8 @@ assert_eq!(output, r#"{"my_crate::MyStruct":(value:123)}"#);
 
 **Methods:**
 
-- `fn new(value: &'a dyn PartialReflect, registry: &'a TypeRegistry) -> Self` - Creates a serializer with no processor.
 - `fn with_processor(value: &'a dyn PartialReflect, registry: &'a TypeRegistry, processor: &'a P) -> Self` - Creates a serializer with a processor.
+- `fn new(value: &'a dyn PartialReflect, registry: &'a TypeRegistry) -> Self` - Creates a serializer with no processor.
 
 **Trait Implementations:**
 
@@ -127,8 +127,8 @@ assert_eq!(output, r#"(value:123)"#);
 
 **Methods:**
 
-- `fn new(value: &'a dyn PartialReflect, registry: &'a TypeRegistry) -> Self` - Creates a serializer with no processor.
 - `fn with_processor(value: &'a dyn PartialReflect, registry: &'a TypeRegistry, processor: &'a P) -> Self` - Creates a serializer with a processor.
+- `fn new(value: &'a dyn PartialReflect, registry: &'a TypeRegistry) -> Self` - Creates a serializer with no processor.
 
 **Trait Implementations:**
 

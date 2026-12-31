@@ -30,14 +30,14 @@ Deterministic hasher based upon a random but fixed state.
 
 **Trait Implementations:**
 
-- **BuildHasher**
-  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **BuildHasher**
+  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 
 
 
@@ -62,10 +62,14 @@ See `PreHashMap` for a hashmap pre-configured to use [`Hashed`] keys.
 - `fn mutate<impl FnOnce(&mut V)>(self: & mut Self, func: impl Trait)` - Mutates the current value and re-computes the hash.
 - `fn hash(self: &Self) -> u64` - The pre-computed hash.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(value: V) -> Self`
+- **Hash**
+  - `fn hash<R>(self: &Self, state: & mut R)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -74,10 +78,6 @@ See `PreHashMap` for a hashmap pre-configured to use [`Hashed`] keys.
   - `fn eq(self: &Self, other: &Self) -> bool` - A fast impl of [`PartialEq`] that first checks that `other`'s pre-computed hash
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
-- **From**
-  - `fn from(value: V) -> Self`
-- **Hash**
-  - `fn hash<R>(self: &Self, state: & mut R)`
 
 
 
@@ -110,12 +110,12 @@ A [`BuildHasher`] that results in a [`PassHasher`].
 
 **Trait Implementations:**
 
-- **BuildHasher**
-  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
+- **BuildHasher**
+  - `fn build_hasher(self: &Self) -> <Self as >::Hasher`
 
 
 

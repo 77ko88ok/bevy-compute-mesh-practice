@@ -36,10 +36,12 @@ let iter: std::vec::IntoIter<_> = v.into_iter();
 - `fn as_mut_slice(self: & mut Self) -> & mut [T]` - Returns the remaining items of this iterator as a mutable slice.
 - `fn allocator(self: &Self) -> &A` - Returns a reference to the underlying allocator.
 
-**Traits:** FusedIterator, Send, ExactSizeIterator, Sync
+**Traits:** Send, ExactSizeIterator, Sync, FusedIterator
 
 **Trait Implementations:**
 
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[T]`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Drop**
@@ -52,8 +54,6 @@ let iter: std::vec::IntoIter<_> = v.into_iter();
   - `fn next(self: & mut Self) -> Option<T>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn count(self: Self) -> usize`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &[T]`
 
 
 

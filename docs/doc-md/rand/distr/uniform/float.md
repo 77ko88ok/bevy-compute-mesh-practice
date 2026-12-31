@@ -45,14 +45,6 @@ sampled.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **UniformSampler**
-  - `fn new<B1, B2>(low_b: B1, high_b: B2) -> Result<Self, Error>`
-  - `fn new_inclusive<B1, B2>(low_b: B1, high_b: B2) -> Result<Self, Error>`
-  - `fn sample<R>(self: &Self, rng: & mut R) -> <Self as >::X`
-  - `fn sample_single<R, B1, B2>(low_b: B1, high_b: B2, rng: & mut R) -> Result<<Self as >::X, Error>`
-  - `fn sample_single_inclusive<R, B1, B2>(low_b: B1, high_b: B2, rng: & mut R) -> Result<<Self as >::X, Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **UniformSampler**
@@ -63,6 +55,14 @@ sampled.
   - `fn sample_single_inclusive<R, B1, B2>(low_b: B1, high_b: B2, rng: & mut R) -> Result<<Self as >::X, Error>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **UniformSampler**
+  - `fn new<B1, B2>(low_b: B1, high_b: B2) -> Result<Self, Error>`
+  - `fn new_inclusive<B1, B2>(low_b: B1, high_b: B2) -> Result<Self, Error>`
+  - `fn sample<R>(self: &Self, rng: & mut R) -> <Self as >::X`
+  - `fn sample_single<R, B1, B2>(low_b: B1, high_b: B2, rng: & mut R) -> Result<<Self as >::X, Error>`
+  - `fn sample_single_inclusive<R, B1, B2>(low_b: B1, high_b: B2, rng: & mut R) -> Result<<Self as >::X, Error>`
 
 
 

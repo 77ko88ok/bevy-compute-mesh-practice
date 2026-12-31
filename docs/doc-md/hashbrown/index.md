@@ -15,11 +15,7 @@ The original C++ version of [SwissTable] can be found [here], and this
 
 ### [`hashbrown`](hashbrown.md)
 
-*1 enum, 3 modules*
-
-### [`hasher`](hasher.md)
-
-*2 structs*
+*1 enum, 1 trait, 1 type alias, 3 modules*
 
 ### [`map`](map.md)
 
@@ -27,15 +23,11 @@ The original C++ version of [SwissTable] can be found [here], and this
 
 ### [`map::HashMap`](map/HashMap.md)
 
-*9 functions*
+*10 functions*
 
-### [`map::VacantEntryRef`](map/VacantEntryRef.md)
+### [`raw::alloc::inner`](raw/alloc/inner.md)
 
-*1 function*
-
-### [`raw_entry`](raw_entry.md)
-
-*1 enum, 4 structs*
+*1 struct, 1 trait*
 
 ### [`set`](set.md)
 
@@ -43,13 +35,13 @@ The original C++ version of [SwissTable] can be found [here], and this
 
 ### [`set::HashSet`](set/HashSet.md)
 
-*6 functions*
+*7 functions*
 
 ### [`table`](table.md)
 
-*1 enum, 13 structs*
+*1 enum, 11 structs*
 
 ### [`table::HashTable`](table/HashTable.md)
 
-*12 functions*
+*6 functions*
 

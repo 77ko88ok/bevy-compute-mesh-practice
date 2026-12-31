@@ -53,20 +53,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **From**
-  - `fn from(value: Lcha) -> Self`
-- **From**
-  - `fn from(value: Srgba) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **From**
-  - `fn from(value: Oklcha) -> Self`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Mix**
-  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
 - **From**
   - `fn from(value: Okhwba) -> Self`
 - **Saturation**
@@ -79,8 +65,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn with_hue(self: &Self, hue: f32) -> Self`
   - `fn hue(self: &Self) -> f32`
   - `fn set_hue(self: & mut Self, hue: f32)`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **From**
   - `fn from(_: Hwba) -> Self`
 - **PartialReflect**
@@ -116,6 +100,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: Xyza) -> Self`
 - **From**
+  - `fn from(value: Color) -> Self`
+- **From**
   - `fn from(value: LinearRgba) -> Self`
 - **From**
   - `fn from(_: Hsla) -> Self`
@@ -130,7 +116,7 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: Laba) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -161,6 +147,20 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **From**
+  - `fn from(value: Lcha) -> Self`
+- **From**
+  - `fn from(value: Srgba) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(value: Oklcha) -> Self`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Mix**
+  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
 
 
 

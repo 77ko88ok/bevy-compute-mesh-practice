@@ -106,22 +106,22 @@ Ensure checkpoint details are kept private
 - T
 - S
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Offset**
   - `fn offset_from(self: &Self, start: &Self) -> usize`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -246,16 +246,16 @@ like [`Partial`].
 - `fn is_known(self: &Self) -> bool` - Indicates if we know how many bytes we need
 - `fn map<F>(self: Self, f: F) -> Self` - Maps a `Needed` to `Needed` by applying a function to a contained `Size` value.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

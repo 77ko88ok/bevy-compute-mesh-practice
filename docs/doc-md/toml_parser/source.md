@@ -69,12 +69,12 @@ Data encoded as TOML
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -107,18 +107,10 @@ Location within the [`Source`]
 - `fn after(self: &Self) -> Self`
 - `fn append(self: &Self, after: Self) -> Self` - Extend this `Raw` to the end of `after`
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **SourceIndex**
-  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
-- **Add**
-  - `fn add(self: Self, offset: usize) -> <Self as >::Output`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **AddAssign**
@@ -131,6 +123,14 @@ Location within the [`Source`]
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **SourceIndex**
+  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
+- **Add**
+  - `fn add(self: Self, offset: usize) -> <Self as >::Output`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 
 
 

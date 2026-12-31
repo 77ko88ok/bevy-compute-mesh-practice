@@ -129,7 +129,7 @@ fetching the entity's components.
 - `fn index(self: Self) -> usize` - Gets the index of the row as a [`usize`].
 - `fn index_u32(self: Self) -> u32` - Gets the index of the row as a [`usize`].
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
@@ -159,12 +159,12 @@ Can be accessed via [`Storages`](crate::storage::Storages)
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Index**
   - `fn index(self: &Self, index: TableId) -> &<Self as >::Output`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, index: TableId) -> & mut <Self as >::Output`
-- **Default**
-  - `fn default() -> Self`
 
 
 

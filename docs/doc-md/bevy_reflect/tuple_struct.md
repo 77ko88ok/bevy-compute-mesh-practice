@@ -37,6 +37,13 @@ A tuple struct which allows fields to be added at runtime.
 
 **Trait Implementations:**
 
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **TupleStruct**
+  - `fn field(self: &Self, index: usize) -> Option<&dyn PartialReflect>`
+  - `fn field_mut(self: & mut Self, index: usize) -> Option<& mut dyn PartialReflect>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> TupleStructFieldIter`
 - **From**
   - `fn from(value: DynamicTuple) -> Self`
 - **Default**
@@ -68,13 +75,6 @@ A tuple struct which allows fields to be added at runtime.
   - `fn from_iter<I>(fields: I) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> core::fmt::Result`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **TupleStruct**
-  - `fn field(self: &Self, index: usize) -> Option<&dyn PartialReflect>`
-  - `fn field_mut(self: & mut Self, index: usize) -> Option<& mut dyn PartialReflect>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> TupleStructFieldIter`
 
 
 

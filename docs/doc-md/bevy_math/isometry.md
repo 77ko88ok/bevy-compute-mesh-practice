@@ -111,7 +111,7 @@ let relative_iso = circle_iso.inverse_mul(rectangle_iso);
   - `fn default_epsilon() -> <Self as >::Epsilon`
   - `fn abs_diff_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **RelativeEq**
   - `fn default_max_relative() -> <Self as >::Epsilon`
   - `fn relative_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon, max_relative: <Self as >::Epsilon) -> bool`
@@ -121,7 +121,7 @@ let relative_iso = circle_iso.inverse_mul(rectangle_iso);
   - `fn default_max_ulps() -> u32`
   - `fn ulps_eq(self: &Self, other: &Self, epsilon: <Self as >::Epsilon, max_ulps: u32) -> bool`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **From**
   - `fn from(rotation: Rot2) -> Self`
 - **Mul**
@@ -360,7 +360,7 @@ let relative_iso = sphere_iso.inverse_mul(cuboid_iso);
 - **Mul**
   - `fn mul(self: Self, rhs: Vec3A) -> <Self as >::Output`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **From**
   - `fn from(translation: Vec3A) -> Self`
 - **Mul**
@@ -368,7 +368,7 @@ let relative_iso = sphere_iso.inverse_mul(cuboid_iso);
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **From**
   - `fn from(translation: Vec3) -> Self`
 - **Mul**

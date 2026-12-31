@@ -61,12 +61,12 @@ This struct is created by the [`Scope::spawn`] method and the
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **AsRawHandle**
   - `fn as_raw_handle(self: &Self) -> RawHandle`
 - **IntoRawHandle**
   - `fn into_raw_handle(self: Self) -> RawHandle`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

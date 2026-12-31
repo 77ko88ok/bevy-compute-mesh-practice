@@ -42,6 +42,19 @@ do not further use this value without first checking [`is_despawned`](Self::is_d
 
 **Methods:**
 
+- `fn with_related<R, impl Bundle>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Spawns an entity related to this entity (with the `R` relationship) by taking a bundle
+- `fn with_related_entities<R, impl FnOnce(&mut RelatedSpawner<R>)>(self: & mut Self, func: impl Trait) -> & mut Self` - Spawns entities related to this entity (with the `R` relationship) by taking a function that operates on a [`RelatedSpawner`].
+- `fn add_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`.
+- `fn detach_all_related<R>(self: & mut Self) -> & mut Self` - Removes the relation `R` between this entity and all its related entities.
+- `fn insert_related<R>(self: & mut Self, index: usize, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`, starting at this particular index.
+- `fn remove_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Removes the relation `R` between this entity and the given entities.
+- `fn replace_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
+- `fn replace_related_with_difference<R>(self: & mut Self, entities_to_unrelate: &[Entity], entities_to_relate: &[Entity], newly_related_entities: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
+- `fn add_one_related<R>(self: & mut Self, entity: Entity) -> & mut Self` - Relates the given entity to this with the relation `R`.
+- `fn despawn_related<S>(self: & mut Self) -> & mut Self` - Despawns entities that relate to this one via the given [`RelationshipTarget`].
+- `fn despawn_children(self: & mut Self) -> & mut Self` - Despawns the children of this entity.
+- `fn insert_recursive<S, impl Bundle + Clone>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Inserts a component or bundle of components into the entity and all related entities,
+- `fn remove_recursive<S, B>(self: & mut Self) -> & mut Self` - Removes a component or bundle of components of type `B` from the entity and all related entities,
 - `fn with_children<impl FnOnce(&mut ChildSpawner)>(self: & mut Self, func: impl Trait) -> & mut Self` - Spawns children of this entity (with a [`ChildOf`] relationship) by taking a function that operates on a [`ChildSpawner`].
 - `fn add_children(self: & mut Self, children: &[Entity]) -> & mut Self` - Adds the given children to this entity.
 - `fn detach_all_children(self: & mut Self) -> & mut Self` - Removes all the parent-child relationships from this entity.
@@ -142,19 +155,6 @@ do not further use this value without first checking [`is_despawned`](Self::is_d
 - `fn remove_reflect_with_registry<T>(self: & mut Self, component_type_path: Cow<'static, str>) -> & mut Self` - Same as [`remove_reflect`](EntityWorldMut::remove_reflect), but using
 - `fn take_reflect(self: & mut Self, component_type_path: Cow<'static, str>) -> Option<Box<dyn Reflect>>` - Takes from the entity the component or bundle with the given type path registered in [`AppTypeRegistry`].
 - `fn take_reflect_with_registry<T>(self: & mut Self, component_type_path: Cow<'static, str>) -> Option<Box<dyn Reflect>>` - Same as [`take_reflect`](EntityWorldMut::take_reflect), but using
-- `fn with_related<R, impl Bundle>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Spawns an entity related to this entity (with the `R` relationship) by taking a bundle
-- `fn with_related_entities<R, impl FnOnce(&mut RelatedSpawner<R>)>(self: & mut Self, func: impl Trait) -> & mut Self` - Spawns entities related to this entity (with the `R` relationship) by taking a function that operates on a [`RelatedSpawner`].
-- `fn add_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`.
-- `fn detach_all_related<R>(self: & mut Self) -> & mut Self` - Removes the relation `R` between this entity and all its related entities.
-- `fn insert_related<R>(self: & mut Self, index: usize, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`, starting at this particular index.
-- `fn remove_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Removes the relation `R` between this entity and the given entities.
-- `fn replace_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
-- `fn replace_related_with_difference<R>(self: & mut Self, entities_to_unrelate: &[Entity], entities_to_relate: &[Entity], newly_related_entities: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
-- `fn add_one_related<R>(self: & mut Self, entity: Entity) -> & mut Self` - Relates the given entity to this with the relation `R`.
-- `fn despawn_related<S>(self: & mut Self) -> & mut Self` - Despawns entities that relate to this one via the given [`RelationshipTarget`].
-- `fn despawn_children(self: & mut Self) -> & mut Self` - Despawns the children of this entity.
-- `fn insert_recursive<S, impl Bundle + Clone>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Inserts a component or bundle of components into the entity and all related entities,
-- `fn remove_recursive<S, B>(self: & mut Self) -> & mut Self` - Removes a component or bundle of components of type `B` from the entity and all related entities,
 
 
 

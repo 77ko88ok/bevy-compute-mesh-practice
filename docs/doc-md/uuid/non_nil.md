@@ -51,8 +51,6 @@ are the same size as `Uuid`.
 
 **Trait Implementations:**
 
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
@@ -75,6 +73,8 @@ are the same size as `Uuid`.
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Deserialize**
   - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 
 
 

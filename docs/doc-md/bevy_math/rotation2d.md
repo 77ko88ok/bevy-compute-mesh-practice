@@ -74,7 +74,7 @@ assert_relative_eq!(rotation1 * Vec2::X, Vec2::Y);
 **Trait Implementations:**
 
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **AbsDiffEq**
   - `fn default_epsilon() -> f32`
   - `fn abs_diff_eq(self: &Self, other: &Self, epsilon: f32) -> bool`
@@ -153,7 +153,7 @@ assert_relative_eq!(rotation1 * Vec2::X, Vec2::Y);
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 

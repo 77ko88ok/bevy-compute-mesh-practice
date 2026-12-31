@@ -73,12 +73,12 @@ This is returned by the [`Span::entered`] function.
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &Span`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Drop**
   - `fn drop(self: & mut Self)`
+- **Deref**
+  - `fn deref(self: &Self) -> &Span`
 
 
 

@@ -36,18 +36,18 @@ Adjacency list edge index type, a pair of integers.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -82,12 +82,10 @@ A reference to an edge of the graph.
 - E
 - Ix
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Ord**
@@ -101,6 +99,8 @@ A reference to an edge of the graph.
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -117,13 +117,13 @@ An iterator over the [`EdgeReference`] of all the edges of the graph.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -173,16 +173,10 @@ Space consumption: **O(|E|)**.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Build**
-  - `fn add_node(self: & mut Self, _weight: ()) -> NodeIndex<Ix>` - Adds a new node to the list. This allocates a new `Vec` and then should
-  - `fn add_edge(self: & mut Self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> Option<EdgeIndex<Ix>>` - Add an edge from `a` to `b` to the graph, with its associated
-  - `fn update_edge(self: & mut Self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix>` - Updates or adds an edge from `a` to `b` to the graph, with its associated
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **GraphProp**
   - `fn is_directed(self: &Self) -> bool`
+- **Default**
+  - `fn default() -> Self`
 - **EdgeCount**
   - `fn edge_count(self: &Self) -> usize` - Returns the number of edges in the list
 - **GetAdjacencyMatrix**
@@ -193,8 +187,8 @@ Space consumption: **O(|E|)**.
   - `fn edge_weight_mut(self: & mut Self, e: EdgeIndex<Ix>) -> Option<& mut E>` - Accesses the weight of edge `e`
 - **NodeCount**
   - `fn node_count(self: &Self) -> usize` - Returns the number of nodes in the list
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **DataMap**
   - `fn node_weight(self: &Self, n: <Self as >::NodeId) -> Option<&()>`
   - `fn edge_weight(self: &Self, e: EdgeIndex<Ix>) -> Option<&E>` - Accesses the weight of edge `e`
@@ -205,6 +199,12 @@ Space consumption: **O(|E|)**.
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
   - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Build**
+  - `fn add_node(self: & mut Self, _weight: ()) -> NodeIndex<Ix>` - Adds a new node to the list. This allocates a new `Vec` and then should
+  - `fn add_edge(self: & mut Self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> Option<EdgeIndex<Ix>>` - Add an edge from `a` to `b` to the graph, with its associated
+  - `fn update_edge(self: & mut Self, a: NodeIndex<Ix>, b: NodeIndex<Ix>, weight: E) -> EdgeIndex<Ix>` - Updates or adds an edge from `a` to `b` to the graph, with its associated
 
 
 
@@ -221,9 +221,6 @@ An iterator over the indices of the neighbors of a node.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
@@ -234,6 +231,9 @@ An iterator over the indices of the neighbors of a node.
   - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 
@@ -256,6 +256,8 @@ An iterator over all node indices in the graph.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn rfold<B, F>(self: Self, accum: B, f: F) -> B`
@@ -267,8 +269,6 @@ An iterator over all node indices in the graph.
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

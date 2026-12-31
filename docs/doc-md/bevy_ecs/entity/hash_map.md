@@ -41,6 +41,10 @@ A [`HashMap`] pre-configured to use [`EntityHash`] hashing.
 
 **Trait Implementations:**
 
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **FromIterator**
+  - `fn from_iter<I>(iterable: I) -> Self`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **TypePath**
@@ -74,9 +78,9 @@ A [`HashMap`] pre-configured to use [`EntityHash`] hashing.
 - **From**
   - `fn from(value: HashMap<K, V, EntityHash>) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
@@ -110,10 +114,6 @@ A [`HashMap`] pre-configured to use [`EntityHash`] hashing.
   - `fn default() -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self`
 
 
 
@@ -150,7 +150,7 @@ The map cannot be used after calling that method.
 - `fn from_into_keys_unchecked<S>(into_keys: hash_map::IntoKeys<K, V>) -> IntoKeys<K, V, S>` - Constructs a [`IntoKeys<K, V, S>`] from a [`hash_map::IntoKeys<K, V>`] unsafely.
 - `fn into_inner(self: Self) -> hash_map::IntoKeys<K, V>` - Returns the inner [`IntoKeys`](hash_map::IntoKeys).
 
-**Traits:** ExactSizeIterator, EntitySetIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator, EntitySetIterator
 
 **Trait Implementations:**
 
@@ -191,7 +191,7 @@ This struct is created by the [`keys`] method on [`EntityEquivalentHashMap`]. Se
 - `fn from_keys_unchecked<S>(keys: hash_map::Keys<'a, K, V>) -> Keys<'a, K, V, S>` - Constructs a [`Keys<'a, K, V, S>`] from a [`hash_map::Keys<'a, K, V>`] unsafely.
 - `fn into_inner(self: Self) -> hash_map::Keys<'a, K, V>` - Returns the inner [`Keys`](hash_map::Keys).
 
-**Traits:** EntitySetIterator, FusedIterator, ExactSizeIterator
+**Traits:** FusedIterator, ExactSizeIterator, EntitySetIterator
 
 **Trait Implementations:**
 

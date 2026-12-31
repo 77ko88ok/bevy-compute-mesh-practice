@@ -50,16 +50,16 @@ you may use the [`any_with_component`](crate::schedule::common_conditions::any_w
 
 **Trait Implementations:**
 
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **SystemParam**
   - `fn init_state(world: & mut World) -> <Self as >::State`
   - `fn init_access(state: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, world: & mut World)`
   - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 
 
 
@@ -613,6 +613,10 @@ fn system(query: Query<&ComponentA>) {
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **From**
   - `fn from(value: &'s  mut QueryLens<'w, Q, F>) -> Query<'s, 's, Q, F>`
 - **SystemParam**
@@ -621,10 +625,6 @@ fn system(query: Query<&ComponentA>) {
   - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -643,8 +643,8 @@ Call [`query`](QueryLens::query) or [`into`](Into::into) to construct the result
 
 **Methods:**
 
-- `fn query_inner(self: &Self) -> Query<'w, Q, F>` - Create a [`Query`] from the underlying [`QueryState`].
 - `fn query(self: & mut Self) -> Query<Q, F>` - Create a [`Query`] from the underlying [`QueryState`].
+- `fn query_inner(self: &Self) -> Query<'w, Q, F>` - Create a [`Query`] from the underlying [`QueryState`].
 
 **Trait Implementations:**
 
@@ -714,14 +714,14 @@ When mutable elements appear in [`Single`], use `.into_inner` to extract the tup
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **SystemParam**
   - `fn init_state(world: & mut World) -> <Self as >::State`
   - `fn init_access(state: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, world: & mut World)`
   - `fn get_param<'w, 's>(state: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 

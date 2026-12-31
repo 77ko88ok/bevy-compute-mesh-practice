@@ -32,7 +32,7 @@ An error that occurs when parsing reflect path strings.
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 
 
 

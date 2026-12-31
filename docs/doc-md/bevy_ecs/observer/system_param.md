@@ -30,9 +30,6 @@ includes control over event propagation.
 
 **Methods:**
 
-- `fn original_event_target(self: &Self) -> Entity` - Returns the original [`Entity`] that this [`EntityEvent`] targeted via [`EntityEvent::event_target`] when it was _first_ triggered,
-- `fn propagate(self: & mut Self, should_propagate: bool)` - Enables or disables event propagation, allowing the same event to trigger observers on a chain of different entities.
-- `fn get_propagate(self: &Self) -> bool` - Returns the value of the flag that controls event propagation. See [`propagate`] for more information.
 - `fn new(event: &'w  mut <E as >::Event, observer: Entity, trigger: &'w  mut EventPatternTrigger<'t, E>, trigger_context: &'w TriggerContext) -> Self` - Creates a new instance of [`On`] for the given triggered event.
 - `fn event_key(self: &Self) -> EventKey` - Returns the event type of this [`On`] instance.
 - `fn event(self: &Self) -> &<E as >::Event` - Returns a reference to the triggered event.
@@ -42,6 +39,9 @@ includes control over event propagation.
 - `fn trigger_mut(self: & mut Self) -> & mut EventPatternTrigger<'t, E>` - Returns the mutable [`Trigger`](crate::event::Trigger) context for this event.
 - `fn observer(self: &Self) -> Entity` - Returns the [`Entity`] of the [`Observer`] of the triggered event.
 - `fn caller(self: &Self) -> MaybeLocation` - Returns the source code location that triggered this observer, if the `track_location` cargo feature is enabled.
+- `fn original_event_target(self: &Self) -> Entity` - Returns the original [`Entity`] that this [`EntityEvent`] targeted via [`EntityEvent::event_target`] when it was _first_ triggered,
+- `fn propagate(self: & mut Self, should_propagate: bool)` - Enables or disables event propagation, allowing the same event to trigger observers on a chain of different entities.
+- `fn get_propagate(self: &Self) -> bool` - Returns the value of the flag that controls event propagation. See [`propagate`] for more information.
 
 **Trait Implementations:**
 

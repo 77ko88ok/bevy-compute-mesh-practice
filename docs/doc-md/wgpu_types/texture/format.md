@@ -40,22 +40,22 @@ ASTC block dimensions
 - `B12x10` - 12x10 block compressed texture. 16 bytes per block (1.07 bit/px).
 - `B12x12` - 12x12 block compressed texture. 16 bytes per block (0.89 bit/px).
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -70,22 +70,22 @@ ASTC RGBA channel
 - `UnormSrgb` - 8 bit integer RGBA, Srgb-color [0, 255] converted to/from linear-color float [0, 1] in shader.
 - `Hdr` - floating-point RGBA, linear-color float can be outside of the [0, 1] range.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 
 
 
@@ -122,62 +122,62 @@ Represents the different format channels of a texture format.
 - `fn iter(self: &Self) -> $crate::iter::Iter<TextureChannel>` - Yield a set of contained flags values.
 - `fn iter_names(self: &Self) -> $crate::iter::IterNames<TextureChannel>` - Yield a set of contained named flags values.
 
-**Traits:** Copy, PublicFlags, Eq
+**Traits:** Copy, Eq, PublicFlags
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **SubAssign**
-  - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
-- **Not**
-  - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u16`
-  - `fn from_bits_retain(bits: u16) -> TextureChannel`
-  - `fn all_named() -> TextureChannel`
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **UpperHex**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **BitOr**
-  - `fn bitor(self: Self, other: TextureChannel) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Sub**
-  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
-- **FromIterator**
-  - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
-- **LowerHex**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **BitAnd**
   - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
+- **Not**
+  - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **BitOr**
+  - `fn bitor(self: Self, other: TextureChannel) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
+- **Sub**
+  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Flags**
+  - `fn bits(self: &Self) -> u16`
+  - `fn from_bits_retain(bits: u16) -> TextureChannel`
+  - `fn all_named() -> TextureChannel`
+- **FromIterator**
+  - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
+- **LowerHex**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -319,10 +319,14 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputextureformat).
 - `fn is_srgb(self: &Self) -> bool` - Returns `true` for srgb formats.
 - `fn theoretical_memory_footprint(self: &Self, size: crate::Extent3d) -> u64` - Returns the theoretical memory footprint of a texture with the given format and dimensions.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Deserialize**
@@ -331,10 +335,6 @@ https://gpuweb.github.io/gpuweb/#enumdef-gputextureformat).
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 
 
 
@@ -377,20 +377,36 @@ Feature flags for a texture format.
 
 **Trait Implementations:**
 
+- **LowerHex**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
+- **BitAnd**
+  - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Extend**
+  - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Octal**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u32`
-  - `fn from_bits_retain(bits: u32) -> TextureFormatFeatureFlags`
-  - `fn all_named() -> TextureFormatFeatureFlags`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **UpperHex**
@@ -399,32 +415,16 @@ Feature flags for a texture format.
   - `fn bitor(self: Self, other: TextureFormatFeatureFlags) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 - **Sub**
   - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Flags**
+  - `fn bits(self: &Self) -> u32`
+  - `fn from_bits_retain(bits: u32) -> TextureFormatFeatureFlags`
+  - `fn all_named() -> TextureFormatFeatureFlags`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
-- **LowerHex**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **BitXorAssign**
-  - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **BitAnd**
-  - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Extend**
-  - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Octal**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 
 
 
@@ -440,22 +440,22 @@ Features are defined by WebGPU specification unless [`Features::TEXTURE_ADAPTER_
 - `allowed_usages: crate::TextureUsages` - Valid bits for `TextureDescriptor::Usage` provided for format creation.
 - `flags: TextureFormatFeatureFlags` - Additional property flags for the format.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 

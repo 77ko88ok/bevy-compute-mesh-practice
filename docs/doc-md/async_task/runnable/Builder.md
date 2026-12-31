@@ -21,6 +21,10 @@ you may want to associate a name with a task, or a priority for a priority queue
 method allows the user to attach arbitrary metadata to a task that is available through
 the [`Runnable`] or the [`Task`].
 
+The safe spawn methods require `M: Send + Sync + 'static` even for a local future because
+the waker can drop the metadata on another thread and can keep the metadata alive after
+both handles have been dropped.
+
 # Examples
 
 This example creates an executor that associates a "priority" number with each task, and

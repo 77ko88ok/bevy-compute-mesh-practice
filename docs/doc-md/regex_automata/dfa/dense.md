@@ -37,14 +37,14 @@ trait.
 
 **Trait Implementations:**
 
-- **Error**
-  - `fn source(self: &Self) -> Option<&dyn std::error::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Error**
+  - `fn source(self: &Self) -> Option<&dyn std::error::Error>`
 
 
 
@@ -127,12 +127,12 @@ assert_eq!(expected, got);
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Builder`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -288,8 +288,6 @@ assert_eq!(Some(expected), dfa.try_search_fwd(&Input::new("foo12345"))?);
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Automaton**
   - `fn is_special_state(self: &Self, id: StateID) -> bool`
   - `fn is_dead_state(self: &Self, id: StateID) -> bool`
@@ -310,6 +308,8 @@ assert_eq!(Some(expected), dfa.try_search_fwd(&Input::new("foo12345"))?);
   - `fn universal_start_state(self: &Self, mode: Anchored) -> Option<StateID>`
   - `fn accelerator(self: &Self, id: StateID) -> &[u8]`
   - `fn get_prefilter(self: &Self) -> Option<&Prefilter>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 

@@ -41,10 +41,14 @@ This struct is created by the [`drain`] method on [`EntityEquivalentIndexSet`]. 
 - `fn into_inner(self: Self) -> set::Drain<'a, K>` - Returns the inner [`Drain`](set::Drain).
 - `fn as_slice(self: &Self) -> &Slice<K>` - Returns a slice of the remaining entries in the iterator.$
 
-**Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator, EntitySetIterator
 
 **Trait Implementations:**
 
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -55,10 +59,6 @@ This struct is created by the [`drain`] method on [`EntityEquivalentIndexSet`]. 
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -89,41 +89,6 @@ An [`IndexSet`] pre-configured to use [`EntityHash`] hashing.
 
 **Trait Implementations:**
 
-- **Index**
-  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
-- **TupleStruct**
-  - `fn field(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::tuple_struct::TupleStructFieldIter`
-  - `fn to_dynamic_tuple_struct(self: &Self) -> ::core::result::Result<bevy_reflect::tuple_struct::DynamicTupleStruct, bevy_reflect::ReflectCloneError>`
-- **Index**
-  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeTo<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeToInclusive<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: usize) -> &K`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **From**
-  - `fn from(value: [K; N]) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &EntityEquivalentIndexSet<K>) -> bool`
-- **Default**
-  - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Extend**
@@ -157,7 +122,7 @@ An [`IndexSet`] pre-configured to use [`EntityHash`] hashing.
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
 - **PartialEq**
@@ -176,6 +141,41 @@ An [`IndexSet`] pre-configured to use [`EntityHash`] hashing.
   - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
 - **Index**
   - `fn index(self: &Self, key: RangeFrom<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
+- **TupleStruct**
+  - `fn field(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::tuple_struct::TupleStructFieldIter`
+  - `fn to_dynamic_tuple_struct(self: &Self) -> ::core::result::Result<bevy_reflect::tuple_struct::DynamicTupleStruct, bevy_reflect::ReflectCloneError>`
+- **Index**
+  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeTo<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeToInclusive<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: usize) -> &K`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **From**
+  - `fn from(value: [K; N]) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &EntityEquivalentIndexSet<K>) -> bool`
+- **Default**
+  - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 
@@ -213,12 +213,6 @@ This struct is created by the [`into_iter`] method on [`EntityEquivalentIndexSet
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -231,6 +225,12 @@ This struct is created by the [`into_iter`] method on [`EntityEquivalentIndexSet
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -257,10 +257,12 @@ This struct is created by the [`iter`] method on [`EntityEquivalentIndexSet`]. S
 - `fn into_inner(self: Self) -> set::Iter<'a, K>` - Returns the inner [`Iter`](set::Iter).
 - `fn as_slice(self: &Self) -> &Slice<K>` - Returns a slice of the remaining entries in the iterator.
 
-**Traits:** ExactSizeIterator, FusedIterator, EntitySetIterator
+**Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Clone**
@@ -277,8 +279,6 @@ This struct is created by the [`iter`] method on [`EntityEquivalentIndexSet`]. S
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -316,6 +316,10 @@ uses [`EntityHash`].
 
 **Trait Implementations:**
 
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **PartialOrd**
@@ -340,10 +344,6 @@ uses [`EntityHash`].
   - `fn index(self: &Self, key: RangeToInclusive<usize>) -> &Self`
 - **Index**
   - `fn index(self: &Self, key: usize) -> &K`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

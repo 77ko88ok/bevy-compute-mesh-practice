@@ -24,22 +24,22 @@ Dynamic storage buffer wrapper facilitating RW operations
 
 **Methods:**
 
-- `fn write<T>(self: & mut Self, value: &T) -> Result<u64>`
-- `fn read<T>(self: & mut Self, value: & mut T) -> Result<()>`
-- `fn create<T>(self: & mut Self) -> Result<T>`
 - `fn new(buffer: B) -> Self` - Creates a new dynamic storage buffer wrapper with an alignment of 256
 - `fn new_with_alignment(buffer: B, alignment: u64) -> Self` - Creates a new dynamic storage buffer wrapper with a given alignment.
 - `fn set_offset(self: & mut Self, offset: u64)`
 - `fn into_inner(self: Self) -> B`
+- `fn write<T>(self: & mut Self, value: &T) -> Result<u64>`
+- `fn read<T>(self: & mut Self, value: & mut T) -> Result<()>`
+- `fn create<T>(self: & mut Self) -> Result<T>`
 
 **Trait Implementations:**
 
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &B`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut B`
 - **From**
   - `fn from(buffer: B) -> Self`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &B`
 
 
 
@@ -54,22 +54,22 @@ Dynamic uniform buffer wrapper facilitating RW operations
 
 **Methods:**
 
+- `fn write<T>(self: & mut Self, value: &T) -> Result<u64>`
 - `fn read<T>(self: & mut Self, value: & mut T) -> Result<()>`
 - `fn create<T>(self: & mut Self) -> Result<T>`
 - `fn new(buffer: B) -> Self` - Creates a new dynamic uniform buffer wrapper with an alignment of 256
 - `fn new_with_alignment(buffer: B, alignment: u64) -> Self` - Creates a new dynamic uniform buffer wrapper with a given alignment.
 - `fn set_offset(self: & mut Self, offset: u64)`
 - `fn into_inner(self: Self) -> B`
-- `fn write<T>(self: & mut Self, value: &T) -> Result<u64>`
 
 **Trait Implementations:**
 
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &B`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut B`
 - **From**
   - `fn from(buffer: B) -> Self`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &B`
 
 
 
@@ -84,21 +84,21 @@ Storage buffer wrapper facilitating RW operations
 
 **Methods:**
 
-- `fn read<T>(self: &Self, value: & mut T) -> Result<()>`
-- `fn create<T>(self: &Self) -> Result<T>`
-- `fn write<T>(self: & mut Self, value: &T) -> Result<()>`
 - `fn new(buffer: B) -> Self`
 - `fn into_inner(self: Self) -> B`
 - `fn content_of<T, U>(item: &T) -> Result<U>`
+- `fn read<T>(self: &Self, value: & mut T) -> Result<()>`
+- `fn create<T>(self: &Self) -> Result<T>`
+- `fn write<T>(self: & mut Self, value: &T) -> Result<()>`
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(buffer: B) -> Self`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &B`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut B`
-- **From**
-  - `fn from(buffer: B) -> Self`
 
 
 
@@ -113,21 +113,21 @@ Uniform buffer wrapper facilitating RW operations
 
 **Methods:**
 
-- `fn write<T>(self: & mut Self, value: &T) -> Result<()>`
-- `fn read<T>(self: &Self, value: & mut T) -> Result<()>`
-- `fn create<T>(self: &Self) -> Result<T>`
 - `fn new(buffer: B) -> Self`
 - `fn into_inner(self: Self) -> B`
 - `fn content_of<T, U>(item: &T) -> Result<U>`
+- `fn write<T>(self: & mut Self, value: &T) -> Result<()>`
+- `fn read<T>(self: &Self, value: & mut T) -> Result<()>`
+- `fn create<T>(self: &Self) -> Result<T>`
 
 **Trait Implementations:**
 
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &B`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut B`
 - **From**
   - `fn from(buffer: B) -> Self`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &B`
 
 
 

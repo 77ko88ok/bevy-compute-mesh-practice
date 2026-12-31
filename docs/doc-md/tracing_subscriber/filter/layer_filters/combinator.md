@@ -32,6 +32,8 @@ method's documentation for details.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Filter**
@@ -44,8 +46,6 @@ method's documentation for details.
   - `fn on_enter(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_exit(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_close(self: &Self, id: Id, ctx: Context<S>)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -70,10 +70,6 @@ method's documentation for details.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Filter**
   - `fn enabled(self: &Self, meta: &Metadata, cx: &Context<S>) -> bool`
   - `fn callsite_enabled(self: &Self, meta: &'static Metadata<'static>) -> Interest`
@@ -84,6 +80,10 @@ method's documentation for details.
   - `fn on_enter(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_exit(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_close(self: &Self, id: Id, ctx: Context<S>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -107,6 +107,10 @@ method's documentation for details.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Filter**
   - `fn enabled(self: &Self, meta: &Metadata, cx: &Context<S>) -> bool`
   - `fn callsite_enabled(self: &Self, meta: &'static Metadata<'static>) -> Interest`
@@ -117,10 +121,6 @@ method's documentation for details.
   - `fn on_enter(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_exit(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_close(self: &Self, id: Id, ctx: Context<S>)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

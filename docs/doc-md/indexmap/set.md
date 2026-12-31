@@ -49,6 +49,14 @@ a value, and the method `.get_index` looks up the value by index.
 Internally, `IndexSet<T, S>` just holds an [`IndexMap<T, (), S>`](IndexMap). Thus the complexity
 of the two are the same for most methods.
 
+# Logic errors
+
+It is a logic error to modify a value while it is in the set so that its
+`Hash` or equality behavior changes. The [`MutableValues`] trait provides
+mutable access to values and documents this restriction. After such a
+modification, lookups can fail and the set can contain duplicate logical
+values. The set remains memory-safe, but its logical invariants no longer hold.
+
 # Examples
 
 ```
@@ -69,27 +77,12 @@ assert!(!letters.contains(&'y'));
 
 **Methods:**
 
-- `fn with_capacity_and_hasher(n: usize, hash_builder: S) -> Self` - Create a new set with capacity for `n` elements.
-- `fn with_hasher(hash_builder: S) -> Self` - Create a new set with `hash_builder`.
-- `fn capacity(self: &Self) -> usize` - Return the number of elements the set can hold without reallocating.
-- `fn hasher(self: &Self) -> &S` - Return a reference to the set's `BuildHasher`.
-- `fn len(self: &Self) -> usize` - Return the number of elements in the set.
-- `fn is_empty(self: &Self) -> bool` - Returns true if the set contains no elements.
-- `fn iter(self: &Self) -> Iter<T>` - Return an iterator over the values of the set, in their order
-- `fn clear(self: & mut Self)` - Remove all elements in the set, while preserving its capacity.
-- `fn truncate(self: & mut Self, len: usize)` - Shortens the set, keeping the first `len` elements and dropping the rest.
-- `fn drain<R>(self: & mut Self, range: R) -> Drain<T>` - Clears the `IndexSet` in the given index range, returning those values
-- `fn extract_if<F, R>(self: & mut Self, range: R, pred: F) -> ExtractIf<T, F>` - Creates an iterator which uses a closure to determine if a value should be removed,
-- `fn split_off(self: & mut Self, at: usize) -> Self` - Splits the collection into two at the given index.
-- `fn reserve(self: & mut Self, additional: usize)` - Reserve capacity for `additional` more values.
-- `fn reserve_exact(self: & mut Self, additional: usize)` - Reserve capacity for `additional` more values, without over-allocating.
-- `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Try to reserve capacity for `additional` more values.
-- `fn try_reserve_exact(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Try to reserve capacity for `additional` more values, without over-allocating.
-- `fn shrink_to_fit(self: & mut Self)` - Shrink the capacity of the set as much as possible.
-- `fn shrink_to(self: & mut Self, min_capacity: usize)` - Shrink the capacity of the set with a lower limit.
 - `fn pop(self: & mut Self) -> Option<T>` - Remove the last value
 - `fn pop_if<impl FnOnce(&T) -> bool>(self: & mut Self, predicate: impl Trait) -> Option<T>` - Removes and returns the last value from a set if the predicate
 - `fn retain<F>(self: & mut Self, keep: F)` - Scan through each value in the set and keep those where the
+- `fn select_nth_unstable(self: & mut Self, index: usize) -> (&Slice<T>, &T, &Slice<T>)` - Reorders the set such that the value at `index` is at a
+- `fn select_nth_unstable_by<F>(self: & mut Self, index: usize, compare: F) -> (&Slice<T>, &T, &Slice<T>)` - Reorders the set with a comparator function such that the value at `index` is at a
+- `fn select_nth_unstable_by_key<K, F>(self: & mut Self, index: usize, sort_key: F) -> (&Slice<T>, &T, &Slice<T>)` - Reorders the set with a sort-key extraction function such that the value at `index` is at a
 - `fn sort(self: & mut Self)` - Sort the set's values by their default ordering.
 - `fn sort_by<F>(self: & mut Self, cmp: F)` - Sort the set's values in place using the comparison function `cmp`.
 - `fn sorted_by<F>(self: Self, cmp: F) -> IntoIter<T>` - Sort the values of the set and return a by-value iterator of
@@ -150,32 +143,41 @@ assert!(!letters.contains(&'y'));
 - `fn is_disjoint<S2>(self: &Self, other: &IndexSet<T, S2>) -> bool` - Returns `true` if `self` has no elements in common with `other`.
 - `fn is_subset<S2>(self: &Self, other: &IndexSet<T, S2>) -> bool` - Returns `true` if all elements of `self` are contained in `other`.
 - `fn is_superset<S2>(self: &Self, other: &IndexSet<T, S2>) -> bool` - Returns `true` if all elements of `other` are contained in `self`.
+- `fn with_capacity_and_hasher(n: usize, hash_builder: S) -> Self` - Create a new set with capacity for `n` elements.
+- `fn with_hasher(hash_builder: S) -> Self` - Create a new set with `hash_builder`.
+- `fn capacity(self: &Self) -> usize` - Return the number of elements the set can hold without reallocating.
+- `fn hasher(self: &Self) -> &S` - Return a reference to the set's `BuildHasher`.
+- `fn len(self: &Self) -> usize` - Return the number of elements in the set.
+- `fn is_empty(self: &Self) -> bool` - Returns true if the set contains no elements.
+- `fn iter(self: &Self) -> Iter<T>` - Return an iterator over the values of the set, in their order
+- `fn clear(self: & mut Self)` - Remove all elements in the set, while preserving its capacity.
+- `fn truncate(self: & mut Self, len: usize)` - Shortens the set, keeping the first `len` elements and dropping the rest.
+- `fn drain<R>(self: & mut Self, range: R) -> Drain<T>` - Clears the `IndexSet` in the given index range, returning those values
+- `fn extract_if<F, R>(self: & mut Self, range: R, pred: F) -> ExtractIf<T, F>` - Creates an iterator which uses a closure to determine if a value should be removed,
+- `fn split_off(self: & mut Self, at: usize) -> Self` - Splits the collection into two at the given index.
+- `fn reserve(self: & mut Self, additional: usize)` - Reserve capacity for `additional` more values.
+- `fn reserve_exact(self: & mut Self, additional: usize)` - Reserve capacity for `additional` more values, without over-allocating.
+- `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Try to reserve capacity for `additional` more values.
+- `fn try_reserve_exact(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Try to reserve capacity for `additional` more values, without over-allocating.
+- `fn shrink_to_fit(self: & mut Self)` - Shrink the capacity of the set as much as possible.
+- `fn shrink_to(self: & mut Self, min_capacity: usize)` - Shrink the capacity of the set with a lower limit.
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, other: &Self)`
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Default**
-  - `fn default() -> Self` - Return an empty [`IndexSet`]
 - **Index**
   - `fn index(self: &Self, range: ops::Range<usize>) -> &<Self as >::Output`
+- **MutableValues**
+  - `fn get_full_mut2<Q>(self: & mut Self, value: &Q) -> Option<(usize, & mut T)>`
+  - `fn get_index_mut2(self: & mut Self, index: usize) -> Option<& mut T>`
+  - `fn retain2<F>(self: & mut Self, keep: F)`
 - **Serialize**
   - `fn serialize<Se>(self: &Self, serializer: Se) -> Result<<Se as >::Ok, <Se as >::Error>`
 - **From**
   - `fn from(arr: [T; N]) -> Self` - # Examples
 - **Index**
   - `fn index(self: &Self, range: ops::RangeFrom<usize>) -> &<Self as >::Output`
-- **MutableValues**
-  - `fn get_full_mut2<Q>(self: & mut Self, value: &Q) -> Option<(usize, & mut T)>`
-  - `fn get_index_mut2(self: & mut Self, index: usize) -> Option<& mut T>`
-  - `fn retain2<F>(self: & mut Self, keep: F)`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iterable: I)`
 - **Index**
@@ -200,6 +202,15 @@ assert!(!letters.contains(&'y'));
   - `fn index(self: &Self, range: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &IndexSet<T, S2>) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, other: &Self)`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Default**
+  - `fn default() -> Self` - Return an empty [`IndexSet`]
 
 
 

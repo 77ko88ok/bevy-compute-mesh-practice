@@ -27,14 +27,15 @@ use render::{
 //**** debug用 ****
 
 //use bevy::remote::{http::RemoteHttpPlugin, RemotePlugin};
-//use bevy::log::{
-//    LogPlugin,
-//}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
+use bevy::log::{
+    LogPlugin,
+}; // expected one of "off", "error", "warn", "info", "debug", "trace", or a number 0-5
+
+// bevy_debug_view
+//use bevygraph::BevyGraphPlugin;
 
 // **** debug用 ****
 
-// bevy_debug_view
-use bevygraph::BevyGraphPlugin;
 
 
 const SHADER_ASSET_PATH: &str = "shaders/compute_mesh.wesl";
@@ -55,20 +56,21 @@ fn main() {
     //        }
     //    ),
     //);
-
-    // DefaultPlugins
-    app.add_plugins(DefaultPlugins);
-
-
-
     // RemotePlugin
     //app
     //.add_plugins(RemotePlugin::default()) // for bevy-inspector
     //.add_plugins(RemoteHttpPlugin::default()); //for bevy-inspector
 
+
+
+    // DefaultPlugins
+    //app.add_plugins(DefaultPlugins);
+
+
     // bevy_mod_debugdump
-    //app.add_plugins(DefaultPlugins.build().disable::<LogPlugin>()); // disable LogPlugin so that you can pipe the output directly into `dot -Tsvg`
-    // app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
+    // disable LogPlugin so that you can pipe the output directly into `dot -Tsvg`
+    app.add_plugins(DefaultPlugins.build().disable::<LogPlugin>()); 
+
     
 
     // 本実装
@@ -81,16 +83,27 @@ fn main() {
         )
     )
     .insert_resource(ClearColor(Color::BLACK))
-    .add_systems(Startup, setup)
+    .add_systems(Startup, setup);
 
-    ;
-    //bevy_mod_debugdump::print_schedule_graph(&mut app, Update);
+    
+    //bevy_mod_debugdump .. in progress
+    //schedule_graph_dot(app: &mut app, Update);
+    //app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
+    //bevy_mod_debugdump::print_schedule_graph(&mut app, RenderGraph);
+
 
     // bevy_debug_view
-    app.add_plugins(BevyGraphPlugin::default());
-
+    //app.add_plugins(BevyGraphPlugin::default());
+    
     app.run();
     
 
    
 }
+
+
+// render graph dump
+//fn dump_render_schedule(app: &mut App) {
+//    let dot = schedule_graph_dot(app, bevy::render::Render, &Settings::default());
+//    dot
+//}

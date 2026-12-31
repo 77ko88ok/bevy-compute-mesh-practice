@@ -106,8 +106,8 @@ assert_eq!(value.take::<MyStruct>().unwrap(), MyStruct { value: 123 });
 
 **Methods:**
 
-- `fn new(registry: &'a TypeRegistry) -> Self` - Creates a deserializer with no processor.
 - `fn with_processor(registry: &'a TypeRegistry, processor: &'a  mut P) -> Self` - Creates a deserializer with a processor.
+- `fn new(registry: &'a TypeRegistry) -> Self` - Creates a deserializer with no processor.
 
 **Trait Implementations:**
 
@@ -208,9 +208,9 @@ assert_eq!(value.take::<MyStruct>().unwrap(), MyStruct { value: 123 });
 
 **Methods:**
 
-- `fn with_processor(registration: &'a TypeRegistration, registry: &'a TypeRegistry, processor: &'a  mut P) -> Self` - Creates a typed deserializer with a processor.
 - `fn new(registration: &'a TypeRegistration, registry: &'a TypeRegistry) -> Self` - Creates a typed deserializer with no processor.
 - `fn of<T>(registry: &'a TypeRegistry) -> Self` - Creates a new [`TypedReflectDeserializer`] for the given type `T`
+- `fn with_processor(registration: &'a TypeRegistration, registry: &'a TypeRegistry, processor: &'a  mut P) -> Self` - Creates a typed deserializer with a processor.
 
 **Trait Implementations:**
 

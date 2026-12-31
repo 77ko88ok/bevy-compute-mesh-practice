@@ -77,7 +77,7 @@ let lock = ShardedLock::new(5);
 - `fn new(value: T) -> ShardedLock<T>` - Creates a new sharded reader-writer lock.
 - `fn into_inner(self: Self) -> LockResult<T>` - Consumes this lock, returning the underlying data.
 
-**Traits:** Sync, Send
+**Traits:** Send, Sync
 
 **Trait Implementations:**
 
@@ -127,16 +127,16 @@ A guard used to release the exclusive write access of a [`ShardedLock`] when dro
 
 **Trait Implementations:**
 
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut T`
+- **Deref**
+  - `fn deref(self: &Self) -> &T`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Drop**
   - `fn drop(self: & mut Self)`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut T`
-- **Deref**
-  - `fn deref(self: &Self) -> &T`
 
 
 

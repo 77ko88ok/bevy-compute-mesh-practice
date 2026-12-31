@@ -66,14 +66,14 @@ default dispatcher when dropped.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self` - Returns the current default dispatcher
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(subscriber: S) -> Self`
+- **Default**
+  - `fn default() -> Self` - Returns the current default dispatcher
 
 
 

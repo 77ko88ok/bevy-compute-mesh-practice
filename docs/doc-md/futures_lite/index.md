@@ -3,7 +3,7 @@
 Futures, streams, and async I/O combinators.
 
 This crate is a subset of [futures] that compiles an order of magnitude faster, fixes minor
-warts in its API, fills in some obvious gaps, and removes almost all unsafe code from it.
+warts in its API, fills in some obvious gaps, and removes all unsafe code from it.
 
 In short, this crate aims to be more enjoyable than [futures] but still fully compatible with
 it.
@@ -50,5 +50,9 @@ fn main() {
 
 ### [`stream`](stream.md)
 
-*1 trait, 15 functions, 2 type aliases, 54 structs*
+*1 trait, 15 functions, 2 type aliases, 57 structs*
+
+### [`stream::Peekable`](stream/Peekable.md)
+
+*2 functions*
 

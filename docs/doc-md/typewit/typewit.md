@@ -1107,6 +1107,12 @@ typewit::type_fn!{
 
 
 
+## Module: type_ne
+
+[`TypeNe`]-related items
+
+
+
 ## typewit::type_ne
 
 *Declarative Macro*
@@ -1159,12 +1165,6 @@ macro_rules! type_ne {
     ($($rem:tt)*) => { ... };
 }
 ```
-
-
-
-## Module: type_ne
-
-[`TypeNe`]-related items
 
 
 

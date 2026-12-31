@@ -91,12 +91,12 @@ entities.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -124,12 +124,12 @@ An operation with stored systems failed.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **From**
   - `fn from(value: RunSystemError) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -200,7 +200,7 @@ yourself to ensure proper cleanup of registered systems.
 
 - `fn entity(self: &Self) -> Entity` - Returns the [`Entity`] of the registered system associated with this handle.
 
-**Traits:** FromTemplate, Eq
+**Traits:** Eq, FromTemplate
 
 **Trait Implementations:**
 
@@ -239,17 +239,17 @@ A [`Template`] that produces a [`SystemHandle`].
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(system: BoxedSystem<I, O>) -> Self`
+- **Template**
+  - `fn build_template(self: &Self, context: & mut TemplateContext) -> crate::Result<<Self as >::Output>`
+  - `fn clone_template(self: &Self) -> Self`
 - **From**
   - `fn from(handle: SystemHandle<I, O>) -> Self`
 - **From**
   - `fn from(id: SystemId<I, O>) -> Self`
-- **Template**
-  - `fn build_template(self: &Self, context: & mut TemplateContext) -> crate::Result<<Self as >::Output>`
-  - `fn clone_template(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
+- **From**
+  - `fn from(system: BoxedSystem<I, O>) -> Self`
 
 
 
@@ -290,14 +290,10 @@ and are created via [`World::register_system`].
 - `fn entity(self: Self) -> Entity` - Transforms a [`SystemId`] into the [`Entity`] that holds the one-shot system's state.
 - `fn from_entity(entity: Entity) -> Self` - Create [`SystemId`] from an [`Entity`]. Useful when you only have entity handles to avoid
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(handle: SystemHandle<I, O>) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **PartialEq**
@@ -306,6 +302,10 @@ and are created via [`World::register_system`].
   - `fn from(handle: &SystemHandle<I, O>) -> Self`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
+- **From**
+  - `fn from(handle: SystemHandle<I, O>) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -319,12 +319,12 @@ Marker [`Component`](bevy_ecs::component::Component) for identifying [`SystemId`
 
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
-- **Default**
-  - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 

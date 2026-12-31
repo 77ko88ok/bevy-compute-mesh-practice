@@ -23,22 +23,22 @@ new variant is not considered a breaking change.
 - `Parse(ast::Error)` - An error that occurred while translating concrete syntax into abstract
 - `Translate(hir::Error)` - An error that occurred while translating abstract syntax into a high
 
-**Traits:** Eq, Error
+**Traits:** Error, Eq
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(err: ast::Error) -> Error`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **From**
   - `fn from(err: hir::Error) -> Error`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(err: ast::Error) -> Error`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

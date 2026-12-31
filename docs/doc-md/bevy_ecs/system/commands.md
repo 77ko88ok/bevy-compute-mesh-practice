@@ -129,7 +129,7 @@ The [`error`](crate::error) module provides some simple error handlers for conve
 - `fn write_message<M>(self: & mut Self, message: M) -> & mut Self` - Writes an arbitrary [`Message`].
 - `fn run_schedule<impl ScheduleLabel>(self: & mut Self, label: impl Trait)` - Runs the schedule corresponding to the given [`ScheduleLabel`].
 
-**Traits:** Send, ReadOnlySystemParam, Sync
+**Traits:** Sync, Send, ReadOnlySystemParam
 
 **Trait Implementations:**
 
@@ -186,6 +186,19 @@ The [`error`](crate::error) module provides some simple error handlers for conve
 
 **Methods:**
 
+- `fn with_related<R, impl Bundle>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Spawns an entity related to this entity (with the `R` relationship) by taking a bundle
+- `fn with_related_entities<R, impl FnOnce(&mut RelatedSpawnerCommands<R>)>(self: & mut Self, func: impl Trait) -> & mut Self` - Spawns entities related to this entity (with the `R` relationship) by taking a function that operates on a [`RelatedSpawner`].
+- `fn add_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`.
+- `fn detach_all_related<R>(self: & mut Self) -> & mut Self` - Removes the relation `R` between this entity and all its related entities.
+- `fn insert_related<R>(self: & mut Self, index: usize, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`, starting at this particular index.
+- `fn add_one_related<R>(self: & mut Self, entity: Entity) -> & mut Self` - Relates the given entity to this with the relation `R`.
+- `fn remove_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Removes the relation `R` between this entity and the given entities.
+- `fn replace_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Replaces all the related entities with the given set of new related entities.
+- `fn replace_related_with_difference<R>(self: & mut Self, entities_to_unrelate: &[Entity], entities_to_relate: &[Entity], newly_related_entities: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
+- `fn despawn_related<S>(self: & mut Self) -> & mut Self` - Despawns entities that relate to this one via the given [`RelationshipTarget`].
+- `fn despawn_children(self: & mut Self) -> & mut Self` - Despawns the children of this entity.
+- `fn insert_recursive<S, impl Bundle + Clone>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Inserts a component or bundle of components into the entity and all related entities,
+- `fn remove_recursive<S, B>(self: & mut Self) -> & mut Self` - Removes a component or bundle of components of type `B` from the entity and all related entities,
 - `fn id(self: &Self) -> Entity` - Returns the [`Entity`] id of the entity.
 - `fn reborrow(self: & mut Self) -> EntityCommands` - Returns an [`EntityCommands`] with a smaller lifetime.
 - `fn entry<T>(self: & mut Self) -> EntityEntryCommands<T>` - Get an [`EntityEntryCommands`] for the [`Component`] `T`,
@@ -236,19 +249,6 @@ The [`error`](crate::error) module provides some simple error handlers for conve
 - `fn replace_children(self: & mut Self, children: &[Entity]) -> & mut Self` - Replaces the children on this entity with a new list of children.
 - `fn replace_children_with_difference(self: & mut Self, entities_to_unrelate: &[Entity], entities_to_relate: &[Entity], newly_related_entities: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
 - `fn with_child<impl Bundle>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Spawns the passed bundle and adds it to this entity as a child.
-- `fn with_related<R, impl Bundle>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Spawns an entity related to this entity (with the `R` relationship) by taking a bundle
-- `fn with_related_entities<R, impl FnOnce(&mut RelatedSpawnerCommands<R>)>(self: & mut Self, func: impl Trait) -> & mut Self` - Spawns entities related to this entity (with the `R` relationship) by taking a function that operates on a [`RelatedSpawner`].
-- `fn add_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`.
-- `fn detach_all_related<R>(self: & mut Self) -> & mut Self` - Removes the relation `R` between this entity and all its related entities.
-- `fn insert_related<R>(self: & mut Self, index: usize, related: &[Entity]) -> & mut Self` - Relates the given entities to this entity with the relation `R`, starting at this particular index.
-- `fn add_one_related<R>(self: & mut Self, entity: Entity) -> & mut Self` - Relates the given entity to this with the relation `R`.
-- `fn remove_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Removes the relation `R` between this entity and the given entities.
-- `fn replace_related<R>(self: & mut Self, related: &[Entity]) -> & mut Self` - Replaces all the related entities with the given set of new related entities.
-- `fn replace_related_with_difference<R>(self: & mut Self, entities_to_unrelate: &[Entity], entities_to_relate: &[Entity], newly_related_entities: &[Entity]) -> & mut Self` - Replaces all the related entities with a new set of entities.
-- `fn despawn_related<S>(self: & mut Self) -> & mut Self` - Despawns entities that relate to this one via the given [`RelationshipTarget`].
-- `fn despawn_children(self: & mut Self) -> & mut Self` - Despawns the children of this entity.
-- `fn insert_recursive<S, impl Bundle + Clone>(self: & mut Self, bundle: impl Trait) -> & mut Self` - Inserts a component or bundle of components into the entity and all related entities,
-- `fn remove_recursive<S, B>(self: & mut Self) -> & mut Self` - Removes a component or bundle of components of type `B` from the entity and all related entities,
 
 **Trait Implementations:**
 

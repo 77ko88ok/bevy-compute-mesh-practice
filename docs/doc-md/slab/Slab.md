@@ -1,227 +1,139 @@
-**slab**
+**slab > Slab**
 
-# Module: slab
+# Module: Slab
 
 ## Contents
 
-**Structs**
+**Functions**
 
-- [`Drain`](#drain) - A draining iterator for `Slab`
-- [`IntoIter`](#intoiter) - A consuming iterator over the values stored in a `Slab`
-- [`Iter`](#iter) - An iterator over the values stored in the `Slab`
-- [`IterMut`](#itermut) - A mutable iterator over the values stored in the `Slab`
-- [`Slab`](#slab) - Pre-allocated storage for a uniform data type
-- [`VacantEntry`](#vacantentry) - A handle to a vacant entry in a `Slab`.
-
-**Enums**
-
-- [`GetDisjointMutError`](#getdisjointmuterror) - The error type returned by [`Slab::get_disjoint_mut`].
+- [`get`](#get) - Return a reference to the value associated with the given key.
+- [`get2_mut`](#get2_mut) - Return two mutable references to the values associated with the two
+- [`get_disjoint_mut`](#get_disjoint_mut) - Returns mutable references to many indices at once.
+- [`get_mut`](#get_mut) - Return a mutable reference to the value associated with the given key.
+- [`remove`](#remove) - Remove and return the value associated with the given key.
+- [`try_remove`](#try_remove) - Tries to remove the value associated with the given key,
 
 ---
 
-## slab::Drain
+## slab::Slab::get
 
-*Struct*
+*Function*
 
-A draining iterator for `Slab`
+Return a reference to the value associated with the given key.
 
-**Generic Parameters:**
-- 'a
-- T
+If the given key is not associated with a value, then `None` is
+returned.
 
-**Traits:** FusedIterator
+# Examples
 
-**Trait Implementations:**
+```
+# use slab::*;
+let mut slab = Slab::new();
+let key = slab.insert("hello");
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
+assert_eq!(slab.get(key), Some(&"hello"));
+assert_eq!(slab.get(123), None);
+```
 
-
-
-## slab::GetDisjointMutError
-
-*Enum*
-
-The error type returned by [`Slab::get_disjoint_mut`].
-
-**Variants:**
-- `IndexVacant` - An index provided was not associated with a value.
-- `IndexOutOfBounds` - An index provided was out-of-bounds for the slab.
-- `OverlappingIndices` - Two indices provided were overlapping.
-
-**Traits:** Error, Eq
-
-**Trait Implementations:**
-
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+```rust
+fn get(self: &Self, key: usize) -> Option<&T>
+```
 
 
 
-## slab::IntoIter
+## slab::Slab::get2_mut
 
-*Struct*
+*Function*
 
-A consuming iterator over the values stored in a `Slab`
+Return two mutable references to the values associated with the two
+given keys simultaneously.
 
-**Generic Parameters:**
-- T
+If any one of the given keys is not associated with a value, then `None`
+is returned.
 
-**Traits:** FusedIterator
+This function can be used to get two mutable references out of one slab,
+so that you can manipulate both of them at the same time, eg. swap them.
 
-**Trait Implementations:**
+# Panics
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+This function will panic if `key1` and `key2` are the same.
 
+# Examples
 
+```
+# use slab::*;
+use std::mem;
 
-## slab::Iter
+let mut slab = Slab::new();
+let key1 = slab.insert(1);
+let key2 = slab.insert(2);
+let (value1, value2) = slab.get2_mut(key1, key2).unwrap();
+mem::swap(value1, value2);
+assert_eq!(slab[key1], 2);
+assert_eq!(slab[key2], 1);
+```
 
-*Struct*
-
-An iterator over the values stored in the `Slab`
-
-**Generic Parameters:**
-- 'a
-- T
-
-**Traits:** FusedIterator
-
-**Trait Implementations:**
-
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+```rust
+fn get2_mut(self: & mut Self, key1: usize, key2: usize) -> Option<(& mut T, & mut T)>
+```
 
 
 
-## slab::IterMut
+## slab::Slab::get_disjoint_mut
 
-*Struct*
+*Function*
 
-A mutable iterator over the values stored in the `Slab`
+Returns mutable references to many indices at once.
 
-**Generic Parameters:**
-- 'a
-- T
+Returns [`GetDisjointMutError`] if the indices are out of bounds,
+overlapping, or vacant.
 
-**Traits:** FusedIterator
-
-**Trait Implementations:**
-
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
+```rust
+fn get_disjoint_mut<const N>(self: & mut Self, keys: [usize; N]) -> Result<[& mut T; N], GetDisjointMutError>
+```
 
 
 
-## slab::Slab
+## slab::Slab::get_mut
 
-*Struct*
+*Function*
 
-Pre-allocated storage for a uniform data type
+Return a mutable reference to the value associated with the given key.
 
-See the [module documentation] for more details.
+If the given key is not associated with a value, then `None` is
+returned.
 
-[module documentation]: index.html
+# Examples
 
-**Generic Parameters:**
-- T
+```
+# use slab::*;
+let mut slab = Slab::new();
+let key = slab.insert("hello");
 
-**Methods:**
+*slab.get_mut(key).unwrap() = "world";
 
-- `fn new() -> Self` - Construct a new, empty `Slab`.
-- `fn with_capacity(capacity: usize) -> Slab<T>` - Construct a new, empty `Slab` with the specified capacity.
-- `fn capacity(self: &Self) -> usize` - Return the number of values the slab can store without reallocating.
-- `fn reserve(self: & mut Self, additional: usize)` - Reserve capacity for at least `additional` more values to be stored
-- `fn reserve_exact(self: & mut Self, additional: usize)` - Reserve the minimum capacity required to store exactly `additional`
-- `fn shrink_to_fit(self: & mut Self)` - Shrink the capacity of the slab as much as possible without invalidating keys.
-- `fn compact<F>(self: & mut Self, rekey: F)` - Reduce the capacity as much as possible, changing the key for elements when necessary.
-- `fn clear(self: & mut Self)` - Clear the slab of all values.
-- `fn len(self: &Self) -> usize` - Return the number of stored values.
-- `fn is_empty(self: &Self) -> bool` - Return `true` if there are no values stored in the slab.
-- `fn iter(self: &Self) -> Iter<T>` - Return an iterator over the slab.
-- `fn iter_mut(self: & mut Self) -> IterMut<T>` - Return an iterator that allows modifying each value.
-- `fn get(self: &Self, key: usize) -> Option<&T>` - Return a reference to the value associated with the given key.
-- `fn get_mut(self: & mut Self, key: usize) -> Option<& mut T>` - Return a mutable reference to the value associated with the given key.
-- `fn get2_mut(self: & mut Self, key1: usize, key2: usize) -> Option<(& mut T, & mut T)>` - Return two mutable references to the values associated with the two
-- `fn get_disjoint_mut<const N>(self: & mut Self, keys: [usize; N]) -> Result<[& mut T; N], GetDisjointMutError>` - Returns mutable references to many indices at once.
-- `fn get_unchecked(self: &Self, key: usize) -> &T` - Return a reference to the value associated with the given key without
-- `fn get_unchecked_mut(self: & mut Self, key: usize) -> & mut T` - Return a mutable reference to the value associated with the given key
-- `fn get2_unchecked_mut(self: & mut Self, key1: usize, key2: usize) -> (& mut T, & mut T)` - Return two mutable references to the values associated with the two
-- `fn key_of(self: &Self, present_element: &T) -> usize` - Get the key for an element in the slab.
-- `fn insert(self: & mut Self, val: T) -> usize` - Insert a value in the slab, returning key assigned to the value.
-- `fn vacant_key(self: &Self) -> usize` - Returns the key of the next vacant entry.
-- `fn vacant_entry(self: & mut Self) -> VacantEntry<T>` - Return a handle to a vacant entry allowing for further manipulation.
-- `fn try_remove(self: & mut Self, key: usize) -> Option<T>` - Tries to remove the value associated with the given key,
-- `fn remove(self: & mut Self, key: usize) -> T` - Remove and return the value associated with the given key.
-- `fn contains(self: &Self, key: usize) -> bool` - Return `true` if a value is associated with the given key.
-- `fn retain<F>(self: & mut Self, f: F)` - Retain only the elements specified by the predicate.
-- `fn drain(self: & mut Self) -> Drain<T>` - Return a draining iterator that removes all elements from the slab and
+assert_eq!(slab[key], "world");
+assert_eq!(slab.get_mut(123), None);
+```
 
-**Trait Implementations:**
-
-- **Default**
-  - `fn default() -> Self`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, source: &Self)`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> IntoIter<T>`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: usize) -> & mut T`
-- **Index**
-  - `fn index(self: &Self, key: usize) -> &T`
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut fmt::Formatter) -> fmt::Result`
+```rust
+fn get_mut(self: & mut Self, key: usize) -> Option<& mut T>
+```
 
 
 
-## slab::VacantEntry
+## slab::Slab::remove
 
-*Struct*
+*Function*
 
-A handle to a vacant entry in a `Slab`.
+Remove and return the value associated with the given key.
 
-`VacantEntry` allows constructing values with the key that they will be
-assigned to.
+The key is then released and may be associated with future stored
+values.
+
+# Panics
+
+Panics if `key` is not associated with a value.
 
 # Examples
 
@@ -229,31 +141,43 @@ assigned to.
 # use slab::*;
 let mut slab = Slab::new();
 
-let hello = {
-    let entry = slab.vacant_entry();
-    let key = entry.key();
+let hello = slab.insert("hello");
 
-    entry.insert((key, "hello"));
-    key
-};
-
-assert_eq!(hello, slab[hello].0);
-assert_eq!("hello", slab[hello].1);
+assert_eq!(slab.remove(hello), "hello");
+assert!(!slab.contains(hello));
 ```
 
-**Generic Parameters:**
-- 'a
-- T
+```rust
+fn remove(self: & mut Self, key: usize) -> T
+```
 
-**Methods:**
 
-- `fn insert(self: Self, val: T) -> &'a  mut T` - Insert a value in the entry, returning a mutable reference to the value.
-- `fn key(self: &Self) -> usize` - Return the key associated with this entry.
 
-**Trait Implementations:**
+## slab::Slab::try_remove
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+*Function*
+
+Tries to remove the value associated with the given key,
+returning the value if the key existed.
+
+The key is then released and may be associated with future stored
+values.
+
+# Examples
+
+```
+# use slab::*;
+let mut slab = Slab::new();
+
+let hello = slab.insert("hello");
+
+assert_eq!(slab.try_remove(hello), Some("hello"));
+assert!(!slab.contains(hello));
+```
+
+```rust
+fn try_remove(self: & mut Self, key: usize) -> Option<T>
+```
 
 
 

@@ -77,12 +77,12 @@ Running system failed.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: E) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(value: E) -> Self`
 
 
 
@@ -264,22 +264,18 @@ Bitflags representing system states and requirements.
 - `fn iter(self: &Self) -> $crate::iter::Iter<SystemStateFlags>` - Yield a set of contained flags values.
 - `fn iter_names(self: &Self) -> $crate::iter::IterNames<SystemStateFlags>` - Yield a set of contained named flags values.
 
-**Traits:** Eq, Copy, PublicFlags
+**Traits:** Copy, PublicFlags, Eq
 
 **Trait Implementations:**
 
-- **BitXorAssign**
-  - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **BitAnd**
-  - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Flags**
-  - `fn bits(self: &Self) -> u8`
-  - `fn from_bits_retain(bits: u8) -> SystemStateFlags`
-  - `fn all_named() -> SystemStateFlags`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **BitOr**
   - `fn bitor(self: Self, other: SystemStateFlags) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
 - **BitAndAssign**
@@ -288,10 +284,8 @@ Bitflags representing system states and requirements.
   - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **Octal**
@@ -308,8 +302,14 @@ Bitflags representing system states and requirements.
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+- **Flags**
+  - `fn bits(self: &Self) -> u8`
+  - `fn from_bits_retain(bits: u8) -> SystemStateFlags`
+  - `fn all_named() -> SystemStateFlags`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
+- **BitAnd**
+  - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
 
 
 

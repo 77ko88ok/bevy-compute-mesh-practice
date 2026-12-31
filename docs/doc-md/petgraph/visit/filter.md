@@ -46,18 +46,10 @@ include the edge or not.
 
 - `fn from_fn(graph: G, filter: F) -> Self` - Create an `EdgeFiltered` adaptor from the closure `filter`.
 
-**Traits:** GraphBase, Data, Copy, GraphProp, NodeCompactIndexable
+**Traits:** GraphProp, NodeCompactIndexable, GraphBase, Data, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **NodeCount**
-  - `fn node_count(self: &Self) -> usize`
-- **EdgeIndexable**
-  - `fn edge_bound(self: &Self) -> usize`
-  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
-  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
 - **NodeIndexable**
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
@@ -67,6 +59,14 @@ include the edge or not.
 - **Visitable**
   - `fn visit_map(self: &Self) -> <Self as >::Map`
   - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **NodeCount**
+  - `fn node_count(self: &Self) -> usize`
+- **EdgeIndexable**
+  - `fn edge_bound(self: &Self) -> usize`
+  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
+  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
 
 
 
@@ -130,13 +130,13 @@ A filtered neighbors-directed iterator.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -180,10 +180,16 @@ A node-filtering graph adaptor.
 
 - `fn from_fn(graph: G, filter: F) -> Self` - Create an `NodeFiltered` adaptor from the closure `filter`.
 
-**Traits:** GraphBase, Copy, GraphProp, Data
+**Traits:** GraphProp, Data, GraphBase, Copy
 
 **Trait Implementations:**
 
+- **EdgeIndexable**
+  - `fn edge_bound(self: &Self) -> usize`
+  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
+  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **DataMap**
   - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
   - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
@@ -196,12 +202,6 @@ A node-filtering graph adaptor.
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
   - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
-- **EdgeIndexable**
-  - `fn edge_bound(self: &Self) -> usize`
-  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
-  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -243,13 +243,13 @@ A filtered edges iterator.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 
@@ -266,13 +266,13 @@ A filtered neighbors iterator.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -289,13 +289,13 @@ A filtered node references iterator.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

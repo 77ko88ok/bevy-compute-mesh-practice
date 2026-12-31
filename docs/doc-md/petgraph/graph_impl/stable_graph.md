@@ -42,15 +42,15 @@ Note: `EdgeIndices` borrows a graph.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 
@@ -75,15 +75,15 @@ Reference to a `StableGraph` edge.
 
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, rhs: &Self) -> bool`
 - **EdgeRef**
   - `fn source(self: &Self) -> <Self as >::NodeId`
   - `fn target(self: &Self) -> <Self as >::NodeId`
   - `fn weight(self: &Self) -> &E`
   - `fn id(self: &Self) -> <Self as >::EdgeId`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, rhs: &Self) -> bool`
 
 
 
@@ -100,14 +100,14 @@ Iterator over all edges of a graph.
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 
@@ -148,13 +148,13 @@ Iterator over the multiple directed edges connecting a source node to a target n
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<EdgeReference<'a, E, Ix>>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -201,12 +201,12 @@ Iterator element type is `NodeIndex`.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<NodeIndex<Ix>>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -223,15 +223,15 @@ Iterator over the node indices of a graph.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 
@@ -248,8 +248,6 @@ Iterator over all nodes of a graph.
 
 **Trait Implementations:**
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
@@ -257,6 +255,8 @@ Iterator over all nodes of a graph.
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 
@@ -381,12 +381,51 @@ achieve parity.*
 
 **Trait Implementations:**
 
-- **Create**
-  - `fn with_capacity(nodes: usize, edges: usize) -> Self`
-- **EdgeCount**
-  - `fn edge_count(self: &Self) -> usize`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **From**
+  - `fn from(g: Graph<N, E, Ty, Ix>) -> Self`
+- **DataMapMut**
+  - `fn node_weight_mut(self: & mut Self, id: <Self as >::NodeId) -> Option<& mut <Self as >::NodeWeight>`
+  - `fn edge_weight_mut(self: & mut Self, id: <Self as >::EdgeId) -> Option<& mut <Self as >::EdgeWeight>`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, index: EdgeIndex<Ix>) -> & mut E`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **GetAdjacencyMatrix**
+  - `fn adjacency_matrix(self: &Self) -> FixedBitSet`
+  - `fn is_adjacent(self: &Self, matrix: &FixedBitSet, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, rhs: &Self)`
+- **DataMap**
+  - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
+  - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
+- **FromElements**
+  - `fn from_elements<I>(iterable: I) -> Self`
+- **Index**
+  - `fn index(self: &Self, index: NodeIndex<Ix>) -> &N`
+- **Visitable**
+  - `fn visit_map(self: &Self) -> FixedBitSet`
+  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
+- **NodeIndexable**
+  - `fn node_bound(self: &Self) -> usize` - Return an upper bound of the node indices in the graph
+  - `fn to_index(self: &Self, ix: NodeIndex<Ix>) -> usize`
+  - `fn from_index(self: &Self, ix: usize) -> <Self as >::NodeId`
+- **Build**
+  - `fn add_node(self: & mut Self, weight: <Self as >::NodeWeight) -> <Self as >::NodeId`
+  - `fn add_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> Option<<Self as >::EdgeId>`
+  - `fn update_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> <Self as >::EdgeId`
 - **Default**
   - `fn default() -> Self`
+- **Create**
+  - `fn with_capacity(nodes: usize, edges: usize) -> Self`
+- **FromGraph6**
+  - `fn from_graph6_string(graph6_string: String) -> Self`
+- **EdgeCount**
+  - `fn edge_count(self: &Self) -> usize`
 - **EdgeIndexable**
   - `fn edge_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, ix: EdgeIndex<Ix>) -> usize`
@@ -395,49 +434,10 @@ achieve parity.*
   - `fn node_count(self: &Self) -> usize`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, index: NodeIndex<Ix>) -> & mut N`
-- **Index**
-  - `fn index(self: &Self, index: EdgeIndex<Ix>) -> &E`
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **From**
-  - `fn from(g: Graph<N, E, Ty, Ix>) -> Self`
-- **FromGraph6**
-  - `fn from_graph6_string(graph6_string: String) -> Self`
-- **DataMapMut**
-  - `fn node_weight_mut(self: & mut Self, id: <Self as >::NodeId) -> Option<& mut <Self as >::NodeWeight>`
-  - `fn edge_weight_mut(self: & mut Self, id: <Self as >::EdgeId) -> Option<& mut <Self as >::EdgeWeight>`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **ToGraph6**
   - `fn graph6_string(self: &Self) -> String`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, index: EdgeIndex<Ix>) -> & mut E`
-- **GetAdjacencyMatrix**
-  - `fn adjacency_matrix(self: &Self) -> FixedBitSet`
-  - `fn is_adjacent(self: &Self, matrix: &FixedBitSet, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool`
-- **DataMap**
-  - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
-  - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **FromElements**
-  - `fn from_elements<I>(iterable: I) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, rhs: &Self)`
-- **Visitable**
-  - `fn visit_map(self: &Self) -> FixedBitSet`
-  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
-- **NodeIndexable**
-  - `fn node_bound(self: &Self) -> usize` - Return an upper bound of the node indices in the graph
-  - `fn to_index(self: &Self, ix: NodeIndex<Ix>) -> usize`
-  - `fn from_index(self: &Self, ix: usize) -> <Self as >::NodeId`
 - **Index**
-  - `fn index(self: &Self, index: NodeIndex<Ix>) -> &N`
-- **Build**
-  - `fn add_node(self: & mut Self, weight: <Self as >::NodeWeight) -> <Self as >::NodeId`
-  - `fn add_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> Option<<Self as >::EdgeId>`
-  - `fn update_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> <Self as >::EdgeId`
+  - `fn index(self: &Self, index: EdgeIndex<Ix>) -> &E`
 
 
 

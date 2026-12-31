@@ -29,6 +29,14 @@ for more information.
 
 **Trait Implementations:**
 
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Pointer**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **UpperExp**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **LowerExp**
@@ -41,14 +49,6 @@ for more information.
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Pointer**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -70,12 +70,12 @@ See [`.format_with()`](crate::Itertools::format_with) for more information.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

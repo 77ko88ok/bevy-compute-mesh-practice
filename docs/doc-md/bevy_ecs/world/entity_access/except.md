@@ -48,18 +48,20 @@ need access to all components, prefer a standard query with a
 - `fn get_by_id(self: &'w Self, component_id: ComponentId) -> Option<Ptr<'w>>` - Gets the component of the given [`ComponentId`] from the entity.
 - `fn get_mut_by_id<F>(self: & mut Self, component_id: ComponentId) -> Option<MutUntyped>` - Gets a [`MutUntyped`] of the component of the given [`ComponentId`] from the entity.
 
-**Traits:** EntityEquivalent, IterQueryData, SingleEntityQueryData, ArchetypeQueryData, Eq
+**Traits:** EntityEquivalent, Eq, SingleEntityQueryData, ArchetypeQueryData, IterQueryData
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(entity: &'w  mut EntityMutExcept<'s, B>) -> Self`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **ContainsEntity**
+  - `fn entity(self: &Self) -> Entity`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`EntityMutExcept`]'s comparison trait implementations match the underlying [`Entity`],
-- **ContainsEntity**
-  - `fn entity(self: &Self) -> Entity`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
 - **QueryData**
   - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
   - `fn fetch<'w, 's>(access: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _: TableRow) -> Option<<Self as >::Item>`
@@ -75,10 +77,8 @@ need access to all components, prefer a standard query with a
   - `fn get_state(components: &Components) -> Option<<Self as >::State>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_: &<Self as >::State, _: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
-- **From**
-  - `fn from(entity: &'w  mut EntityMutExcept<'s, B>) -> Self`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
 
 
 
@@ -109,18 +109,18 @@ for an explicitly-enumerated set.
 - `fn get_change_ticks<T>(self: &Self) -> Option<ComponentTicks>` - Retrieves the change ticks for the given component. This can be useful for implementing change
 - `fn get_change_ticks_by_id(self: &Self, component_id: ComponentId) -> Option<ComponentTicks>` - Retrieves the change ticks for the given [`ComponentId`]. This can be useful for implementing change
 
-**Traits:** ArchetypeQueryData, Copy, Eq, ReadOnlyQueryData, EntityEquivalent, IterQueryData, SingleEntityQueryData
+**Traits:** ReadOnlyQueryData, IterQueryData, EntityEquivalent, Copy, Eq, SingleEntityQueryData, ArchetypeQueryData
 
 **Trait Implementations:**
 
-- **ContainsEntity**
-  - `fn entity(self: &Self) -> Entity`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
 - **QueryData**
   - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
   - `fn fetch<'w, 's>(access: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _: TableRow) -> Option<<Self as >::Item>`
   - `fn iter_access(state: &<Self as >::State) -> impl Trait`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+- **From**
+  - `fn from(entity: &'w EntityMutExcept<'s, B>) -> Self`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -132,6 +132,10 @@ for an explicitly-enumerated set.
   - `fn get_state(components: &Components) -> Option<<Self as >::State>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_: &<Self as >::State, _: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **ContainsEntity**
+  - `fn entity(self: &Self) -> Entity`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
@@ -140,10 +144,6 @@ for an explicitly-enumerated set.
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`EntityRefExcept`]'s comparison trait implementations match the underlying [`Entity`],
 - **From**
   - `fn from(entity: EntityMutExcept<'w, 's, B>) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
-- **From**
-  - `fn from(entity: &'w EntityMutExcept<'s, B>) -> Self`
 
 
 

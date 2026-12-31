@@ -31,8 +31,6 @@ A strategy that blocks the current thread until the event is signalled.
 
 **Trait Implementations:**
 
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Strategy**
   - `fn wait(self: & mut Self, evl: EventListener) -> <Self as >::Future`
   - `fn poll<T, L>(self: & mut Self, event_listener: & mut Option<L>, _context: & mut <Self as >::Context) -> Poll<T>`
@@ -48,6 +46,8 @@ A strategy that blocks the current thread until the event is signalled.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 
 
 

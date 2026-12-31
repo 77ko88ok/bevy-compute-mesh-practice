@@ -121,6 +121,72 @@ When `T` is [`Entity`], use the [`UniqueEntityVec`] alias.
 
 **Trait Implementations:**
 
+- **Borrow**
+  - `fn borrow(self: &Self) -> &Vec<T>`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)` - Use with caution, because this impl only uses `Eq` to validate uniqueness,
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Vec<U>) -> bool`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &&[U; N]) -> bool`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &[U; N]) -> bool`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut <Self as >::Output`
+- **From**
+  - `fn from(value: &[T; 0]) -> Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut <Self as >::Output`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &UniqueEntityEquivalentArray<U, N>) -> bool`
+- **From**
+  - `fn from(value: [T; 1]) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **FromEntitySetIterator**
+  - `fn from_entity_set_iter<I>(iter: I) -> Self`
+- **Borrow**
+  - `fn borrow(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **From**
+  - `fn from(value: UniqueEntityEquivalentArray<T, N>) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: && mut UniqueEntityEquivalentSlice<U>) -> bool`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **From**
+  - `fn from(value: & mut UniqueEntityEquivalentSlice<T>) -> Self`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &Self`
+- **From**
+  - `fn from(value: BTreeSet<T>) -> Self`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &[T]`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)` - Use with caution, because this impl only uses `Eq` to validate uniqueness,
+- **PartialEq**
+  - `fn eq(self: &Self, other: &&[U]) -> bool`
+- **Index**
+  - `fn index(self: &Self, key: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: Range<usize>) -> &<Self as >::Output`
+- **PartialEq**
+  - `fn eq(self: &Self, other: && mut [U; N]) -> bool`
+- **Index**
+  - `fn index(self: &Self, key: RangeFrom<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeTo<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: RangeToInclusive<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: usize) -> &T`
 - **From**
   - `fn from(value: Cow<UniqueEntityEquivalentSlice<T>>) -> Self`
 - **IndexMut**
@@ -187,72 +253,6 @@ When `T` is [`Entity`], use the [`UniqueEntityVec`] alias.
   - `fn from(value: &UniqueEntityEquivalentSlice<T>) -> Self`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut UniqueEntityEquivalentVec<T>`
-- **Borrow**
-  - `fn borrow(self: &Self) -> &Vec<T>`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)` - Use with caution, because this impl only uses `Eq` to validate uniqueness,
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Vec<U>) -> bool`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &&[U; N]) -> bool`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &[U; N]) -> bool`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut <Self as >::Output`
-- **From**
-  - `fn from(value: &[T; 0]) -> Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut <Self as >::Output`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &UniqueEntityEquivalentArray<U, N>) -> bool`
-- **From**
-  - `fn from(value: [T; 1]) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Borrow**
-  - `fn borrow(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **From**
-  - `fn from(value: UniqueEntityEquivalentArray<T, N>) -> Self`
-- **FromEntitySetIterator**
-  - `fn from_entity_set_iter<I>(iter: I) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: && mut UniqueEntityEquivalentSlice<U>) -> bool`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **From**
-  - `fn from(value: & mut UniqueEntityEquivalentSlice<T>) -> Self`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &Self`
-- **From**
-  - `fn from(value: BTreeSet<T>) -> Self`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &[T]`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)` - Use with caution, because this impl only uses `Eq` to validate uniqueness,
-- **PartialEq**
-  - `fn eq(self: &Self, other: &&[U]) -> bool`
-- **Index**
-  - `fn index(self: &Self, key: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: Range<usize>) -> &<Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: && mut [U; N]) -> bool`
-- **Index**
-  - `fn index(self: &Self, key: RangeFrom<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeTo<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: RangeToInclusive<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: usize) -> &T`
 
 
 

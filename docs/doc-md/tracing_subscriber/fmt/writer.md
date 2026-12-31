@@ -434,6 +434,8 @@ method documentation for details.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **MakeWriter**
@@ -441,8 +443,6 @@ method documentation for details.
   - `fn make_writer_for(self: &'a Self, meta: &Metadata) -> <Self as >::Writer`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -470,15 +470,15 @@ method documentation for details.
 
 **Trait Implementations:**
 
+- **MakeWriter**
+  - `fn make_writer(self: &'a Self) -> <Self as >::Writer`
+  - `fn make_writer_for(self: &'a Self, meta: &Metadata) -> <Self as >::Writer`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **MakeWriter**
-  - `fn make_writer(self: &'a Self) -> <Self as >::Writer`
-  - `fn make_writer_for(self: &'a Self, meta: &Metadata) -> <Self as >::Writer`
 
 
 

@@ -59,12 +59,12 @@ A builder for constructing an AST->HIR translator.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> TranslatorBuilder`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Default**
-  - `fn default() -> TranslatorBuilder`
 
 
 

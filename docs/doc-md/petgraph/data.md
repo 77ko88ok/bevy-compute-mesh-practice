@@ -97,12 +97,12 @@ The edges’ source and target fields refer to these indices.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -134,13 +134,13 @@ See [`.filter_elements()`][1] for more information.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

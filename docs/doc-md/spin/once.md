@@ -56,7 +56,7 @@ START.call_once(|| {
 - `fn wait(self: &Self) -> &T` - Spins until the [`Once`] contains a value.
 - `fn poll(self: &Self) -> Option<&T>` - Like [`Once::get`], but will spin if the [`Once`] is in the process of being
 
-**Traits:** Send, Sync
+**Traits:** Sync, Send
 
 **Trait Implementations:**
 

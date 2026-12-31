@@ -85,28 +85,6 @@ let positions: Vec<_> = b_spline.iter_positions(100).collect();
 
 **Trait Implementations:**
 
-- **CyclicCubicGenerator**
-  - `fn to_curve_cyclic(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
@@ -141,6 +119,28 @@ let positions: Vec<_> = b_spline.iter_positions(100).collect();
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **CubicGenerator**
   - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **CyclicCubicGenerator**
+  - `fn to_curve_cyclic(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
 
 
 
@@ -199,28 +199,6 @@ let positions: Vec<_> = bezier.iter_positions(100).collect();
 
 **Trait Implementations:**
 
-- **CubicGenerator**
-  - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
@@ -253,6 +231,28 @@ let positions: Vec<_> = bezier.iter_positions(100).collect();
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **CubicGenerator**
+  - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
 
 
 
@@ -269,12 +269,12 @@ segment of control points was not present.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -338,29 +338,6 @@ let positions: Vec<_> = cardinal.iter_positions(100).collect();
 
 **Trait Implementations:**
 
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Reflect**
-  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
-  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
-  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
-  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
-  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
-  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
-  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Typed**
@@ -394,6 +371,29 @@ let positions: Vec<_> = cardinal.iter_positions(100).collect();
   - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
 - **CyclicCubicGenerator**
   - `fn to_curve_cyclic(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Reflect**
+  - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
+  - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
+  - `fn as_any_mut(self: & mut Self) -> & mut dyn ::core::any::Any`
+  - `fn into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>`
+  - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
+  - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
+  - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 
 
 
@@ -427,18 +427,6 @@ Use any struct that implements the [`CubicGenerator`] trait to create a new curv
 
 **Trait Implementations:**
 
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **SampleTwoDerivatives**
@@ -457,7 +445,7 @@ Use any struct that implements the [`CubicGenerator`] trait to create a new curv
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Curve**
   - `fn domain(self: &Self) -> Interval`
   - `fn sample_unchecked(self: &Self, t: f32) -> P`
@@ -493,9 +481,21 @@ Use any struct that implements the [`CubicGenerator`] trait to create a new curv
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **SampleDerivative**
   - `fn sample_with_derivative_unchecked(self: &Self, t: f32) -> WithDerivative<P>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 
 
 
@@ -577,20 +577,6 @@ let positions: Vec<_> = hermite.iter_positions(100).collect();
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -633,6 +619,20 @@ let positions: Vec<_> = hermite.iter_positions(100).collect();
   - `fn type_ident() -> ::core::option::Option<&'static str>`
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 
 
 
@@ -709,13 +709,6 @@ let positions: Vec<_> = nurbs.iter_positions(100).collect();
 
 **Trait Implementations:**
 
-- **RationalGenerator**
-  - `fn to_curve(self: &Self) -> Result<RationalCurve<P>, <Self as >::Error>`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **PartialReflect**
@@ -763,6 +756,13 @@ let positions: Vec<_> = nurbs.iter_positions(100).collect();
   - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
   - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
   - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **RationalGenerator**
+  - `fn to_curve(self: &Self) -> Result<RationalCurve<P>, <Self as >::Error>`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -783,12 +783,12 @@ Error during construction of [`CubicNurbs`]
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -828,20 +828,6 @@ Segments can be chained together to form a longer [compound curve].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **SampleTwoDerivatives**
   - `fn sample_with_two_derivatives_unchecked(self: &Self, t: f32) -> WithTwoDerivatives<P>`
 - **Reflect**
@@ -860,7 +846,7 @@ Segments can be chained together to form a longer [compound curve].
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Curve**
   - `fn domain(self: &Self) -> Interval`
   - `fn sample_unchecked(self: &Self, t: f32) -> P`
@@ -892,9 +878,23 @@ Segments can be chained together to form a longer [compound curve].
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **SampleDerivative**
   - `fn sample_with_derivative_unchecked(self: &Self, t: f32) -> WithDerivative<P>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 
 
 
@@ -969,22 +969,6 @@ formed with [`to_curve_cyclic`], the final segment connects the last control poi
 
 **Trait Implementations:**
 
-- **CubicGenerator**
-  - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
-- **CyclicCubicGenerator**
-  - `fn to_curve_cyclic(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -1025,6 +1009,22 @@ formed with [`to_curve_cyclic`], the final segment connects the last control poi
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **CubicGenerator**
+  - `fn to_curve(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **CyclicCubicGenerator**
+  - `fn to_curve_cyclic(self: &Self) -> Result<CubicCurve<P>, <Self as >::Error>`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 
 
 
@@ -1059,34 +1059,6 @@ Use any struct that implements the [`RationalGenerator`] trait to create a new c
 
 **Trait Implementations:**
 
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Curve**
-  - `fn domain(self: &Self) -> Interval`
-  - `fn sample_unchecked(self: &Self, t: f32) -> P`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **PartialReflect**
-  - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
-  - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
-  - `fn reflect_kind(self: &Self) -> bevy_reflect::ReflectKind`
-  - `fn reflect_ref(self: &Self) -> bevy_reflect::ReflectRef`
-  - `fn reflect_mut(self: & mut Self) -> bevy_reflect::ReflectMut`
-  - `fn reflect_owned(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::ReflectOwned`
-  - `fn try_into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>>`
-  - `fn try_as_reflect(self: &Self) -> ::core::option::Option<&dyn bevy_reflect::Reflect>`
-  - `fn try_as_reflect_mut(self: & mut Self) -> ::core::option::Option<& mut dyn bevy_reflect::Reflect>`
-  - `fn into_partial_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>`
-  - `fn as_partial_reflect(self: &Self) -> &dyn bevy_reflect::PartialReflect`
-  - `fn as_partial_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::PartialReflect`
-  - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
-  - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
-  - `fn debug(self: &Self, f: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-  - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 - **TypePath**
   - `fn type_path() -> &'static str`
   - `fn short_type_path() -> &'static str`
@@ -1096,7 +1068,7 @@ Use any struct that implements the [`RationalGenerator`] trait to create a new c
 - **Extend**
   - `fn extend<T>(self: & mut Self, iter: T)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **SampleDerivative**
   - `fn sample_with_derivative_unchecked(self: &Self, t: f32) -> WithDerivative<P>`
 - **Struct**
@@ -1130,6 +1102,34 @@ Use any struct that implements the [`RationalGenerator`] trait to create a new c
   - `fn from(value: CubicCurve<P>) -> Self`
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Curve**
+  - `fn domain(self: &Self) -> Interval`
+  - `fn sample_unchecked(self: &Self, t: f32) -> P`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **PartialReflect**
+  - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
+  - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
+  - `fn reflect_kind(self: &Self) -> bevy_reflect::ReflectKind`
+  - `fn reflect_ref(self: &Self) -> bevy_reflect::ReflectRef`
+  - `fn reflect_mut(self: & mut Self) -> bevy_reflect::ReflectMut`
+  - `fn reflect_owned(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::ReflectOwned`
+  - `fn try_into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>>`
+  - `fn try_as_reflect(self: &Self) -> ::core::option::Option<&dyn bevy_reflect::Reflect>`
+  - `fn try_as_reflect_mut(self: & mut Self) -> ::core::option::Option<& mut dyn bevy_reflect::Reflect>`
+  - `fn into_partial_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>`
+  - `fn as_partial_reflect(self: &Self) -> &dyn bevy_reflect::PartialReflect`
+  - `fn as_partial_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::PartialReflect`
+  - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
+  - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
+  - `fn debug(self: &Self, f: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+  - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 
 
 
@@ -1177,37 +1177,6 @@ together.
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialReflect**
-  - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
-  - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
-  - `fn reflect_kind(self: &Self) -> bevy_reflect::ReflectKind`
-  - `fn reflect_ref(self: &Self) -> bevy_reflect::ReflectRef`
-  - `fn reflect_mut(self: & mut Self) -> bevy_reflect::ReflectMut`
-  - `fn reflect_owned(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::ReflectOwned`
-  - `fn try_into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>>`
-  - `fn try_as_reflect(self: &Self) -> ::core::option::Option<&dyn bevy_reflect::Reflect>`
-  - `fn try_as_reflect_mut(self: & mut Self) -> ::core::option::Option<& mut dyn bevy_reflect::Reflect>`
-  - `fn into_partial_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>`
-  - `fn as_partial_reflect(self: &Self) -> &dyn bevy_reflect::PartialReflect`
-  - `fn as_partial_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::PartialReflect`
-  - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
-  - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
-  - `fn debug(self: &Self, f: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-  - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **SampleDerivative**
-  - `fn sample_with_derivative_unchecked(self: &Self, t: f32) -> WithDerivative<P>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Struct**
   - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
   - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
@@ -1236,7 +1205,7 @@ together.
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Curve**
   - `fn domain(self: &Self) -> Interval`
   - `fn sample_unchecked(self: &Self, t: f32) -> P`
@@ -1246,6 +1215,37 @@ together.
   - `fn default() -> Self`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialReflect**
+  - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
+  - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
+  - `fn reflect_kind(self: &Self) -> bevy_reflect::ReflectKind`
+  - `fn reflect_ref(self: &Self) -> bevy_reflect::ReflectRef`
+  - `fn reflect_mut(self: & mut Self) -> bevy_reflect::ReflectMut`
+  - `fn reflect_owned(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::ReflectOwned`
+  - `fn try_into_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>>`
+  - `fn try_as_reflect(self: &Self) -> ::core::option::Option<&dyn bevy_reflect::Reflect>`
+  - `fn try_as_reflect_mut(self: & mut Self) -> ::core::option::Option<& mut dyn bevy_reflect::Reflect>`
+  - `fn into_partial_reflect(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::PartialReflect>`
+  - `fn as_partial_reflect(self: &Self) -> &dyn bevy_reflect::PartialReflect`
+  - `fn as_partial_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::PartialReflect`
+  - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
+  - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
+  - `fn debug(self: &Self, f: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+  - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **SampleDerivative**
+  - `fn sample_with_derivative_unchecked(self: &Self, t: f32) -> WithDerivative<P>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

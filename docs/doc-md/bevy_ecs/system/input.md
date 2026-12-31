@@ -79,14 +79,14 @@ assert_eq!(square_system.run(12, &mut world).unwrap(), 144);
 
 **Trait Implementations:**
 
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **SystemInput**
   - `fn wrap(this: <Self as >::Inner) -> <Self as >::Param`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 
 
 
@@ -189,12 +189,12 @@ log_system.run("Hello, world!", &mut world);
 
 **Trait Implementations:**
 
-- **SystemInput**
-  - `fn wrap(this: <Self as >::Inner) -> <Self as >::Param`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **SystemInput**
+  - `fn wrap(this: <Self as >::Inner) -> <Self as >::Param`
 
 
 
@@ -221,10 +221,10 @@ See [`SystemInput`] to learn more about system inputs in general.
 
 **Trait Implementations:**
 
-- **FromInput**
-  - `fn from_inner<'i>(inner: <In as >::Inner) -> <Self as >::Inner`
 - **SystemInput**
   - `fn wrap(this: <Self as >::Inner) -> <Self as >::Param`
+- **FromInput**
+  - `fn from_inner<'i>(inner: <In as >::Inner) -> <Self as >::Inner`
 
 
 

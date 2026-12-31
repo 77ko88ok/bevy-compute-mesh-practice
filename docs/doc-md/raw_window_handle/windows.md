@@ -54,7 +54,7 @@ Raw window handle for WinRT.
 
 - `fn new(core_window: NonNull<c_void>) -> Self` - Create a new handle to a window.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
@@ -85,14 +85,14 @@ It can be used regardless of Windows window backend.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

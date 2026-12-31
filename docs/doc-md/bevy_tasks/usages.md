@@ -63,10 +63,10 @@ completed before the next frame.
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 

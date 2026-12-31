@@ -6,8 +6,9 @@
 
 **Functions**
 
-- [`get_disjoint_key_value_mut`](#get_disjoint_key_value_mut) - Attempts to get mutable references to `N` values in the map at once, with immutable
-- [`get_disjoint_mut`](#get_disjoint_mut) - Attempts to get mutable references to `N` values in the map at once.
+- [`get`](#get) - Returns a reference to the value corresponding to the key.
+- [`get_many_key_value_mut`](#get_many_key_value_mut) - Attempts to get mutable references to `N` values in the map at once, with immutable
+- [`get_many_mut`](#get_many_mut) - Attempts to get mutable references to `N` values in the map at once.
 - [`retain`](#retain) - Retains only the elements specified by the predicate. Keeps the
 - [`try_insert`](#try_insert) - Tries to insert a key-value pair into the map, and returns
 - [`try_reserve`](#try_reserve) - Tries to reserve capacity for at least `additional` more elements to be inserted
@@ -18,7 +19,37 @@
 
 ---
 
-## hashbrown::map::HashMap::get_disjoint_key_value_mut
+## hashbrown::map::HashMap::get
+
+*Function*
+
+Returns a reference to the value corresponding to the key.
+
+The key may be any borrowed form of the map's key type, but
+[`Hash`] and [`Eq`] on the borrowed form *must* match those for
+the key type.
+
+[`Eq`]: https://doc.rust-lang.org/std/cmp/trait.Eq.html
+[`Hash`]: https://doc.rust-lang.org/std/hash/trait.Hash.html
+
+# Examples
+
+```
+use hashbrown::HashMap;
+
+let mut map = HashMap::new();
+map.insert(1, "a");
+assert_eq!(map.get(&1), Some(&"a"));
+assert_eq!(map.get(&2), None);
+```
+
+```rust
+fn get<Q>(self: &Self, k: &Q) -> Option<&V>
+```
+
+
+
+## hashbrown::map::HashMap::get_many_key_value_mut
 
 *Function*
 
@@ -43,7 +74,7 @@ libraries.insert("Athenæum".to_string(), 1807);
 libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
 libraries.insert("Library of Congress".to_string(), 1800);
 
-let got = libraries.get_disjoint_key_value_mut([
+let got = libraries.get_many_key_value_mut([
     "Bodleian Library",
     "Herzogin-Anna-Amalia-Bibliothek",
 ]);
@@ -55,7 +86,7 @@ assert_eq!(
     ],
 );
 // Missing keys result in None
-let got = libraries.get_disjoint_key_value_mut([
+let got = libraries.get_many_key_value_mut([
     "Bodleian Library",
     "Gewandhaus",
 ]);
@@ -70,7 +101,7 @@ libraries.insert("Bodleian Library".to_string(), 1602);
 libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
 
 // Duplicate keys result in panic!
-let got = libraries.get_disjoint_key_value_mut([
+let got = libraries.get_many_key_value_mut([
     "Bodleian Library",
     "Herzogin-Anna-Amalia-Bibliothek",
     "Herzogin-Anna-Amalia-Bibliothek",
@@ -78,12 +109,12 @@ let got = libraries.get_disjoint_key_value_mut([
 ```
 
 ```rust
-fn get_disjoint_key_value_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]
+fn get_many_key_value_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]
 ```
 
 
 
-## hashbrown::map::HashMap::get_disjoint_mut
+## hashbrown::map::HashMap::get_many_mut
 
 *Function*
 
@@ -108,13 +139,13 @@ libraries.insert("Herzogin-Anna-Amalia-Bibliothek".to_string(), 1691);
 libraries.insert("Library of Congress".to_string(), 1800);
 
 // Get Athenæum and Bodleian Library
-let [Some(a), Some(b)] = libraries.get_disjoint_mut([
+let [Some(a), Some(b)] = libraries.get_many_mut([
     "Athenæum",
     "Bodleian Library",
 ]) else { panic!() };
 
 // Assert values of Athenæum and Library of Congress
-let got = libraries.get_disjoint_mut([
+let got = libraries.get_many_mut([
     "Athenæum",
     "Library of Congress",
 ]);
@@ -127,7 +158,7 @@ assert_eq!(
 );
 
 // Missing keys result in None
-let got = libraries.get_disjoint_mut([
+let got = libraries.get_many_mut([
     "Athenæum",
     "New York Public Library",
 ]);
@@ -147,14 +178,14 @@ let mut libraries = HashMap::new();
 libraries.insert("Athenæum".to_string(), 1807);
 
 // Duplicate keys panic!
-let got = libraries.get_disjoint_mut([
+let got = libraries.get_many_mut([
     "Athenæum",
     "Athenæum",
 ]);
 ```
 
 ```rust
-fn get_disjoint_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]
+fn get_many_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]
 ```
 
 

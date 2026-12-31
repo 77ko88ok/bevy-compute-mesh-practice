@@ -68,12 +68,12 @@ for generating and assigning `FilterId`s.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -105,10 +105,6 @@ This is returned by the [`Layer::with_filter`] method. See the
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Layer**
   - `fn on_register_dispatch(self: &Self, subscriber: &Dispatch)`
   - `fn on_layer(self: & mut Self, subscriber: & mut S)`
@@ -123,6 +119,10 @@ This is returned by the [`Layer::with_filter`] method. See the
   - `fn on_exit(self: &Self, id: &span::Id, cx: Context<S>)`
   - `fn on_close(self: &Self, id: span::Id, cx: Context<S>)`
   - `fn on_id_change(self: &Self, old: &span::Id, new: &span::Id, cx: Context<S>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

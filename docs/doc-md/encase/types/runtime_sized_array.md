@@ -48,8 +48,6 @@ Using this type on a field of a struct with the [`derive@ShaderType`] derive mac
 
 **Trait Implementations:**
 
-- **CreateFrom**
-  - `fn create_from<B>(reader: & mut Reader<B>) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **WriteInto**
@@ -66,6 +64,8 @@ Using this type on a field of a struct with the [`derive@ShaderType`] derive mac
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **CreateFrom**
+  - `fn create_from<B>(reader: & mut Reader<B>) -> Self`
 
 
 

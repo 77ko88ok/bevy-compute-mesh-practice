@@ -90,12 +90,12 @@ Created with [`.edges()`][1], [`.edges_directed()`][2].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -158,7 +158,6 @@ edge weights.
 
 **Methods:**
 
-- `fn new_undirected() -> Self` - Create a new `MatrixGraph` with undirected edges.
 - `fn with_capacity(node_capacity: usize) -> Self` - Create a new `MatrixGraph` with estimated capacity for nodes.
 - `fn with_capacity_and_hasher(node_capacity: usize, hasher: S) -> Self` - Create a new `MatrixGraph` with estimated capacity for nodes and a provided hasher.
 - `fn clear(self: & mut Self)` - Remove all nodes and edges.
@@ -190,20 +189,14 @@ edge weights.
 - `fn neighbors_directed(self: &Self, a: NodeIndex<Ix>, d: Direction) -> Neighbors<Directed, Null, Ix>` - Return an iterator of all neighbors that have an edge between them and
 - `fn edges_directed(self: &Self, a: NodeIndex<Ix>, d: Direction) -> Edges<Directed, Null, Ix>` - Return an iterator of all edges of `a`, in the specified direction.
 - `fn new() -> Self` - Create a new `MatrixGraph` with directed edges.
+- `fn new_undirected() -> Self` - Create a new `MatrixGraph` with undirected edges.
 
 **Traits:** GraphProp, GraphBase, Data
 
 **Trait Implementations:**
 
 - **Index**
-  - `fn index(self: &Self, ax: NodeIndex<Ix>) -> &N`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> & mut E`
-- **FromGraph6**
-  - `fn from_graph6_string(graph6_string: String) -> Self`
-- **GetAdjacencyMatrix**
-  - `fn adjacency_matrix(self: &Self) -> <Self as >::AdjMatrix`
-  - `fn is_adjacent(self: &Self, _: &<Self as >::AdjMatrix, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool`
+  - `fn index(self: &Self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &E`
 - **Visitable**
   - `fn visit_map(self: &Self) -> FixedBitSet`
   - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
@@ -211,24 +204,31 @@ edge weights.
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, ix: NodeIndex<Ix>) -> usize`
   - `fn from_index(self: &Self, ix: usize) -> <Self as >::NodeId`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **ToGraph6**
-  - `fn graph6_string(self: &Self) -> String`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, ax: NodeIndex<Ix>) -> & mut N`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> & mut E`
+- **FromGraph6**
+  - `fn from_graph6_string(graph6_string: String) -> Self`
 - **EdgeCount**
   - `fn edge_count(self: &Self) -> usize`
-- **Default**
-  - `fn default() -> Self`
-- **Index**
-  - `fn index(self: &Self, (ax, bx): (NodeIndex<Ix>, NodeIndex<Ix>)) -> &E`
 - **NodeCount**
   - `fn node_count(self: &Self) -> usize`
 - **Build**
   - `fn add_node(self: & mut Self, weight: <Self as >::NodeWeight) -> <Self as >::NodeId`
   - `fn add_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> Option<<Self as >::EdgeId>`
   - `fn update_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> <Self as >::EdgeId`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **ToGraph6**
+  - `fn graph6_string(self: &Self) -> String`
+- **Index**
+  - `fn index(self: &Self, ax: NodeIndex<Ix>) -> &N`
+- **Default**
+  - `fn default() -> Self`
+- **GetAdjacencyMatrix**
+  - `fn adjacency_matrix(self: &Self) -> <Self as >::AdjMatrix`
+  - `fn is_adjacent(self: &Self, _: &<Self as >::AdjMatrix, a: NodeIndex<Ix>, b: NodeIndex<Ix>) -> bool`
 
 
 
@@ -255,13 +255,13 @@ Created with [`.neighbors()`][1], [`.neighbors_directed()`][2].
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

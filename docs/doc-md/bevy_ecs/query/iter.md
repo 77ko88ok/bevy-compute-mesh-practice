@@ -159,7 +159,7 @@ This struct is created by the [`Query::iter`](crate::system::Query::iter) and
 - `fn sort_unstable_by_key<L, K, impl FnMut(&L::Item<'_, '_>) -> K>(self: Self, f: impl Trait) -> QuerySortedIter<'w, 's, D, F, impl Trait>` - Sorts all query items into a new iterator with a key extraction function over the query lens.
 - `fn sort_by_cached_key<L, K, impl FnMut(&L::Item<'_, '_>) -> K>(self: Self, f: impl Trait) -> QuerySortedIter<'w, 's, D, F, impl Trait>` - Sort all query items into a new iterator with a key extraction function over the query lens.
 
-**Traits:** FusedIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator
+**Traits:** EntitySetIterator, EntitySetIterator, FusedIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator, EntitySetIterator
 
 **Trait Implementations:**
 
@@ -196,7 +196,6 @@ This struct is created by the [`Query::iter_many`](crate::system::Query::iter_ma
 
 **Methods:**
 
-- `fn fetch_next_back(self: & mut Self) -> Option<Result<<D as >::Item, QueryEntityError>>` - Get the next result from the back of the query
 - `fn fetch_next(self: & mut Self) -> Option<Result<<D as >::Item, QueryEntityError>>` - Get the next result from the query
 - `fn unwrapped(self: Self) -> QueryManyUnwrappedIter<Self>` - Creates an iterator which calls [`Result::unwrap`] on each element.
 - `fn matched(self: Self) -> QueryManyMatchedIter<Self>` - Creates an iterator which skips entities that don't match the query.
@@ -207,6 +206,7 @@ This struct is created by the [`Query::iter_many`](crate::system::Query::iter_ma
 - `fn sort_by_key<L, K, impl FnMut(&L::Item<'_, '_>) -> K>(self: Self, f: impl Trait) -> QuerySortedManyIter<'w, 's, D, F, impl Trait>` - Sorts all query items into a new iterator with a key extraction function over the query lens.
 - `fn sort_unstable_by_key<L, K, impl FnMut(&L::Item<'_, '_>) -> K>(self: Self, f: impl Trait) -> QuerySortedManyIter<'w, 's, D, F, impl Trait>` - Sorts all query items into a new iterator with a key extraction function over the query lens.
 - `fn sort_by_cached_key<L, K, impl FnMut(&L::Item<'_, '_>) -> K>(self: Self, f: impl Trait) -> QuerySortedManyIter<'w, 's, D, F, impl Trait>` - Sort all query items into a new iterator with a key extraction function over the query lens.
+- `fn fetch_next_back(self: & mut Self) -> Option<Result<<D as >::Item, QueryEntityError>>` - Get the next result from the back of the query
 
 **Traits:** FusedIterator
 
@@ -243,7 +243,7 @@ This struct is created by the [`QueryManyIter::matched`] and [`QueryManyUniqueIt
 - `fn fetch_next(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the query
 - `fn fetch_next_back(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the back of the query
 
-**Traits:** EntitySetIterator, FusedIterator, EntitySetIterator
+**Traits:** EntitySetIterator, EntitySetIterator, FusedIterator
 
 **Trait Implementations:**
 
@@ -322,7 +322,7 @@ This struct is created by the [`QueryManyIter::unwrapped`] and [`QueryManyUnique
 - `fn fetch_next(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the query
 - `fn fetch_next_back(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the back of the query
 
-**Traits:** EntitySetIterator, EntitySetIterator, FusedIterator
+**Traits:** FusedIterator, EntitySetIterator, EntitySetIterator
 
 **Trait Implementations:**
 
@@ -358,7 +358,7 @@ This struct is created by the [`QueryIter::sort`], [`QueryIter::sort_unstable`],
 - `fn fetch_next(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the query.
 - `fn fetch_next_back(self: & mut Self) -> Option<<D as >::Item>` - Get the next result from the back of the query.
 
-**Traits:** ExactSizeIterator, FusedIterator, EntitySetIterator
+**Traits:** ExactSizeIterator, EntitySetIterator, FusedIterator
 
 **Trait Implementations:**
 

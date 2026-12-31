@@ -38,6 +38,9 @@
 - [`OnceFuture`](#oncefuture) - Stream for the [`once_future()`] function.
 - [`Or`](#or) - Stream for the [`or()`] function and the [`StreamExt::or()`] method.
 - [`PartitionFuture`](#partitionfuture) - Future for the [`StreamExt::partition()`] method.
+- [`Peek`](#peek) - Future for the [`Peekable::peek()`] method.
+- [`PeekMut`](#peekmut) - Future for the [`Peekable::peek_mut()`] method.
+- [`Peekable`](#peekable) - Stream for the [`StreamExt::peekable()`] method.
 - [`Pending`](#pending) - Stream for the [`pending()`] function.
 - [`PollFn`](#pollfn) - Stream for the [`poll_fn()`] function.
 - [`PositionFuture`](#positionfuture) - Future for the [`StreamExt::position()`] method.
@@ -103,10 +106,10 @@ Future for the [`StreamExt::all()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -209,12 +212,12 @@ Stream for the [`StreamExt::chain()`] method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -229,12 +232,12 @@ Stream for the [`StreamExt::cloned()`] method.
 
 **Trait Implementations:**
 
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -268,12 +271,12 @@ Stream for the [`StreamExt::copied()`] method.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -306,12 +309,12 @@ Stream for the [`StreamExt::cycle()`] method.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -373,12 +376,12 @@ Stream for the [`StreamExt::enumerate()`] method.
 
 **Trait Implementations:**
 
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -438,10 +441,10 @@ Future for the [`StreamExt::find()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -458,10 +461,10 @@ Future for the [`StreamExt::find_map()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -478,12 +481,12 @@ Stream for the [`StreamExt::flat_map()`] method.
 
 **Trait Implementations:**
 
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -498,12 +501,12 @@ Stream for the [`StreamExt::flatten()`] method.
 
 **Trait Implementations:**
 
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -557,12 +560,12 @@ Stream for the [`StreamExt::fuse()`] method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<S as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -619,10 +622,10 @@ Future for the [`StreamExt::last()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -660,12 +663,12 @@ Stream for the [`StreamExt::map_while()`] method.
 
 **Trait Implementations:**
 
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -681,10 +684,10 @@ Future for the [`StreamExt::next()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -700,10 +703,10 @@ Future for the [`StreamExt::nth()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -758,12 +761,12 @@ Stream for the [`or()`] function and the [`StreamExt::or()`] method.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -782,6 +785,69 @@ Future for the [`StreamExt::partition()`] method.
 
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+
+
+
+## futures_lite::stream::Peek
+
+*Struct*
+
+Future for the [`Peekable::peek()`] method.
+
+**Generic Parameters:**
+- 'peek
+- S
+
+**Trait Implementations:**
+
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+
+
+
+## futures_lite::stream::PeekMut
+
+*Struct*
+
+Future for the [`Peekable::peek_mut()`] method.
+
+**Generic Parameters:**
+- 'peek
+- S
+
+**Trait Implementations:**
+
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+
+
+
+## futures_lite::stream::Peekable
+
+*Struct*
+
+Stream for the [`StreamExt::peekable()`] method.
+
+**Generic Parameters:**
+- S
+
+**Methods:**
+
+- `fn peek(self: & mut Self) -> Peek<S>` - Returns a reference to the [`next`](StreamExt::next) value without advancing the stream.
+- `fn peek_mut(self: & mut Self) -> PeekMut<S>` - Returns a mutable reference to the [`next`](StreamExt::next) value without advancing the stream.
+
+**Trait Implementations:**
+
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
@@ -841,10 +907,10 @@ Future for the [`StreamExt::position()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -860,12 +926,12 @@ Stream for the [`race()`] function and the [`StreamExt::race()`] method.
 
 **Trait Implementations:**
 
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -924,12 +990,12 @@ Stream for the [`StreamExt::scan()`] method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<B>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -944,12 +1010,12 @@ Stream for the [`StreamExt::skip()`] method.
 
 **Trait Implementations:**
 
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -1058,6 +1124,7 @@ Extension trait for [`Stream`].
 - `fuse`: Fuses the stream so that it stops yielding items after the first [`None`].
 - `cycle`: Repeats the stream from beginning to end, forever.
 - `enumerate`: Enumerates items, mapping them to `(index, item)`.
+- `peekable`: Creates a stream which can use the [`peek`](Peekable::peek)
 - `inspect`: Calls a closure on each item and passes it on.
 - `nth`: Gets the `n`th item of the stream.
 - `last`: Returns the last item in the stream.
@@ -1089,12 +1156,12 @@ Stream for the [`StreamExt::take()`] method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<S as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1110,12 +1177,12 @@ Stream for the [`StreamExt::take_while()`] method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1175,10 +1242,10 @@ Future for the [`StreamExt::try_fold()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -1195,10 +1262,10 @@ Future for the [`StreamExt::try_for_each()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -1214,10 +1281,10 @@ Future for the [`StreamExt::try_next()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -1278,10 +1345,10 @@ Future for the [`StreamExt::unzip()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -1297,12 +1364,12 @@ Stream for the [`StreamExt::zip()`] method.
 
 **Trait Implementations:**
 
+- **Stream**
+  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Stream**
-  - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 
 
 
@@ -1516,7 +1583,7 @@ Merges two streams, with no preference for either stream when both are ready.
 # Examples
 
 ```
-use futures_lite::stream::{self, once, pending, StreamExt};
+use futures_lite::stream::{self, empty, once, pending, StreamExt};
 
 # spin_on::spin_on(async {
 assert_eq!(stream::race(once(1), pending()).next().await, Some(1));
@@ -1524,6 +1591,13 @@ assert_eq!(stream::race(pending(), once(2)).next().await, Some(2));
 
 // One of the two stream is randomly chosen as the winner.
 let res = stream::race(once(1), once(2)).next().await;
+
+// If either stream is exhausted, the result of polling the other one is used:
+assert_eq!(once(1).race(empty()).next().await, Some(1));
+assert_eq!(empty().race(once(2)).next().await, Some(2));
+
+// If both underlying streams are exhausted, so is the combined stream:
+assert_eq!(empty::<()>().race(empty()).next().await, None);
 # })
 ```
 

@@ -60,6 +60,8 @@ This consists of an inner `Formatter` wrapped in a layer that performs filtering
 
 - **Default**
   - `fn default() -> Self`
+- **LookupSpan**
+  - `fn span_data(self: &'a Self, id: &span::Id) -> Option<<Self as >::Data>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Subscriber**
@@ -77,8 +79,6 @@ This consists of an inner `Formatter` wrapped in a layer that performs filtering
   - `fn try_close(self: &Self, id: span::Id) -> bool`
   - `fn max_level_hint(self: &Self) -> Option<tracing_core::LevelFilter>`
   - `fn downcast_raw(self: &Self, id: TypeId) -> Option<*const ()>`
-- **LookupSpan**
-  - `fn span_data(self: &'a Self, id: &span::Id) -> Option<<Self as >::Data>`
 
 
 

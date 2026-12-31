@@ -35,14 +35,14 @@ Error type returned from [`Uniform::new`] and `new_inclusive`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -201,20 +201,20 @@ println!("{}", rng.random_range(0..10));
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Distribution**
   - `fn sample<R>(self: &Self, rng: & mut R) -> X`
-- **SampleString**
-  - `fn append_string<R>(self: &Self, rng: & mut R, string: & mut alloc::string::String, len: usize)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **TryFrom**
   - `fn try_from(r: ::core::ops::RangeInclusive<X>) -> Result<Uniform<X>, Error>`
 - **TryFrom**
   - `fn try_from(r: Range<X>) -> Result<Uniform<X>, Error>`
+- **SampleString**
+  - `fn append_string<R>(self: &Self, rng: & mut R, string: & mut alloc::string::String, len: usize)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

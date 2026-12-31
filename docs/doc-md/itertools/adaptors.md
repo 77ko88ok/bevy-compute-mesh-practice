@@ -190,14 +190,14 @@ for more information.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 
@@ -217,6 +217,8 @@ See [`.positions()`](crate::Itertools::positions) for more information.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -226,8 +228,6 @@ See [`.positions()`](crate::Itertools::positions) for more information.
   - `fn rfold<B, G>(self: Self, init: B, func: G) -> B`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -250,14 +250,14 @@ See [`.cartesian_product()`](crate::Itertools::cartesian_product) for more infor
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<Acc, G>(self: Self, accum: Acc, f: G) -> Acc`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -281,6 +281,8 @@ Iterator element type is `I::Item`.
 
 **Trait Implementations:**
 
+- **PeekingNext**
+  - `fn peeking_next<F>(self: & mut Self, accept: F) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
@@ -293,8 +295,6 @@ Iterator element type is `I::Item`.
   - `fn nth(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
   - `fn all<G>(self: & mut Self, f: G) -> bool`
   - `fn fold<Acc, G>(self: Self, init: Acc, f: G) -> Acc`
-- **PeekingNext**
-  - `fn peeking_next<F>(self: & mut Self, accept: F) -> Option<<Self as >::Item>`
 
 
 
@@ -476,8 +476,6 @@ See [`.update()`](crate::Itertools::update) for more information.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -487,6 +485,8 @@ See [`.update()`](crate::Itertools::update) for more information.
   - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 
 
 

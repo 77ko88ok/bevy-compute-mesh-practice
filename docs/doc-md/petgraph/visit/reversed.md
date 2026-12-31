@@ -26,23 +26,10 @@ All edges have the opposite direction with `Reversed`.
 
 **Tuple Struct**: `(G)`
 
-**Traits:** Copy, GraphRef, Data, NodeCompactIndexable, GraphBase, GraphProp
+**Traits:** GraphRef, Data, NodeCompactIndexable, GraphBase, GraphProp, Copy
 
 **Trait Implementations:**
 
-- **NodeIndexable**
-  - `fn node_bound(self: &Self) -> usize`
-  - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
-  - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
-- **EdgeIndexable**
-  - `fn edge_bound(self: &Self) -> usize`
-  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
-  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
-- **Visitable**
-  - `fn visit_map(self: &Self) -> <G as >::Map`
-  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
-- **NodeCount**
-  - `fn node_count(self: &Self) -> usize`
 - **IntoEdgeReferences**
   - `fn edge_references(self: Self) -> <Self as >::EdgeReferences`
 - **Clone**
@@ -72,6 +59,19 @@ All edges have the opposite direction with `Reversed`.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **IntoNodeIdentifiers**
   - `fn node_identifiers(self: Self) -> <Self as >::NodeIdentifiers`
+- **NodeIndexable**
+  - `fn node_bound(self: &Self) -> usize`
+  - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
+  - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
+- **EdgeIndexable**
+  - `fn edge_bound(self: &Self) -> usize`
+  - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
+  - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
+- **Visitable**
+  - `fn visit_map(self: &Self) -> <G as >::Map`
+  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
+- **NodeCount**
+  - `fn node_count(self: &Self) -> usize`
 
 
 
@@ -95,6 +95,8 @@ A reversed edge reference
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **EdgeRef**
   - `fn source(self: &Self) -> <Self as >::NodeId`
   - `fn target(self: &Self) -> <Self as >::NodeId`
@@ -102,8 +104,6 @@ A reversed edge reference
   - `fn id(self: &Self) -> <Self as >::EdgeId`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -118,13 +118,13 @@ A reversed edge references iterator.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

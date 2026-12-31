@@ -79,15 +79,6 @@ Wraps a `Layer` or `Filter`, allowing it to be reloaded dynamically at runtime.
 
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Filter**
-  - `fn callsite_enabled(self: &Self, metadata: &'static Metadata<'static>) -> Interest`
-  - `fn enabled(self: &Self, metadata: &Metadata, ctx: &layer::Context<S>) -> bool`
-  - `fn on_new_span(self: &Self, attrs: &span::Attributes, id: &span::Id, ctx: layer::Context<S>)`
-  - `fn on_record(self: &Self, span: &span::Id, values: &span::Record, ctx: layer::Context<S>)`
-  - `fn on_enter(self: &Self, id: &span::Id, ctx: layer::Context<S>)`
-  - `fn on_exit(self: &Self, id: &span::Id, ctx: layer::Context<S>)`
-  - `fn on_close(self: &Self, id: span::Id, ctx: layer::Context<S>)`
-  - `fn max_level_hint(self: &Self) -> Option<LevelFilter>`
 - **Layer**
   - `fn on_register_dispatch(self: &Self, subscriber: &Dispatch)`
   - `fn on_layer(self: & mut Self, subscriber: & mut S)`
@@ -102,6 +93,15 @@ Wraps a `Layer` or `Filter`, allowing it to be reloaded dynamically at runtime.
   - `fn on_exit(self: &Self, id: &span::Id, ctx: layer::Context<S>)`
   - `fn on_close(self: &Self, id: span::Id, ctx: layer::Context<S>)`
   - `fn on_id_change(self: &Self, old: &span::Id, new: &span::Id, ctx: layer::Context<S>)`
+- **Filter**
+  - `fn callsite_enabled(self: &Self, metadata: &'static Metadata<'static>) -> Interest`
+  - `fn enabled(self: &Self, metadata: &Metadata, ctx: &layer::Context<S>) -> bool`
+  - `fn on_new_span(self: &Self, attrs: &span::Attributes, id: &span::Id, ctx: layer::Context<S>)`
+  - `fn on_record(self: &Self, span: &span::Id, values: &span::Record, ctx: layer::Context<S>)`
+  - `fn on_enter(self: &Self, id: &span::Id, ctx: layer::Context<S>)`
+  - `fn on_exit(self: &Self, id: &span::Id, ctx: layer::Context<S>)`
+  - `fn on_close(self: &Self, id: span::Id, ctx: layer::Context<S>)`
+  - `fn max_level_hint(self: &Self) -> Option<LevelFilter>`
 
 
 

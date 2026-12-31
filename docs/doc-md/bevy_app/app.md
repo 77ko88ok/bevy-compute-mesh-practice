@@ -148,7 +148,7 @@ we only allow error codes between 1 and [255](u8::MAX).
 - `fn is_error(self: &Self) -> bool` - Returns `true` if `self` is a [`AppExit::Error`].
 - `fn from_code(code: u8) -> Self` - Creates a [`AppExit`] from a code.
 
-**Traits:** Eq, Message
+**Traits:** Message, Eq
 
 **Trait Implementations:**
 

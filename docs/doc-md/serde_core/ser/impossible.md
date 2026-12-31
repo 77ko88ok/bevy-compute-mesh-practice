@@ -71,6 +71,12 @@ impl Serializer for MySerializer {
 
 **Trait Implementations:**
 
+- **SerializeTuple**
+  - `fn serialize_element<T>(self: & mut Self, value: &T) -> Result<(), Error>`
+  - `fn end(self: Self) -> Result<Ok, Error>`
+- **SerializeSeq**
+  - `fn serialize_element<T>(self: & mut Self, value: &T) -> Result<(), Error>`
+  - `fn end(self: Self) -> Result<Ok, Error>`
 - **SerializeStructVariant**
   - `fn serialize_field<T>(self: & mut Self, key: &'static str, value: &T) -> Result<(), Error>`
   - `fn end(self: Self) -> Result<Ok, Error>`
@@ -86,12 +92,6 @@ impl Serializer for MySerializer {
 - **SerializeMap**
   - `fn serialize_key<T>(self: & mut Self, key: &T) -> Result<(), Error>`
   - `fn serialize_value<T>(self: & mut Self, value: &T) -> Result<(), Error>`
-  - `fn end(self: Self) -> Result<Ok, Error>`
-- **SerializeTuple**
-  - `fn serialize_element<T>(self: & mut Self, value: &T) -> Result<(), Error>`
-  - `fn end(self: Self) -> Result<Ok, Error>`
-- **SerializeSeq**
-  - `fn serialize_element<T>(self: & mut Self, value: &T) -> Result<(), Error>`
   - `fn end(self: Self) -> Result<Ok, Error>`
 
 

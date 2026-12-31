@@ -80,12 +80,6 @@ See also the [Random Values] chapter in the book.
 
 **Trait Implementations:**
 
-- **TryRng**
-  - `fn try_next_u32(self: & mut Self) -> Result<u32, Infallible>`
-  - `fn try_next_u64(self: & mut Self) -> Result<u64, Infallible>`
-  - `fn try_fill_bytes(self: & mut Self, dest: & mut [u8]) -> Result<(), Infallible>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **SeedableRng**
   - `fn from_seed(seed: <Self as >::Seed) -> Self`
   - `fn seed_from_u64(state: u64) -> Self`
@@ -93,6 +87,12 @@ See also the [Random Values] chapter in the book.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **TryRng**
+  - `fn try_next_u32(self: & mut Self) -> Result<u32, Infallible>`
+  - `fn try_next_u64(self: & mut Self) -> Result<u64, Infallible>`
+  - `fn try_fill_bytes(self: & mut Self, dest: & mut [u8]) -> Result<(), Infallible>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

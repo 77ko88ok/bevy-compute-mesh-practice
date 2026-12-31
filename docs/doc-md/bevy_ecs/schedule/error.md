@@ -35,7 +35,7 @@ Category of errors encountered during [`Schedule::initialize`](crate::schedule::
 **Trait Implementations:**
 
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **From**
   - `fn from(source: DagOverlappingGroupError<SystemSetKey>) -> Self`
 - **Debug**
@@ -68,7 +68,7 @@ Category of warnings encountered during [`Schedule::initialize`](crate::schedule
 **Trait Implementations:**
 
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **From**
   - `fn from(source: AmbiguousSystemConflictsWarning) -> Self`
 - **Display**
@@ -96,12 +96,12 @@ Error returned from some `Schedule` methods
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **From**
   - `fn from(value: ScheduleBuildError) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

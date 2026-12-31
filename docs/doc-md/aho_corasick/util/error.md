@@ -77,7 +77,7 @@ trait.
 - `fn unsupported_overlapping(got: MatchKind) -> MatchError` - Create a new "unsupported overlapping search" error. This occurs when
 - `fn unsupported_empty() -> MatchError` - Create a new "unsupported empty pattern" error. This occurs when the
 
-**Traits:** Error, Eq
+**Traits:** Eq, Error
 
 **Trait Implementations:**
 
@@ -112,12 +112,12 @@ a semver-compatible release.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

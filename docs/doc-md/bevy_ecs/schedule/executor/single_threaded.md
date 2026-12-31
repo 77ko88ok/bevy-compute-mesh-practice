@@ -25,12 +25,12 @@ other things, or just trying minimize overhead.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **SystemExecutor**
   - `fn init(self: & mut Self, schedule: &SystemSchedule)`
   - `fn run(self: & mut Self, schedule: & mut SystemSchedule, world: & mut World, _skip_systems: Option<&FixedBitSet>, error_handler: ErrorHandler)`
   - `fn set_apply_final_deferred(self: & mut Self, apply_final_deferred: bool)`
+- **Default**
+  - `fn default() -> Self`
 
 
 

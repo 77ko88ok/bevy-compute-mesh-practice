@@ -147,6 +147,13 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
+- **Default**
+  - `fn default() -> Self`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -158,13 +165,6 @@ See its documentation for more.
   - `fn collect<C>(self: Self) -> C`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
-- **Default**
-  - `fn default() -> Self`
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 
 
 
@@ -185,8 +185,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -203,6 +201,8 @@ See its documentation for more.
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 
 
 
@@ -228,8 +228,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -246,6 +244,8 @@ See its documentation for more.
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -272,6 +272,10 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -284,10 +288,6 @@ See its documentation for more.
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
-- **Default**
-  - `fn default() -> Self`
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 
 
 
@@ -314,6 +314,8 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
@@ -328,8 +330,6 @@ See its documentation for more.
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -394,9 +394,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Drop**
   - `fn drop(self: & mut Self)`
 - **ExactSizeIterator**
@@ -405,6 +402,9 @@ See its documentation for more.
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 

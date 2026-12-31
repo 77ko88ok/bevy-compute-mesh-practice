@@ -52,22 +52,6 @@ and [`Eq`], and it also implements [`PartialOrd`], [`Ord`], and [`Hash`].
 **Trait Implementations:**
 
 - **Index**
-  - `fn index(self: &Self, range: ops::RangeFull) -> &<Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Slice<U>) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeInclusive<usize>) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeTo<usize>) -> &<Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &[U; N]) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeToInclusive<usize>) -> &<Self as >::Output`
-- **Index**
   - `fn index(self: &Self, range: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
@@ -83,6 +67,22 @@ and [`Eq`], and it also implements [`PartialOrd`], [`Ord`], and [`Hash`].
   - `fn cmp(self: &Self, other: &Self) -> Ordering`
 - **Index**
   - `fn index(self: &Self, range: ops::RangeFrom<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeFull) -> &<Self as >::Output`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Slice<U>) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeInclusive<usize>) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeTo<usize>) -> &<Self as >::Output`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &[U; N]) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeToInclusive<usize>) -> &<Self as >::Output`
 
 
 

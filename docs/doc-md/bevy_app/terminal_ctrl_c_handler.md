@@ -54,10 +54,10 @@ fn main() {
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Plugin**
   - `fn build(self: &Self, app: & mut App)`
+- **Default**
+  - `fn default() -> Self`
 
 
 

@@ -112,7 +112,7 @@ Raw window handle for the Web.
 
 - `fn new(id: u32) -> Self` - Create a new handle to a canvas element.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 

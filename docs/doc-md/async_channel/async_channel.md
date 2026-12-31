@@ -81,16 +81,16 @@ Receivers implement the [`Stream`] trait.
 
 **Trait Implementations:**
 
+- **Drop**
+  - `fn drop(self: & mut Self)`
+- **FusedStream**
+  - `fn is_terminated(self: &Self) -> bool`
 - **Stream**
   - `fn poll_next(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Option<<Self as >::Item>>`
 - **Clone**
   - `fn clone(self: &Self) -> Receiver<T>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Drop**
-  - `fn drop(self: & mut Self)`
-- **FusedStream**
-  - `fn is_terminated(self: &Self) -> bool`
 
 
 
@@ -178,14 +178,14 @@ Received because the channel is closed.
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -247,18 +247,18 @@ An error returned from [`Receiver::try_recv()`].
 - `fn is_empty(self: &Self) -> bool` - Returns `true` if the channel is empty but not closed.
 - `fn is_closed(self: &Self) -> bool` - Returns `true` if the channel is empty and closed.
 
-**Traits:** Error, Copy, Eq
+**Traits:** Eq, Error, Copy
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -285,14 +285,14 @@ An error returned from [`Sender::try_send()`].
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -314,10 +314,10 @@ to be upgraded into a [`Receiver`] through the `upgrade` method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -339,10 +339,10 @@ to be upgraded into a [`Sender`] through the `upgrade` method.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

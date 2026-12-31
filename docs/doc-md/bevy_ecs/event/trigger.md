@@ -69,12 +69,12 @@ The [`EntityEvent`] derive defaults to using this [`Trigger`], and it is usable 
 
 **Trait Implementations:**
 
-- **Trigger**
-  - `fn trigger(self: & mut Self, world: DeferredWorld, observers: &CachedObservers, trigger_context: &TriggerContext, event: & mut E)`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Trigger**
+  - `fn trigger(self: & mut Self, world: DeferredWorld, observers: &CachedObservers, trigger_context: &TriggerContext, event: & mut E)`
 
 
 
@@ -99,12 +99,12 @@ The [`Event`] derive defaults to using this [`Trigger`], and it is usable for an
 
 **Trait Implementations:**
 
+- **Trigger**
+  - `fn trigger(self: & mut Self, world: DeferredWorld, observers: &CachedObservers, trigger_context: &TriggerContext, event: & mut E)`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Trigger**
-  - `fn trigger(self: & mut Self, world: DeferredWorld, observers: &CachedObservers, trigger_context: &TriggerContext, event: & mut E)`
 
 
 
@@ -132,12 +132,12 @@ If `AUTO_PROPAGATE` is `true`, [`PropagateEntityTrigger::propagate`] will defaul
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Trigger**
   - `fn trigger(self: & mut Self, world: DeferredWorld, observers: &CachedObservers, trigger_context: &TriggerContext, event: & mut E)`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

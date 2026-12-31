@@ -53,11 +53,11 @@ A default [`Callsite`] implementation.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Callsite**
   - `fn set_interest(self: &Self, interest: Interest)`
   - `fn metadata(self: &Self) -> &Metadata<'static>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -77,14 +77,14 @@ Two `Identifier`s are equal if they both refer to the same callsite.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Identifier) -> bool`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Identifier) -> bool`
 
 
 

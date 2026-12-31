@@ -116,18 +116,18 @@ typewit::inj_type_fn! {
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

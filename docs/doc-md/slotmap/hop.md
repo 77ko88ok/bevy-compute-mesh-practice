@@ -34,13 +34,13 @@ This iterator is created by [`HopSlotMap::drain`].
 
 **Trait Implementations:**
 
-- **Drop**
-  - `fn drop(self: & mut Self)`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 
 
 
@@ -58,8 +58,6 @@ See [crate documentation](crate) for more details.
 
 **Methods:**
 
-- `fn new() -> Self` - Constructs a new, empty [`HopSlotMap`].
-- `fn with_capacity(capacity: usize) -> Self` - Creates an empty [`HopSlotMap`] with the given capacity.
 - `fn with_key() -> Self` - Constructs a new, empty [`HopSlotMap`] with a custom key type.
 - `fn with_capacity_and_key(capacity: usize) -> Self` - Creates an empty [`HopSlotMap`] with the given capacity and a custom key
 - `fn len(self: &Self) -> usize` - Returns the number of elements in the slot map.
@@ -86,15 +84,11 @@ See [crate documentation](crate) for more details.
 - `fn keys(self: &Self) -> Keys<K, V>` - An iterator visiting all keys in an arbitrary order. The iterator
 - `fn values(self: &Self) -> Values<K, V>` - An iterator visiting all values in an arbitrary order. The iterator
 - `fn values_mut(self: & mut Self) -> ValuesMut<K, V>` - An iterator visiting all values mutably in an arbitrary order. The
+- `fn new() -> Self` - Constructs a new, empty [`HopSlotMap`].
+- `fn with_capacity(capacity: usize) -> Self` - Creates an empty [`HopSlotMap`] with the given capacity.
 
 **Trait Implementations:**
 
-- **Index**
-  - `fn index(self: &Self, key: K) -> &V`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
   - `fn clone_from(self: & mut Self, source: &Self)`
@@ -102,6 +96,12 @@ See [crate documentation](crate) for more details.
   - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 - **Default**
   - `fn default() -> Self`
+- **Index**
+  - `fn index(self: &Self, key: K) -> &V`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 
 
 
@@ -118,17 +118,17 @@ provided by the [`IntoIterator`] trait.
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -172,7 +172,7 @@ This iterator is created by [`HopSlotMap::iter_mut`].
 - K
 - V
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
@@ -197,17 +197,17 @@ This iterator is created by [`HopSlotMap::keys`].
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<K>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

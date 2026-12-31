@@ -53,6 +53,13 @@ the static [`TypeInfo`], while the registry simply checks a map.
 
 **Methods:**
 
+- `fn ty(self: &Self) -> &Type` - The underlying Rust [type].
+- `fn type_id(self: &Self) -> TypeId` - The [`TypeId`] of the underlying type.
+- `fn type_path_table(self: &Self) -> &TypePathTable` - A representation of the type path of the underlying type.
+- `fn type_path(self: &Self) -> &'static str` - The [stable, full type path] of the underlying type.
+- `fn is<T>(self: &Self) -> bool` - Check if the given type matches this one.
+- `fn kind(self: &Self) -> ReflectKind` - Returns the [kind] of this `TypeInfo`.
+- `fn generics(self: &Self) -> &crate::generics::Generics` - Gets the generic parameters for this type.
 - `fn as_struct(self: &Self) -> Result<&StructInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`StructInfo`].
 - `fn as_tuple_struct(self: &Self) -> Result<&TupleStructInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`TupleStructInfo`].
 - `fn as_tuple(self: &Self) -> Result<&TupleInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`TupleInfo`].
@@ -62,13 +69,6 @@ the static [`TypeInfo`], while the registry simply checks a map.
 - `fn as_set(self: &Self) -> Result<&SetInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`SetInfo`].
 - `fn as_enum(self: &Self) -> Result<&EnumInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`EnumInfo`].
 - `fn as_opaque(self: &Self) -> Result<&OpaqueInfo, $crate::info::error::TypeInfoError>` - Attempts a cast to [`OpaqueInfo`].
-- `fn ty(self: &Self) -> &Type` - The underlying Rust [type].
-- `fn type_id(self: &Self) -> TypeId` - The [`TypeId`] of the underlying type.
-- `fn type_path_table(self: &Self) -> &TypePathTable` - A representation of the type path of the underlying type.
-- `fn type_path(self: &Self) -> &'static str` - The [stable, full type path] of the underlying type.
-- `fn is<T>(self: &Self) -> bool` - Check if the given type matches this one.
-- `fn kind(self: &Self) -> ReflectKind` - Returns the [kind] of this `TypeInfo`.
-- `fn generics(self: &Self) -> &crate::generics::Generics` - Gets the generic parameters for this type.
 
 **Traits:** TypedProperty
 

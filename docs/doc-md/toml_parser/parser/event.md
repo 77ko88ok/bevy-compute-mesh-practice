@@ -35,6 +35,10 @@
 
 **Trait Implementations:**
 
+- **SourceIndex**
+  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
@@ -45,10 +49,6 @@
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **SourceIndex**
-  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -83,6 +83,8 @@
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
@@ -93,8 +95,6 @@
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

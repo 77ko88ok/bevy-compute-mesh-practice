@@ -68,12 +68,12 @@ will still execute a task, even if it is dropped.
 
 **Trait Implementations:**
 
+- **Drop**
+  - `fn drop(self: & mut Self)`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Drop**
-  - `fn drop(self: & mut Self)`
 
 
 

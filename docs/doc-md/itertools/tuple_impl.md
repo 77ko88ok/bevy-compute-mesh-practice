@@ -33,7 +33,7 @@ information.
 - I
 - T
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 

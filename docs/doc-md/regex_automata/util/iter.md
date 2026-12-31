@@ -91,10 +91,10 @@ then calling [`TryHalfMatchesIter::infallible`].
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<HalfMatch>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<HalfMatch>`
 
 
 
@@ -133,10 +133,10 @@ then calling [`TryMatchesIter::infallible`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<Match>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -291,10 +291,10 @@ assert_eq!(matches, vec![
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -372,10 +372,10 @@ This iterator is created by [`Searcher::into_half_matches_iter`].
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<Result<HalfMatch, MatchError>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<Result<HalfMatch, MatchError>>`
 
 
 
@@ -413,10 +413,10 @@ This iterator is created by [`Searcher::into_matches_iter`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<Result<Match, MatchError>>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 

@@ -133,10 +133,10 @@ An excessively pretty, human-readable [`MakeVisitor`] implementation.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **MakeVisitor**
   - `fn make_visitor(self: &Self, target: Writer<'a>) -> <Self as >::Visitor`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 

@@ -288,8 +288,6 @@ let viking_names: HashSet<&'static str> =
 
 **Methods:**
 
-- `fn new() -> Self` - Creates an empty `HashSet`.
-- `fn with_capacity(capacity: usize) -> Self` - Creates an empty `HashSet` with the specified capacity.
 - `fn reserve(self: & mut Self, additional: usize)` - Reserves capacity for at least `additional` more elements to be inserted
 - `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve capacity for at least `additional` more elements to be inserted
 - `fn shrink_to_fit(self: & mut Self)` - Shrinks the capacity of the set as much as possible. It will drop
@@ -328,13 +326,19 @@ let viking_names: HashSet<&'static str> =
 - `fn clear(self: & mut Self)` - Clears the set, removing all values.
 - `fn new_in(alloc: A) -> Self` - Creates an empty `HashSet`.
 - `fn with_capacity_in(capacity: usize, alloc: A) -> Self` - Creates an empty `HashSet` with the specified capacity.
+- `fn new() -> Self` - Creates an empty `HashSet`.
+- `fn with_capacity(capacity: usize) -> Self` - Creates an empty `HashSet` with the specified capacity.
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: &HashSet<T, S, A>)` - Modifies this set to contain the intersection of `self` and `rhs`.
+- **From**
+  - `fn from(arr: [T; N]) -> Self` - # Examples
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, rhs: &HashSet<T, S, A>)` - Modifies this set to contain the symmetric difference of `self` and `rhs`.
 - **Clone**
@@ -348,8 +352,6 @@ let viking_names: HashSet<&'static str> =
   - `fn extend<I>(self: & mut Self, iter: I)`
 - **FromIterator**
   - `fn from_iter<I>(iter: I) -> Self`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **From**
   - `fn from(map: HashMap<T, (), S, A>) -> Self`
 - **BitOrAssign**
@@ -360,12 +362,6 @@ let viking_names: HashSet<&'static str> =
   - `fn into_iter(self: Self) -> IntoIter<T, A>` - Creates a consuming iterator, that is, one that moves each value out
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, rhs: &HashSet<T, S, A>)` - Modifies this set to contain the intersection of `self` and `rhs`.
-- **From**
-  - `fn from(arr: [T; N]) -> Self` - # Examples
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -455,6 +451,8 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
@@ -465,8 +463,6 @@ See its documentation for more.
   - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -584,14 +580,14 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<&'a T>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<&'a T>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 

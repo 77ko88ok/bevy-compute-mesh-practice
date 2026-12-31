@@ -65,16 +65,16 @@ The lifetime parameters are as follows:
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<usize>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<usize>`
   - `fn count(self: Self) -> usize`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<usize>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -101,10 +101,10 @@ searching for `a`, `b` or `o` in `afoobar` would report matches at offsets
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -130,15 +130,15 @@ The lifetime parameters are as follows:
 
 **Trait Implementations:**
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<usize>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<usize>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<usize>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -165,10 +165,10 @@ searching for `a` or `b` in `afoobar` would report matches at offsets `0`,
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -194,6 +194,8 @@ The lifetime parameters are as follows:
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<usize>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
@@ -201,8 +203,6 @@ The lifetime parameters are as follows:
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<usize>`
 
 
 

@@ -29,7 +29,7 @@ This type represents errors from [`WeightedIndex::new`],
 - `InsufficientNonZero` - Not enough non-zero weights are available to sample values
 - `Overflow` - Overflow when calculating the sum of weights
 
-**Traits:** Eq, Copy, Error
+**Traits:** Error, Eq, Copy
 
 **Trait Implementations:**
 

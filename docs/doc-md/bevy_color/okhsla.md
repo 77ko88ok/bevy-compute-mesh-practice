@@ -57,26 +57,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **Alpha**
-  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
-  - `fn alpha(self: &Self) -> f32`
-  - `fn set_alpha(self: & mut Self, alpha: f32)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **From**
-  - `fn from(value: Hsla) -> Self`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Sub**
-  - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
-- **Add**
-  - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Oklcha) -> Self`
-- **From**
-  - `fn from(value: Srgba) -> Self`
-- **Default**
-  - `fn default() -> Self`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -115,8 +95,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn interpolate_stable(self: &Self, other: &Self, t: f32) -> Self`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
@@ -140,7 +118,7 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **DivAssign**
   - `fn div_assign(self: & mut Self, rhs: f32)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **From**
   - `fn from(value: Xyza) -> Self`
 - **Reflect**
@@ -172,6 +150,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **MulAssign**
   - `fn mul_assign(self: & mut Self, rhs: f32)`
+- **From**
+  - `fn from(value: Color) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SubAssign**
@@ -183,13 +163,33 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **Div**
   - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Mul**
   - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
 - **Mix**
   - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
 - **Neg**
   - `fn neg(self: Self) -> <Self as >::Output`
+- **Alpha**
+  - `fn with_alpha(self: &Self, alpha: f32) -> Self`
+  - `fn alpha(self: &Self) -> f32`
+  - `fn set_alpha(self: & mut Self, alpha: f32)`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(value: Hsla) -> Self`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Sub**
+  - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
+- **Add**
+  - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
+- **From**
+  - `fn from(value: Oklcha) -> Self`
+- **From**
+  - `fn from(value: Srgba) -> Self`
+- **Default**
+  - `fn default() -> Self`
 
 
 

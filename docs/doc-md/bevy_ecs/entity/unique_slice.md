@@ -377,6 +377,24 @@ When `T` is [`Entity`], use [`UniqueEntitySlice`].
 
 **Trait Implementations:**
 
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: (Bound<usize>, Bound<usize>)) -> & mut Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &UniqueEntityEquivalentVec<U>) -> bool`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &UniqueEntityEquivalentArray<U, N>) -> bool`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut Self`
 - **IndexMut**
@@ -419,24 +437,6 @@ When `T` is [`Entity`], use [`UniqueEntitySlice`].
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: (Bound<usize>, Bound<usize>)) -> & mut Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &UniqueEntityEquivalentVec<U>) -> bool`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &UniqueEntityEquivalentArray<U, N>) -> bool`
 
 
 
@@ -454,17 +454,19 @@ in multiple slices, depending on the wrapped iterator.
 
 **Methods:**
 
-- `fn remainder(self: &Self) -> &'a UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 - `fn from_slice_iter_unchecked(iter: I) -> Self` - Constructs a [`UniqueEntityEquivalentSliceIter`] from a slice iterator unsafely.
 - `fn into_inner(self: Self) -> I` - Returns the inner `I`.
 - `fn as_inner(self: &Self) -> &I` - Returns a reference to the inner `I`.
 - `fn as_mut_inner(self: & mut Self) -> & mut I` - Returns a mutable reference to the inner `I`.
+- `fn remainder(self: &Self) -> &'a UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 - `fn remainder(self: &Self) -> &'a UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 
 **Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -472,8 +474,6 @@ in multiple slices, depending on the wrapped iterator.
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &[&'a UniqueEntityEquivalentSlice<T>]`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -491,21 +491,17 @@ in multiple slices, depending on the wrapped iterator.
 
 **Methods:**
 
+- `fn into_remainder(self: Self) -> &'a  mut UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 - `fn from_mut_slice_iter_unchecked(iter: I) -> Self` - Constructs a [`UniqueEntityEquivalentSliceIterMut`] from a mutable slice iterator unsafely.
 - `fn into_inner(self: Self) -> I` - Returns the inner `I`.
 - `fn as_inner(self: &Self) -> &I` - Returns a reference to the inner `I`.
 - `fn as_mut_inner(self: & mut Self) -> & mut I` - Returns a mutable reference to the inner `I`.
-- `fn into_remainder(self: Self) -> &'a  mut UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 - `fn into_remainder(self: Self) -> &'a  mut UniqueEntityEquivalentSlice<T>` - Returns the remainder of the original slice that is not going to be
 
 **Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut [&'a  mut UniqueEntityEquivalentSlice<T>]`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -513,6 +509,10 @@ in multiple slices, depending on the wrapped iterator.
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &[&'a UniqueEntityEquivalentSlice<T>]`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut [&'a  mut UniqueEntityEquivalentSlice<T>]`
 
 
 

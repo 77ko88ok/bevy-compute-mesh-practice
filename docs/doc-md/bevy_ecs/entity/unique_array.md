@@ -68,44 +68,10 @@ When `T` is [`Entity`], use [`UniqueEntityArray`].
 - `fn as_mut_slice(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>` - Returns a mutable slice containing the entire array. Equivalent to
 - `fn each_ref(self: &Self) -> UniqueEntityEquivalentArray<&T, N>` - Borrows each element and returns an array of references with the same
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: & mut [T; 1]) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **From**
-  - `fn from(value: [T; 0]) -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Borrow**
-  - `fn borrow(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut <Self as >::Output`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut <Self as >::Output`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **From**
-  - `fn from(value: &[T; 1]) -> Self`
-- **From**
-  - `fn from(value: & mut [T; 0]) -> Self`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
-- **BorrowMut**
-  - `fn borrow_mut(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>`
-- **Index**
-  - `fn index(self: &Self, key: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, key: Range<usize>) -> &<Self as >::Output`
 - **Index**
   - `fn index(self: &Self, key: RangeFrom<usize>) -> &<Self as >::Output`
 - **Index**
@@ -152,6 +118,40 @@ When `T` is [`Entity`], use [`UniqueEntityArray`].
   - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut <Self as >::Output`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut <Self as >::Output`
+- **From**
+  - `fn from(value: & mut [T; 1]) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **From**
+  - `fn from(value: [T; 0]) -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Borrow**
+  - `fn borrow(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut <Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut <Self as >::Output`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **From**
+  - `fn from(value: &[T; 1]) -> Self`
+- **From**
+  - `fn from(value: & mut [T; 0]) -> Self`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
+- **BorrowMut**
+  - `fn borrow_mut(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>`
+- **Index**
+  - `fn index(self: &Self, key: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: Range<usize>) -> &<Self as >::Output`
 
 
 

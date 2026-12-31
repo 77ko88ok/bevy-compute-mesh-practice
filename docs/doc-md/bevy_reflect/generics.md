@@ -67,14 +67,14 @@ An enum representing a generic parameter.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: TypeParamInfo) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(value: ConstParamInfo) -> Self`
+- **From**
+  - `fn from(value: TypeParamInfo) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -110,6 +110,8 @@ the generics will be empty even if the type has generics.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **FromIterator**
@@ -118,8 +120,6 @@ the generics will be empty even if the type has generics.
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -145,10 +145,10 @@ An example of a type parameter would be `T` in `struct Foo<T>`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

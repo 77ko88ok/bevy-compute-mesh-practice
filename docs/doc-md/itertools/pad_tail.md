@@ -29,8 +29,6 @@ See [`.pad_using()`](crate::Itertools::pad_using) for more information.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -40,6 +38,8 @@ See [`.pad_using()`](crate::Itertools::pad_using) for more information.
   - `fn rfold<B, G>(self: Self, init: B, f: G) -> B`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

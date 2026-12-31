@@ -34,6 +34,9 @@ A [`Subscriber`] composed of a `Subscriber` wrapped by one or more
 
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **LookupSpan**
+  - `fn span_data(self: &'a Self, id: &span::Id) -> Option<<Self as >::Data>`
+  - `fn register_filter(self: & mut Self) -> FilterId`
 - **Subscriber**
   - `fn on_register_dispatch(self: &Self, subscriber: &Dispatch)`
   - `fn register_callsite(self: &Self, metadata: &'static Metadata<'static>) -> Interest`
@@ -66,9 +69,6 @@ A [`Subscriber`] composed of a `Subscriber` wrapped by one or more
   - `fn on_exit(self: &Self, id: &span::Id, ctx: Context<S>)`
   - `fn on_close(self: &Self, id: span::Id, ctx: Context<S>)`
   - `fn on_id_change(self: &Self, old: &span::Id, new: &span::Id, ctx: Context<S>)`
-- **LookupSpan**
-  - `fn span_data(self: &'a Self, id: &span::Id) -> Option<<Self as >::Data>`
-  - `fn register_filter(self: & mut Self) -> FilterId`
 
 
 

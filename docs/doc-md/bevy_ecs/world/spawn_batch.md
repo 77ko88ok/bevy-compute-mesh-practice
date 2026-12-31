@@ -23,7 +23,7 @@ If this iterator is not fully exhausted, any remaining entities will be spawned 
 - 'w
 - I
 
-**Traits:** FusedIterator, EntitySetIterator
+**Traits:** EntitySetIterator, FusedIterator
 
 **Trait Implementations:**
 

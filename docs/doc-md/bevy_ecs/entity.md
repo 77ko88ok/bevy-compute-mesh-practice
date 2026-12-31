@@ -44,7 +44,7 @@ To prevent this, ensure the iterator is exhausted before dropping it.
 **Generic Parameters:**
 - 'a
 
-**Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
+**Traits:** EntitySetIterator, ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
@@ -180,10 +180,51 @@ fn dispose_expired_food(mut commands: Commands, query: Query<Entity, With<Expire
 - `fn index_u32(self: Self) -> u32` - Equivalent to `self.index().index()`. See [`Self::index`] for details.
 - `fn generation(self: Self) -> EntityGeneration` - Returns the generation of this Entity's index. The generation is incremented each time an
 
-**Traits:** EntityEquivalent, IterQueryData, FromTemplate, SingleEntityQueryData, ArchetypeQueryData, Copy, Eq, ReadOnlyQueryData
+**Traits:** Copy, Eq, EntityEquivalent, ReadOnlyQueryData, IterQueryData, FromTemplate, SingleEntityQueryData, ArchetypeQueryData
 
 **Trait Implementations:**
 
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **WorldEntityFetch**
+  - `fn fetch_ref(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::Ref, EntityNotSpawnedError>`
+  - `fn fetch_mut(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::Mut, EntityMutableFetchError>`
+  - `fn fetch_deferred_mut(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::DeferredMut, EntityMutableFetchError>`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **SparseSetIndex**
+  - `fn sparse_set_index(self: &Self) -> usize`
+  - `fn get_sparse_set_index(value: usize) -> Self`
+- **From**
+  - `fn from(value: RemovedComponentEntity) -> Self`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **ReleaseStateQueryData**
+  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
+- **ContainsEntity**
+  - `fn entity(self: &Self) -> Entity`
+- **RelationshipSourceCollection**
+  - `fn new() -> Self`
+  - `fn reserve(self: & mut Self, _: usize)`
+  - `fn with_capacity(_capacity: usize) -> Self`
+  - `fn add(self: & mut Self, entity: Entity) -> bool`
+  - `fn remove(self: & mut Self, entity: Entity) -> bool`
+  - `fn iter(self: &Self) -> <Self as >::SourceIter`
+  - `fn len(self: &Self) -> usize`
+  - `fn clear(self: & mut Self)`
+  - `fn shrink_to_fit(self: & mut Self)`
+  - `fn extend_from_iter<impl IntoIterator<Item = Entity>>(self: & mut Self, entities: impl Trait)`
+  - `fn source_to_remove_before_add(self: &Self) -> Option<Entity>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Entity) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **MapEntities**
   - `fn map_entities<E>(self: & mut Self, entity_mapper: & mut E)`
 - **WorldQuery**
@@ -243,47 +284,6 @@ fn dispose_expired_food(mut commands: Commands, query: Query<Entity, With<Expire
   - `fn iter_access(_state: &<Self as >::State) -> impl Trait`
 - **ContiguousQueryData**
   - `fn fetch_contiguous<'w, 's>(_state: &'s <Self as >::State, _fetch: & mut <Self as >::Fetch, entities: &'w [Entity], range: Range<u32>) -> <Self as >::Contiguous`
-- **ContainsEntity**
-  - `fn entity(self: &Self) -> Entity`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **WorldEntityFetch**
-  - `fn fetch_ref(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::Ref, EntityNotSpawnedError>`
-  - `fn fetch_mut(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::Mut, EntityMutableFetchError>`
-  - `fn fetch_deferred_mut(self: Self, cell: UnsafeWorldCell) -> Result<<Self as >::DeferredMut, EntityMutableFetchError>`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **SparseSetIndex**
-  - `fn sparse_set_index(self: &Self) -> usize`
-  - `fn get_sparse_set_index(value: usize) -> Self`
-- **From**
-  - `fn from(value: RemovedComponentEntity) -> Self`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **ReleaseStateQueryData**
-  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
-- **RelationshipSourceCollection**
-  - `fn new() -> Self`
-  - `fn reserve(self: & mut Self, _: usize)`
-  - `fn with_capacity(_capacity: usize) -> Self`
-  - `fn add(self: & mut Self, entity: Entity) -> bool`
-  - `fn remove(self: & mut Self, entity: Entity) -> bool`
-  - `fn iter(self: &Self) -> <Self as >::SourceIter`
-  - `fn len(self: &Self) -> usize`
-  - `fn clear(self: & mut Self)`
-  - `fn shrink_to_fit(self: & mut Self)`
-  - `fn extend_from_iter<impl IntoIterator<Item = Entity>>(self: & mut Self, entities: impl Trait)`
-  - `fn source_to_remove_before_add(self: &Self) -> Option<Entity>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Entity) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 
 
 
@@ -309,10 +309,10 @@ See the module docs for how these ids and this allocator participate in the life
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -352,10 +352,26 @@ See [`Entity`] docs for practical concerns and how to minimize any risks.
 - `fn after_versions_and_could_alias(self: Self, versions: u32) -> (Self, bool)` - Identical to [`after_versions`](Self::after_versions) but also returns a `bool` indicating if,
 - `fn cmp_approx(self: &Self, other: &Self) -> core::cmp::Ordering` - Compares two generations.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -388,22 +404,6 @@ See [`Entity`] docs for practical concerns and how to minimize any risks.
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 - **Display**
   - `fn fmt(self: &Self, __derive_more_f: & mut derive_more::core::fmt::Formatter) -> derive_more::core::fmt::Result`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 
 
 
@@ -430,10 +430,29 @@ Use with caution.
 - `fn from_raw_u32(index: u32) -> Option<Self>` - Equivalent to [`new`](Self::new) except that it takes a `u32` instead of a `NonMaxU32`.
 - `fn index(self: Self) -> u32` - Gets the index of the entity.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **Display**
+  - `fn fmt(self: &Self, __derive_more_f: & mut derive_more::core::fmt::Formatter) -> derive_more::core::fmt::Result`
+- **SparseSetIndex**
+  - `fn sparse_set_index(self: &Self) -> usize`
+  - `fn get_sparse_set_index(value: usize) -> Self`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -470,25 +489,6 @@ Use with caution.
   - `fn type_ident() -> ::core::option::Option<&'static str>`
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **Display**
-  - `fn fmt(self: &Self, __derive_more_f: & mut derive_more::core::fmt::Formatter) -> derive_more::core::fmt::Result`
-- **SparseSetIndex**
-  - `fn sparse_set_index(self: &Self) -> usize`
-  - `fn get_sparse_set_index(value: usize) -> Self`
 
 
 
@@ -504,10 +504,12 @@ A location of an entity in an archetype.
 - `table_id: crate::TableId` - The ID of the [`Table`] the [`Entity`] belongs to.
 - `table_row: crate::TableRow` - The index of the [`Entity`] within its [`Table`].
 
-**Traits:** Copy, IterQueryData, SingleEntityQueryData, ArchetypeQueryData, ReadOnlyQueryData
+**Traits:** ReadOnlyQueryData, Copy, IterQueryData, SingleEntityQueryData, ArchetypeQueryData
 
 **Trait Implementations:**
 
+- **ReleaseStateQueryData**
+  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _state: &'s <Self as >::State, _last_run: Tick, _this_run: Tick) -> <Self as >::Fetch`
@@ -529,8 +531,6 @@ A location of an entity in an archetype.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **ReleaseStateQueryData**
-  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
 
 
 
@@ -549,10 +549,16 @@ Represents an error of either [`InvalidEntityError`] (when the entity is invalid
 
 - `fn entity(self: &Self) -> Entity` - The entity that did not exist or was not spawned.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
+- **Display**
+  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
   - `fn from(source: EntityValidButNotSpawnedError) -> Self`
 - **Debug**
@@ -560,13 +566,7 @@ Represents an error of either [`InvalidEntityError`] (when the entity is invalid
 - **From**
   - `fn from(source: InvalidEntityError) -> Self`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
-- **Display**
-  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 
 
 
@@ -585,14 +585,14 @@ This includes when an [`EntityIndex`] is requested but is not spawned, since eac
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -636,14 +636,14 @@ An error that occurs when a specified [`Entity`] can not be spawned.
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

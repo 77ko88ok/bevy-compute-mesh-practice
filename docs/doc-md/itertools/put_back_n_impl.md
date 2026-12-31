@@ -32,16 +32,16 @@ Iterator element type is `I::Item`.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PeekingNext**
   - `fn peeking_next<F>(self: & mut Self, accept: F) -> Option<<Self as >::Item>`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 

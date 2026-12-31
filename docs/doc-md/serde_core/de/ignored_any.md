@@ -124,6 +124,10 @@ let s: String = NthElement::new(3).deserialize(deserializer)?;
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Deserialize**
   - `fn deserialize<D>(deserializer: D) -> Result<IgnoredAny, <D as >::Error>`
 - **Default**
@@ -147,10 +151,6 @@ let s: String = NthElement::new(3).deserialize(deserializer)?;
   - `fn visit_enum<A>(self: Self, data: A) -> Result<<Self as >::Value, <A as >::Error>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

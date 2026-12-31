@@ -49,48 +49,20 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - `fn with_a(self: Self, a: f32) -> Self` - Return a copy of this color with the 'a' channel set to the given value.
 - `fn with_b(self: Self, b: f32) -> Self` - Return a copy of this color with the 'b' channel set to the given value.
 
-**Traits:** Copy, VectorSpace, Gray
+**Traits:** VectorSpace, Gray, Copy
 
 **Trait Implementations:**
 
-- **MulAssign**
-  - `fn mul_assign(self: & mut Self, rhs: f32)`
-- **From**
-  - `fn from(value: Hsva) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **From**
-  - `fn from(value: Hwba) -> Self`
-- **SubAssign**
-  - `fn sub_assign(self: & mut Self, rhs: Self)`
-- **AddAssign**
-  - `fn add_assign(self: & mut Self, rhs: Self)`
-- **Div**
-  - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
-- **EuclideanDistance**
-  - `fn distance_squared(self: &Self, other: &Self) -> f32`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Mul**
-  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Okhwba) -> Self`
-- **Mix**
-  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
-- **Neg**
-  - `fn neg(self: Self) -> <Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
   - `fn from(value: Laba) -> Self`
 - **FromReflect**
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Sub**
   - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **Add**
   - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
+- **EuclideanDistance**
+  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **From**
   - `fn from(value: Xyza) -> Self`
 - **Alpha**
@@ -126,6 +98,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 - **From**
   - `fn from(value: Okhsva) -> Self`
+- **From**
+  - `fn from(value: Color) -> Self`
 - **ColorToComponents**
   - `fn to_f32_array(self: Self) -> [f32; 4]`
   - `fn to_f32_array_no_alpha(self: Self) -> [f32; 3]`
@@ -156,7 +130,7 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **DivAssign**
   - `fn div_assign(self: & mut Self, rhs: f32)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **From**
   - `fn from(value: Lcha) -> Self`
 - **From**
@@ -180,6 +154,32 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: f32)`
+- **From**
+  - `fn from(value: Hsva) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **From**
+  - `fn from(value: Hwba) -> Self`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: Self)`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: Self)`
+- **Div**
+  - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Mul**
+  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
+- **From**
+  - `fn from(value: Okhwba) -> Self`
+- **Mix**
+  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
+- **Neg**
+  - `fn neg(self: Self) -> <Self as >::Output`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

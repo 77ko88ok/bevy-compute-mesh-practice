@@ -35,6 +35,8 @@ Multiple internal representations are possible.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(v: Vec<u32>) -> Self`
 - **IntoIterator**
@@ -45,8 +47,6 @@ Multiple internal representations are possible.
   - `fn from(v: Vec<u64>) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &IndexVec) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -60,13 +60,13 @@ Return type of `IndexVec::into_iter`.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

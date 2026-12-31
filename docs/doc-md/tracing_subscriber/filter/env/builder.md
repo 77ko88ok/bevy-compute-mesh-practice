@@ -31,12 +31,12 @@ A [builder] for constructing new [`EnvFilter`]s.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

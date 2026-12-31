@@ -67,12 +67,12 @@ For more information, see the "Required Components" section of [`Component`].
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Default**
   - `fn default() -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

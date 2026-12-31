@@ -79,10 +79,37 @@ Also see [`UnsafeFilteredEntityMut`] for a way to bypass borrow-checker restrict
 - `fn spawned_by(self: &Self) -> MaybeLocation` - Returns the source code location from which this entity has last been spawned.
 - `fn spawn_tick(self: &Self) -> Tick` - Returns the [`Tick`] at which this entity has been spawned.
 
-**Traits:** SingleEntityQueryData, ArchetypeQueryData, EntityEquivalent, IterQueryData, Eq
+**Traits:** Eq, ArchetypeQueryData, EntityEquivalent, IterQueryData, SingleEntityQueryData
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(entity: &'w  mut FilteredEntityMut<'s>) -> Self`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **From**
+  - `fn from(entity: &'a  mut EntityMut) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`FilteredEntityMut`]'s comparison trait implementations match the underlying [`Entity`],
+- **ContainsEntity**
+  - `fn entity(self: &Self) -> Entity`
+- **From**
+  - `fn from(entity: EntityWorldMut<'a>) -> Self`
+- **From**
+  - `fn from(entity: EntityMutExcept<'w, 's, B>) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+- **From**
+  - `fn from(entity: &'a  mut EntityWorldMut) -> Self`
+- **QueryData**
+  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
+  - `fn provide_extra_access(state: & mut <Self as >::State, access: & mut Access, available_access: &Access)`
+  - `fn fetch<'w, 's>(access: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> Option<<Self as >::Item>`
+  - `fn iter_access(state: &<Self as >::State) -> impl Trait`
+- **From**
+  - `fn from(entity: &'w  mut EntityMutExcept<'s, B>) -> Self`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -94,35 +121,8 @@ Also see [`UnsafeFilteredEntityMut`] for a way to bypass borrow-checker restrict
   - `fn get_state(_components: &Components) -> Option<<Self as >::State>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_state: &<Self as >::State, _set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`FilteredEntityMut`]'s comparison trait implementations match the underlying [`Entity`],
-- **From**
-  - `fn from(entity: EntityWorldMut<'a>) -> Self`
-- **From**
-  - `fn from(entity: EntityMutExcept<'w, 's, B>) -> Self`
-- **ContainsEntity**
-  - `fn entity(self: &Self) -> Entity`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
-- **From**
-  - `fn from(entity: &'a  mut EntityWorldMut) -> Self`
-- **From**
-  - `fn from(entity: &'w  mut EntityMutExcept<'s, B>) -> Self`
 - **From**
   - `fn from(entity: EntityMut<'a>) -> Self`
-- **From**
-  - `fn from(entity: &'w  mut FilteredEntityMut<'s>) -> Self`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **QueryData**
-  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
-  - `fn provide_extra_access(state: & mut <Self as >::State, access: & mut Access, available_access: &Access)`
-  - `fn fetch<'w, 's>(access: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> Option<<Self as >::Item>`
-  - `fn iter_access(state: &<Self as >::State) -> impl Trait`
-- **From**
-  - `fn from(entity: &'a  mut EntityMut) -> Self`
 
 
 
@@ -176,30 +176,22 @@ let component: &A = filtered_entity.get().unwrap();
 - `fn spawned_by(self: &Self) -> MaybeLocation` - Returns the source code location from which this entity has been spawned.
 - `fn spawn_tick(self: &Self) -> Tick` - Returns the [`Tick`] at which this entity has been spawned.
 
-**Traits:** IterQueryData, Copy, Eq, SingleEntityQueryData, ReadOnlyQueryData, ArchetypeQueryData, EntityEquivalent
+**Traits:** SingleEntityQueryData, ReadOnlyQueryData, Copy, Eq, ArchetypeQueryData, EntityEquivalent, IterQueryData
 
 **Trait Implementations:**
 
 - **From**
+  - `fn from(entity: EntityRefExcept<'w, 's, B>) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+- **From**
+  - `fn from(entity: &'w FilteredEntityMut<'s>) -> Self`
+- **From**
+  - `fn from(entity: EntityMut<'a>) -> Self`
+- **From**
   - `fn from(entity: &EntityRef<'a>) -> Self`
-- **From**
-  - `fn from(entity: &EntityRefExcept<'w, 's, B>) -> Self`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **From**
-  - `fn from(entity: EntityWorldMut<'a>) -> Self`
-- **From**
-  - `fn from(entity: &'a EntityMut) -> Self`
 - **ContainsEntity**
   - `fn entity(self: &Self) -> Entity`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`FilteredEntityRef`]'s comparison trait implementations match the underlying [`Entity`],
-- **From**
-  - `fn from(entity: FilteredEntityMut<'w, 's>) -> Self`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -212,22 +204,30 @@ let component: &A = filtered_entity.get().unwrap();
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_state: &<Self as >::State, _set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
 - **From**
-  - `fn from(entity: &'a EntityWorldMut) -> Self`
+  - `fn from(entity: &EntityRefExcept<'w, 's, B>) -> Self`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
 - **From**
-  - `fn from(entity: EntityRef<'a>) -> Self`
+  - `fn from(entity: EntityWorldMut<'a>) -> Self`
 - **From**
-  - `fn from(entity: EntityRefExcept<'w, 's, B>) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+  - `fn from(entity: &'a EntityMut) -> Self`
 - **QueryData**
   - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
   - `fn provide_extra_access(state: & mut <Self as >::State, access: & mut Access, available_access: &Access)`
   - `fn fetch<'w, 's>(access: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> Option<<Self as >::Item>`
   - `fn iter_access(state: &<Self as >::State) -> impl Trait`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`FilteredEntityRef`]'s comparison trait implementations match the underlying [`Entity`],
 - **From**
-  - `fn from(entity: &'w FilteredEntityMut<'s>) -> Self`
+  - `fn from(entity: FilteredEntityMut<'w, 's>) -> Self`
 - **From**
-  - `fn from(entity: EntityMut<'a>) -> Self`
+  - `fn from(entity: &'a EntityWorldMut) -> Self`
+- **From**
+  - `fn from(entity: EntityRef<'a>) -> Self`
 
 
 

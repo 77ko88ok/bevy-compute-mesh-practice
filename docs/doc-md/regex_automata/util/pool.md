@@ -122,12 +122,12 @@ back in the pool once it's dropped.
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &T`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut T`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Deref**
+  - `fn deref(self: &Self) -> &T`
 
 
 

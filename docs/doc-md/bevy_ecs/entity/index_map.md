@@ -44,14 +44,10 @@ See its documentation for more.
 - `fn into_inner(self: Self) -> map::Drain<'a, K, V>` - Returns the inner [`Drain`](indexmap::map::Drain).
 - `fn as_slice(self: &Self) -> &Slice<K, V>` - Returns a slice of the remaining entries in the iterator.
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -62,6 +58,10 @@ See its documentation for more.
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -98,6 +98,39 @@ A [`IndexMap`] pre-configured to use [`EntityHash`] hashing.
 
 **Trait Implementations:**
 
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **FromIterator**
+  - `fn from_iter<I>(iterable: I) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **Index**
+  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: (Bound<usize>, Bound<usize>)) -> & mut <Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut <Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut <Self as >::Output`
+- **Default**
+  - `fn default() -> Self`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Index**
+  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **TypePath**
   - `fn type_path() -> &'static str`
   - `fn short_type_path() -> &'static str`
@@ -143,7 +176,7 @@ A [`IndexMap`] pre-configured to use [`EntityHash`] hashing.
 - **Index**
   - `fn index(self: &Self, key: RangeFrom<usize>) -> &<Self as >::Output`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Index**
   - `fn index(self: &Self, key: RangeTo<usize>) -> &<Self as >::Output`
 - **IndexMut**
@@ -170,39 +203,6 @@ A [`IndexMap`] pre-configured to use [`EntityHash`] hashing.
   - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &EntityEquivalentIndexMap<K, V2>) -> bool`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **Index**
-  - `fn index(self: &Self, key: RangeInclusive<usize>) -> &<Self as >::Output`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: (Bound<usize>, Bound<usize>)) -> & mut <Self as >::Output`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut <Self as >::Output`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut <Self as >::Output`
-- **Default**
-  - `fn default() -> Self`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Index**
-  - `fn index(self: &Self, key: RangeFull) -> &<Self as >::Output`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 
 
 
@@ -237,10 +237,14 @@ This `struct` is created by the [`IndexMap::into_iter`] method
 - `fn as_slice(self: &Self) -> &Slice<K, V>` - Returns a slice of the remaining entries in the iterator.
 - `fn as_mut_slice(self: & mut Self) -> & mut Slice<K, V>` - Returns a mutable slice of the remaining entries in the iterator.
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -255,10 +259,6 @@ This `struct` is created by the [`IndexMap::into_iter`] method
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -283,14 +283,10 @@ See its documentation for more.
 - `fn from_into_keys_unchecked<S>(into_keys: map::IntoKeys<K, V>) -> IntoKeys<K, V, S>` - Constructs a [`IntoKeys<V, S>`] from a [`map::IntoKeys<V>`] unsafely.
 - `fn into_inner(self: Self) -> map::IntoKeys<K, V>` - Returns the inner [`IntoKeys`](map::IntoKeys).
 
-**Traits:** ExactSizeIterator, EntitySetIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator, EntitySetIterator
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -303,6 +299,10 @@ See its documentation for more.
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -329,10 +329,14 @@ See its documentation for more.
 - `fn into_inner(self: Self) -> map::Iter<'a, K, V>` - Returns the inner [`Iter`](map::Iter).
 - `fn as_slice(self: &Self) -> &Slice<K, V>` - Returns a slice of the remaining entries in the iterator.
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -347,10 +351,6 @@ See its documentation for more.
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -382,10 +382,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -398,6 +394,10 @@ See its documentation for more.
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -423,14 +423,10 @@ See its documentation for more.
 - `fn from_keys_unchecked<S>(keys: map::Keys<'a, K, V>) -> Keys<'a, K, V, S>` - Constructs a [`Keys<'a, V, S>`] from a [`map::Keys<'a, V>`] unsafely.
 - `fn into_inner(self: Self) -> map::Keys<'a, K, V>` - Returns the inner [`Keys`](map::Keys).
 
-**Traits:** EntitySetIterator, FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, EntitySetIterator, FusedIterator
 
 **Trait Implementations:**
 
-- **Index**
-  - `fn index(self: &Self, index: usize) -> &K`
-- **Default**
-  - `fn default() -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Clone**
@@ -447,6 +443,10 @@ See its documentation for more.
   - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
+- **Index**
+  - `fn index(self: &Self, index: usize) -> &K`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -498,6 +498,18 @@ uses [`EntityHash`].
 
 **Trait Implementations:**
 
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut Self`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, key: usize) -> & mut V`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> Ordering`
 - **Index**
@@ -530,18 +542,6 @@ uses [`EntityHash`].
   - `fn index_mut(self: & mut Self, key: (Bound<usize>, Bound<usize>)) -> & mut Self`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, key: RangeFull) -> & mut Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeToInclusive<usize>) -> & mut Self`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: Range<usize>) -> & mut Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: RangeInclusive<usize>) -> & mut Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, key: usize) -> & mut V`
 
 
 

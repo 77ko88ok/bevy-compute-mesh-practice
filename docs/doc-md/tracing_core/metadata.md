@@ -34,12 +34,12 @@ Indicates whether the callsite is a span or event.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -186,16 +186,6 @@ recorded in.
 
 **Trait Implementations:**
 
-- **FromStr**
-  - `fn from_str(s: &str) -> Result<Self, ParseLevelError>`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> cmp::Ordering`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Clone**
@@ -214,6 +204,16 @@ recorded in.
   - `fn le(self: &Self, other: &Level) -> bool`
   - `fn gt(self: &Self, other: &Level) -> bool`
   - `fn ge(self: &Self, other: &Level) -> bool`
+- **FromStr**
+  - `fn from_str(s: &str) -> Result<Self, ParseLevelError>`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> cmp::Ordering`
 
 
 
@@ -244,10 +244,24 @@ and `LevelFilter`s interact.
 - `fn into_level(self: Self) -> Option<Level>` - Returns the most verbose [`Level`] that this filter accepts, or `None`
 - `fn current() -> Self` - Returns a `LevelFilter` that matches the most verbose [`Level`] that any
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> cmp::Ordering`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Level) -> Option<cmp::Ordering>`
+  - `fn lt(self: &Self, other: &Level) -> bool`
+  - `fn le(self: &Self, other: &Level) -> bool`
+  - `fn gt(self: &Self, other: &Level) -> bool`
+  - `fn ge(self: &Self, other: &Level) -> bool`
+- **FromStr**
+  - `fn from_str(from: &str) -> Result<Self, <Self as >::Err>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &LevelFilter) -> Option<cmp::Ordering>`
   - `fn lt(self: &Self, other: &LevelFilter) -> bool`
@@ -266,20 +280,6 @@ and `LevelFilter`s interact.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> cmp::Ordering`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Level) -> Option<cmp::Ordering>`
-  - `fn lt(self: &Self, other: &Level) -> bool`
-  - `fn le(self: &Self, other: &Level) -> bool`
-  - `fn gt(self: &Self, other: &Level) -> bool`
-  - `fn ge(self: &Self, other: &Level) -> bool`
-- **FromStr**
-  - `fn from_str(from: &str) -> Result<Self, <Self as >::Err>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -357,10 +357,10 @@ of `Metadata`'s other fields is checked in debug builds.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -374,10 +374,10 @@ Returned if parsing a `Level` fails.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -393,12 +393,12 @@ Indicates that a string could not be parsed to a valid level.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

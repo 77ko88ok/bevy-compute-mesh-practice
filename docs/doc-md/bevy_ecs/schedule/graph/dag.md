@@ -43,12 +43,12 @@ A directed acyclic graph structure.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **Default**

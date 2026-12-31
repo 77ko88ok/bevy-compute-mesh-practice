@@ -170,6 +170,8 @@ let fmt_layer = fmt::layer()
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Layer**
@@ -179,8 +181,6 @@ let fmt_layer = fmt::layer()
   - `fn on_exit(self: &Self, id: &Id, ctx: Context<S>)`
   - `fn on_close(self: &Self, id: Id, ctx: Context<S>)`
   - `fn on_event(self: &Self, event: &Event, ctx: Context<S>)`
-- **Default**
-  - `fn default() -> Self`
 
 
 

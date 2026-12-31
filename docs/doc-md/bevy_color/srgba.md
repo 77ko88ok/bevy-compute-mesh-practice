@@ -29,8 +29,6 @@ Error returned if a hex string could not be parsed as a color.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(source: core::num::ParseIntError) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
@@ -38,7 +36,9 @@ Error returned if a hex string could not be parsed as a color.
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
+- **From**
+  - `fn from(source: core::num::ParseIntError) -> Self`
 
 
 
@@ -93,47 +93,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **From**
-  - `fn from(value: Okhsva) -> Self`
-- **GetTypeRegistration**
-  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
-  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **MulAssign**
-  - `fn mul_assign(self: & mut Self, rhs: f32)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **SubAssign**
-  - `fn sub_assign(self: & mut Self, rhs: Self)`
-- **ColorToPacked**
-  - `fn to_u8_array(self: Self) -> [u8; 4]`
-  - `fn to_u8_array_no_alpha(self: Self) -> [u8; 3]`
-  - `fn from_u8_array(color: [u8; 4]) -> Self`
-  - `fn from_u8_array_no_alpha(color: [u8; 3]) -> Self`
-- **From**
-  - `fn from(value: Color) -> Self`
-- **AddAssign**
-  - `fn add_assign(self: & mut Self, rhs: Self)`
-- **Div**
-  - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
-- **Luminance**
-  - `fn luminance(self: &Self) -> f32`
-  - `fn with_luminance(self: &Self, luminance: f32) -> Self`
-  - `fn darker(self: &Self, amount: f32) -> Self`
-  - `fn lighter(self: &Self, amount: f32) -> Self`
-- **From**
-  - `fn from(value: Okhwba) -> Self`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Mul**
-  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Xyza) -> Self`
 - **Neg**
   - `fn neg(self: Self) -> <Self as >::Output`
 - **ColorToComponents**
@@ -159,6 +118,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn set_alpha(self: & mut Self, alpha: f32)`
 - **From**
   - `fn from(value: Hsla) -> Self`
+- **From**
+  - `fn from(value: Color) -> Self`
 - **Add**
   - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
 - **Default**
@@ -179,8 +140,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn reflect_partial_eq(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<bool>`
   - `fn reflect_partial_cmp(self: &Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<::core::cmp::Ordering>`
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
-- **EuclideanDistance**
-  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **Mix**
   - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
 - **From**
@@ -207,6 +166,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(value: LinearRgba) -> Self`
+- **EuclideanDistance**
+  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **From**
   - `fn from(value: Hsva) -> Self`
 - **DivAssign**
@@ -216,7 +177,7 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: Okhsla) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -225,6 +186,45 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
   - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
   - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **From**
+  - `fn from(value: Okhsva) -> Self`
+- **GetTypeRegistration**
+  - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
+  - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
+- **MulAssign**
+  - `fn mul_assign(self: & mut Self, rhs: f32)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: Self)`
+- **ColorToPacked**
+  - `fn to_u8_array(self: Self) -> [u8; 4]`
+  - `fn to_u8_array_no_alpha(self: Self) -> [u8; 3]`
+  - `fn from_u8_array(color: [u8; 4]) -> Self`
+  - `fn from_u8_array_no_alpha(color: [u8; 3]) -> Self`
+- **AddAssign**
+  - `fn add_assign(self: & mut Self, rhs: Self)`
+- **Div**
+  - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
+- **Luminance**
+  - `fn luminance(self: &Self) -> f32`
+  - `fn with_luminance(self: &Self, luminance: f32) -> Self`
+  - `fn darker(self: &Self, amount: f32) -> Self`
+  - `fn lighter(self: &Self, amount: f32) -> Self`
+- **From**
+  - `fn from(value: Okhwba) -> Self`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Mul**
+  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
+- **From**
+  - `fn from(value: Xyza) -> Self`
 
 
 

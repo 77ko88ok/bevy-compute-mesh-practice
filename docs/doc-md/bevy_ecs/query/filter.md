@@ -350,6 +350,39 @@ fn print_cool_entity_system(query: Query<Entity, Or<(Changed<Color>, Changed<Nod
   - `fn get_state(components: &Components) -> Option<<Self as >::State>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **WorldQuery**
+  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
+  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
+  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
+  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
+  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
+  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
+  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
+  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **WorldQuery**
+  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
+  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
+  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
+  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
+  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
+  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
+  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
+  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **WorldQuery**
+  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
+  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
+  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
+  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
+  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
+  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
+  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
+  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
 - **QueryFilter**
   - `fn filter_fetch(state: &<Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, table_row: TableRow) -> bool`
 - **QueryFilter**
@@ -415,39 +448,6 @@ fn print_cool_entity_system(query: Query<Entity, Or<(Changed<Color>, Changed<Nod
   - `fn filter_fetch(state: &<Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, table_row: TableRow) -> bool`
 - **QueryFilter**
   - `fn filter_fetch(state: &<Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, table_row: TableRow) -> bool`
-- **WorldQuery**
-  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
-  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
-  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
-  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
-  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
-  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
-  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
-  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
-- **WorldQuery**
-  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
-  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
-  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
-  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
-  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
-  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
-  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
-  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
-- **WorldQuery**
-  - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
-  - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
-  - `fn set_table<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, table: &'w Table)`
-  - `fn set_archetype<'w, 's>(fetch: & mut <Self as >::Fetch, state: &'s <Self as >::State, archetype: &'w Archetype, table: &'w Table)`
-  - `fn update_component_access(state: &<Self as >::State, access: & mut FilteredAccess)`
-  - `fn init_nested_access(state: &<Self as >::State, _system_name: Option<&str>, _component_access_set: & mut FilteredAccessSet, _world: UnsafeWorldCell)`
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn get_state(components: &Components) -> Option<<Self as >::State>`
-  - `fn matches_component_set<impl Fn(ComponentId) -> bool>(state: &<Self as >::State, set_contains_id: &impl Trait) -> bool`
-  - `fn update_archetypes(state: & mut <Self as >::State, _world: UnsafeWorldCell)`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -660,8 +660,6 @@ fn print_spawning_entities(query: Query<&Name, Spawned>) {
 
 **Trait Implementations:**
 
-- **QueryFilter**
-  - `fn filter_fetch(_state: &<Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> bool`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _state: &'s (), last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -673,6 +671,8 @@ fn print_spawning_entities(query: Query<&Name, Spawned>) {
   - `fn get_state(_components: &Components) -> Option<()>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_state: &(), _set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **QueryFilter**
+  - `fn filter_fetch(_state: &<Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> bool`
 
 
 
@@ -771,8 +771,6 @@ fn no_permit_system(query: Query<&Name, Without<Permit>>) {
 
 **Trait Implementations:**
 
-- **QueryFilter**
-  - `fn filter_fetch(_state: &<Self as >::State, _fetch: & mut <Self as >::Fetch, _entity: Entity, _table_row: TableRow) -> bool`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(_: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch(_world: UnsafeWorldCell, _state: &ComponentId, _last_run: Tick, _this_run: Tick)`
@@ -784,6 +782,8 @@ fn no_permit_system(query: Query<&Name, Without<Permit>>) {
   - `fn get_state(components: &Components) -> Option<<Self as >::State>`
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(id: &ComponentId, set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
+- **QueryFilter**
+  - `fn filter_fetch(_state: &<Self as >::State, _fetch: & mut <Self as >::Fetch, _entity: Entity, _table_row: TableRow) -> bool`
 
 
 

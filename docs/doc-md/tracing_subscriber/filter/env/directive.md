@@ -21,10 +21,6 @@ A single filtering directive.
 **Trait Implementations:**
 
 - **From**
-  - `fn from(level: Level) -> Self`
-- **Default**
-  - `fn default() -> Self`
-- **From**
   - `fn from(level: LevelFilter) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Directive) -> Option<Ordering>`
@@ -40,6 +36,10 @@ A single filtering directive.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **From**
+  - `fn from(level: Level) -> Self`
+- **Default**
+  - `fn default() -> Self`
 
 
 

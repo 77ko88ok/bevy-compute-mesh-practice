@@ -56,24 +56,32 @@ fn disjoint_system(
 - `fn spawned_by(self: &Self) -> MaybeLocation` - Returns the source code location from which this entity has been spawned.
 - `fn spawn_tick(self: &Self) -> Tick` - Returns the [`Tick`] at which this entity has been spawned.
 
-**Traits:** Eq, SingleEntityQueryData, ArchetypeQueryData, IterQueryData, EntityEquivalent, ReadOnlyQueryData, Copy
+**Traits:** ArchetypeQueryData, Copy, Eq, IterQueryData, ReadOnlyQueryData, EntityEquivalent, SingleEntityQueryData
 
 **Trait Implementations:**
 
-- **ReleaseStateQueryData**
-  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> Ordering`
+- **From**
+  - `fn from(entity: &'a EntityWorldMut) -> Self`
+- **From**
+  - `fn from(entity: EntityMut<'w>) -> Self`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **TryFrom**
   - `fn try_from(entity: FilteredEntityRef<'a>) -> Result<Self, <Self as >::Error>`
 - **TryFrom**
   - `fn try_from(entity: &FilteredEntityRef<'a>) -> Result<Self, <Self as >::Error>`
+- **ContainsEntity**
+  - `fn entity(self: &Self) -> Entity`
+- **QueryData**
+  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
+  - `fn fetch<'w, 's>(_state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> Option<<Self as >::Item>`
+  - `fn iter_access(_state: &<Self as >::State) -> impl Trait`
 - **TryFrom**
   - `fn try_from(entity: FilteredEntityMut<'a>) -> Result<Self, <Self as >::Error>`
 - **TryFrom**
   - `fn try_from(entity: &'a FilteredEntityMut) -> Result<Self, <Self as >::Error>`
-- **ContainsEntity**
-  - `fn entity(self: &Self) -> Entity`
 - **From**
   - `fn from(entity: &'a EntityMut) -> Self`
 - **Clone**
@@ -82,16 +90,6 @@ fn disjoint_system(
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>` - [`EntityRef`]'s comparison trait implementations match the underlying [`Entity`],
-- **From**
-  - `fn from(entity: EntityWorldMut<'w>) -> EntityRef<'w>`
-- **QueryData**
-  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
-  - `fn fetch<'w, 's>(_state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, _table_row: TableRow) -> Option<<Self as >::Item>`
-  - `fn iter_access(_state: &<Self as >::State) -> impl Trait`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> Ordering`
-- **From**
-  - `fn from(entity: &'a EntityWorldMut) -> Self`
 - **WorldQuery**
   - `fn shrink_fetch<'wlong, 'wshort>(fetch: <Self as >::Fetch) -> <Self as >::Fetch`
   - `fn init_fetch<'w, 's>(world: UnsafeWorldCell<'w>, _state: &'s <Self as >::State, last_run: Tick, this_run: Tick) -> <Self as >::Fetch`
@@ -104,7 +102,9 @@ fn disjoint_system(
   - `fn matches_component_set<impl Fn(ComponentId) -> bool>(_state: &<Self as >::State, _set_contains_id: &impl Trait) -> bool`
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
 - **From**
-  - `fn from(entity: EntityMut<'w>) -> Self`
+  - `fn from(entity: EntityWorldMut<'w>) -> EntityRef<'w>`
+- **ReleaseStateQueryData**
+  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
 
 
 

@@ -26,11 +26,18 @@ Wrapper to help debugging ECS issues. This is used to display the names of syste
 - `fn type_name<T>() -> Self` - Create a new `DebugName` from a type by using its [`core::any::type_name`]
 - `fn type_name_of_val<T>(_val: &T) -> Self` - Create a new `DebugName` from a type by using its [`core::any::type_name`]
 - `fn shortname(self: &Self) -> ShortName` - Get the [`ShortName`] corresponding to this debug name
+- `fn as_string(self: &Self) -> String` - Return the string hold by this `DebugName`
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(value: &'static str) -> Self`
+- **From**
+  - `fn from(value: String) -> Self`
+- **From**
+  - `fn from(value: Cow<'static, str>) -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Debug**
@@ -41,12 +48,6 @@ Wrapper to help debugging ECS issues. This is used to display the names of syste
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **From**
-  - `fn from(value: &'static str) -> Self`
-- **From**
-  - `fn from(value: String) -> Self`
-- **From**
-  - `fn from(value: Cow<'static, str>) -> Self`
 
 
 

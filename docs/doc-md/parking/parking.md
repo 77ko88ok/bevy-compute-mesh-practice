@@ -32,10 +32,10 @@ Waits for a notification.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Parker`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Default**
+  - `fn default() -> Parker`
 
 
 
@@ -53,10 +53,10 @@ Notifies a parker.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Unparker`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Unparker`
 
 
 

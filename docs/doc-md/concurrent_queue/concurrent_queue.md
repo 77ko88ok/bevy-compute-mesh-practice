@@ -83,18 +83,18 @@ Error that occurs when force-pushing into a full queue.
 
 - `fn into_inner(self: Self) -> T` - Return the inner value that failed to be force-pushed.
 
-**Traits:** Copy, Error, Eq
+**Traits:** Error, Eq, Copy
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -113,18 +113,18 @@ Error which occurs when popping from an empty queue.
 - `fn is_empty(self: &Self) -> bool` - Returns `true` if the queue is empty but not closed.
 - `fn is_closed(self: &Self) -> bool` - Returns `true` if the queue is empty and closed.
 
-**Traits:** Eq, Copy, Error
+**Traits:** Copy, Error, Eq
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -151,14 +151,14 @@ Error which occurs when pushing into a full or closed queue.
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -178,12 +178,12 @@ are pushed to the queue.
 
 **Trait Implementations:**
 
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 

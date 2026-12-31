@@ -26,10 +26,10 @@ Type data used to serialize a [`Reflect`] type with a custom [`SerializeWithRegi
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **CreateTypeData**
   - `fn create_type_data(_input: ()) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

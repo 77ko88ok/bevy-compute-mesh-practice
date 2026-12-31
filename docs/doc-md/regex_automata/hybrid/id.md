@@ -191,12 +191,10 @@ assert_eq!(mat.offset(), 5);
 - `fn is_start(self: &Self) -> bool` - Return true if and only if this lazy state ID has been tagged as a
 - `fn is_match(self: &Self) -> bool` - Return true if and only if this lazy state ID has been tagged as a
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Default**
@@ -209,6 +207,8 @@ assert_eq!(mat.offset(), 5);
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 

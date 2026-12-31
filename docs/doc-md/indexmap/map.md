@@ -46,6 +46,14 @@ range `0..self.len()`. For example, the method `.get_full` looks up the
 index for a key, and the method `.get_index` looks up the key-value pair by
 index.
 
+# Logic errors
+
+It is a logic error to modify a key while it is in the map so that its
+`Hash` or equality behavior changes. The [`MutableKeys`] trait provides
+mutable access to keys and documents this restriction. After such a
+modification, lookups can fail and the map can contain duplicate logical
+keys. The map remains memory-safe, but its logical invariants no longer hold.
+
 # Examples
 
 ```
@@ -70,11 +78,31 @@ assert_eq!(letters.get(&'y'), None);
 
 **Methods:**
 
+- `fn contains_key<Q>(self: &Self, key: &Q) -> bool` - Return `true` if an equivalent to `key` exists in the map.
+- `fn get<Q>(self: &Self, key: &Q) -> Option<&V>` - Return a reference to the stored value for `key`, if it is present,
+- `fn get_key_value<Q>(self: &Self, key: &Q) -> Option<(&K, &V)>` - Return references to the stored key-value pair for the lookup `key`,
+- `fn get_full<Q>(self: &Self, key: &Q) -> Option<(usize, &K, &V)>` - Return the index with references to the stored key-value pair for the
+- `fn get_index_of<Q>(self: &Self, key: &Q) -> Option<usize>` - Return the item index for `key`, if it is present, else `None`.
+- `fn get_mut<Q>(self: & mut Self, key: &Q) -> Option<& mut V>` - Return a mutable reference to the stored value for `key`,
+- `fn get_key_value_mut<Q>(self: & mut Self, key: &Q) -> Option<(&K, & mut V)>` - Return a reference and mutable references to the stored key-value pair
+- `fn get_full_mut<Q>(self: & mut Self, key: &Q) -> Option<(usize, &K, & mut V)>` - Return the index with a reference and mutable reference to the stored
+- `fn get_disjoint_mut<Q, const N>(self: & mut Self, keys: [&Q; N]) -> [Option<& mut V>; N]` - Return the values for `N` keys.
+- `fn remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
+- `fn remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
+- `fn swap_remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
+- `fn swap_remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
+- `fn swap_remove_full<Q>(self: & mut Self, key: &Q) -> Option<(usize, K, V)>` - Remove the key-value pair equivalent to `key` and return it and
+- `fn shift_remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
+- `fn shift_remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
+- `fn shift_remove_full<Q>(self: & mut Self, key: &Q) -> Option<(usize, K, V)>` - Remove the key-value pair equivalent to `key` and return it and
 - `fn new() -> Self` - Create a new map. (Does not allocate.)
 - `fn with_capacity(n: usize) -> Self` - Create a new map with capacity for `n` key-value pairs. (Does not
 - `fn pop(self: & mut Self) -> Option<(K, V)>` - Remove the last key-value pair
 - `fn pop_if<impl FnOnce(&K, &mut V) -> bool>(self: & mut Self, predicate: impl Trait) -> Option<(K, V)>` - Removes and returns the last key-value pair from a map if the predicate
 - `fn retain<F>(self: & mut Self, keep: F)` - Scan through each key-value pair in the map and keep those where the
+- `fn select_nth_unstable_keys(self: & mut Self, index: usize) -> (& mut Slice<K, V>, (&K, & mut V), & mut Slice<K, V>)` - Reorders the map's key-value pairs such that the entry at `index` is at a
+- `fn select_nth_unstable_by<F>(self: & mut Self, index: usize, compare: F) -> (& mut Slice<K, V>, (&K, & mut V), & mut Slice<K, V>)` - Reorders the map with a comparator function such that the entry at `index` is at a
+- `fn select_nth_unstable_by_key<T, F>(self: & mut Self, index: usize, sort_key: F) -> (& mut Slice<K, V>, (&K, & mut V), & mut Slice<K, V>)` - Reorders the map's key-value pairs using a sort-key extraction function,
 - `fn sort_keys(self: & mut Self)` - Sort the map's key-value pairs by the default ordering of the keys.
 - `fn sort_by<F>(self: & mut Self, cmp: F)` - Sort the map's key-value pairs in place using the comparison
 - `fn sorted_by<F>(self: Self, cmp: F) -> IntoIter<K, V>` - Sort the key-value pairs of the map and return a by-value iterator of
@@ -146,77 +174,11 @@ assert_eq!(letters.get(&'y'), None);
 - `fn try_reserve_exact(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Try to reserve capacity for `additional` more key-value pairs, without over-allocating.
 - `fn shrink_to_fit(self: & mut Self)` - Shrink the capacity of the map as much as possible.
 - `fn shrink_to(self: & mut Self, min_capacity: usize)` - Shrink the capacity of the map with a lower limit.
-- `fn contains_key<Q>(self: &Self, key: &Q) -> bool` - Return `true` if an equivalent to `key` exists in the map.
-- `fn get<Q>(self: &Self, key: &Q) -> Option<&V>` - Return a reference to the stored value for `key`, if it is present,
-- `fn get_key_value<Q>(self: &Self, key: &Q) -> Option<(&K, &V)>` - Return references to the stored key-value pair for the lookup `key`,
-- `fn get_full<Q>(self: &Self, key: &Q) -> Option<(usize, &K, &V)>` - Return the index with references to the stored key-value pair for the
-- `fn get_index_of<Q>(self: &Self, key: &Q) -> Option<usize>` - Return the item index for `key`, if it is present, else `None`.
-- `fn get_mut<Q>(self: & mut Self, key: &Q) -> Option<& mut V>` - Return a mutable reference to the stored value for `key`,
-- `fn get_key_value_mut<Q>(self: & mut Self, key: &Q) -> Option<(&K, & mut V)>` - Return a reference and mutable references to the stored key-value pair
-- `fn get_full_mut<Q>(self: & mut Self, key: &Q) -> Option<(usize, &K, & mut V)>` - Return the index with a reference and mutable reference to the stored
-- `fn get_disjoint_mut<Q, const N>(self: & mut Self, keys: [&Q; N]) -> [Option<& mut V>; N]` - Return the values for `N` keys.
-- `fn remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
-- `fn remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
-- `fn swap_remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
-- `fn swap_remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
-- `fn swap_remove_full<Q>(self: & mut Self, key: &Q) -> Option<(usize, K, V)>` - Remove the key-value pair equivalent to `key` and return it and
-- `fn shift_remove<Q>(self: & mut Self, key: &Q) -> Option<V>` - Remove the key-value pair equivalent to `key` and return
-- `fn shift_remove_entry<Q>(self: & mut Self, key: &Q) -> Option<(K, V)>` - Remove and return the key-value pair equivalent to `key`.
-- `fn shift_remove_full<Q>(self: & mut Self, key: &Q) -> Option<(usize, K, V)>` - Remove the key-value pair equivalent to `key` and return it and
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeFrom<usize>) -> & mut <Self as >::Output`
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **Index**
-  - `fn index(self: &Self, index: usize) -> &V` - Returns a reference to the value at the supplied `index`.
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeFull) -> &<Self as >::Output`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::Range<usize>) -> & mut <Self as >::Output`
-- **RawEntryApiV1**
-  - `fn raw_entry_v1(self: &Self) -> RawEntryBuilder<K, V, S>`
-  - `fn raw_entry_mut_v1(self: & mut Self) -> RawEntryBuilderMut<K, V, S>`
-- **Index**
-  - `fn index(self: &Self, key: &Q) -> &V` - Returns a reference to the value corresponding to the supplied `key`.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &IndexMap<K, V2, S2>) -> bool`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: (Bound<usize>, Bound<usize>)) -> & mut <Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeFrom<usize>) -> &<Self as >::Output`
-- **Serialize**
-  - `fn serialize<T>(self: &Self, serializer: T) -> Result<<T as >::Ok, <T as >::Error>`
-- **From**
-  - `fn from(arr: [(K, V); N]) -> Self` - # Examples
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
-- **MutableKeys**
-  - `fn get_full_mut2<Q>(self: & mut Self, key: &Q) -> Option<(usize, & mut K, & mut V)>`
-  - `fn get_index_mut2(self: & mut Self, index: usize) -> Option<(& mut K, & mut V)>`
-  - `fn iter_mut2(self: & mut Self) -> IterMut2<<Self as >::Key, <Self as >::Value>`
-  - `fn retain2<F>(self: & mut Self, keep: F)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, other: &Self)`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeToInclusive<usize>) -> & mut <Self as >::Output`
-- **Index**
-  - `fn index(self: &Self, range: ops::Range<usize>) -> &<Self as >::Output`
-- **Default**
-  - `fn default() -> Self` - Return an empty [`IndexMap`]
-- **Index**
-  - `fn index(self: &Self, range: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self` - Create an `IndexMap` from the sequence of key-value pairs in the
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeTo<usize>) -> & mut <Self as >::Output`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iterable: I)` - Extend the map with all key-value pairs in the iterable.
 - **Index**
@@ -237,6 +199,55 @@ assert_eq!(letters.get(&'y'), None);
   - `fn index_mut(self: & mut Self, key: &Q) -> & mut V` - Returns a mutable reference to the value corresponding to the supplied `key`.
 - **Index**
   - `fn index(self: &Self, range: ops::RangeInclusive<usize>) -> &<Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeFrom<usize>) -> & mut <Self as >::Output`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **Index**
+  - `fn index(self: &Self, index: usize) -> &V` - Returns a reference to the value at the supplied `index`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeFull) -> &<Self as >::Output`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::Range<usize>) -> & mut <Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, key: &Q) -> &V` - Returns a reference to the value corresponding to the supplied `key`.
+- **PartialEq**
+  - `fn eq(self: &Self, other: &IndexMap<K, V2, S2>) -> bool`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: (Bound<usize>, Bound<usize>)) -> & mut <Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeFrom<usize>) -> &<Self as >::Output`
+- **Serialize**
+  - `fn serialize<T>(self: &Self, serializer: T) -> Result<<T as >::Ok, <T as >::Error>`
+- **From**
+  - `fn from(arr: [(K, V); N]) -> Self` - # Examples
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **RawEntryApiV1**
+  - `fn raw_entry_v1(self: &Self) -> RawEntryBuilder<K, V, S>`
+  - `fn raw_entry_mut_v1(self: & mut Self) -> RawEntryBuilderMut<K, V, S>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, other: &Self)`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeToInclusive<usize>) -> & mut <Self as >::Output`
+- **Index**
+  - `fn index(self: &Self, range: ops::Range<usize>) -> &<Self as >::Output`
+- **MutableKeys**
+  - `fn get_full_mut2<Q>(self: & mut Self, key: &Q) -> Option<(usize, & mut K, & mut V)>`
+  - `fn get_index_mut2(self: & mut Self, index: usize) -> Option<(& mut K, & mut V)>`
+  - `fn iter_mut2(self: & mut Self) -> IterMut2<<Self as >::Key, <Self as >::Value>`
+  - `fn retain2<F>(self: & mut Self, keep: F)`
+- **Default**
+  - `fn default() -> Self` - Return an empty [`IndexMap`]
+- **Index**
+  - `fn index(self: &Self, range: (Bound<usize>, Bound<usize>)) -> &<Self as >::Output`
+- **FromIterator**
+  - `fn from_iter<I>(iterable: I) -> Self` - Create an `IndexMap` from the sequence of key-value pairs in the
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeTo<usize>) -> & mut <Self as >::Output`
 
 
 

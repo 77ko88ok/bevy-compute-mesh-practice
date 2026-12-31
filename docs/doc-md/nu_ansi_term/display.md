@@ -34,15 +34,6 @@ An `AnsiByteString` represents a formatted series of bytes.  Use
 
 ## nu_ansi_term::display::AnsiByteStrings
 
-*Type Alias*: `AnsiGenericStrings<'a, [u8]>`
-
-A set of `AnsiByteString`s collected together, in order to be
-written with a minimum of control characters.
-
-
-
-## nu_ansi_term::display::AnsiByteStrings
-
 *Function*
 
 A function to construct an `AnsiByteStrings` instance.
@@ -50,6 +41,15 @@ A function to construct an `AnsiByteStrings` instance.
 ```rust
 fn AnsiByteStrings<'a>(arg: &'a [AnsiByteString<'a>]) -> AnsiByteStrings<'a>
 ```
+
+
+
+## nu_ansi_term::display::AnsiByteStrings
+
+*Type Alias*: `AnsiGenericStrings<'a, [u8]>`
+
+A set of `AnsiByteString`s collected together, in order to be
+written with a minimum of control characters.
 
 
 
@@ -148,15 +148,6 @@ let plain_string = AnsiString::from("a plain string");
 
 ## nu_ansi_term::display::AnsiStrings
 
-*Type Alias*: `AnsiGenericStrings<'a, str>`
-
-A set of `AnsiString`s collected together, in order to be written with a
-minimum of control characters.
-
-
-
-## nu_ansi_term::display::AnsiStrings
-
 *Function*
 
 A function to construct an `AnsiStrings` instance.
@@ -164,6 +155,15 @@ A function to construct an `AnsiStrings` instance.
 ```rust
 fn AnsiStrings<'a>(arg: &'a [AnsiString<'a>]) -> AnsiStrings<'a>
 ```
+
+
+
+## nu_ansi_term::display::AnsiStrings
+
+*Type Alias*: `AnsiGenericStrings<'a, str>`
+
+A set of `AnsiString`s collected together, in order to be written with a
+minimum of control characters.
 
 
 

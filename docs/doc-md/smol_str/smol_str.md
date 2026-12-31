@@ -61,7 +61,49 @@ Note that a specialized interner might be a better solution for some use cases.
 **Trait Implementations:**
 
 - **From**
+  - `fn from(s: & mut str) -> SmolStr`
+- **Serialize**
+  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
+- **FromIterator**
+  - `fn from_iter<I>(iter: I) -> SmolStr`
+- **From**
+  - `fn from(s: Cow<'a, str>) -> SmolStr`
+- **From**
+  - `fn from(s: &str) -> SmolStr`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &SmolStr) -> Option<Ordering>`
+- **FromStr**
+  - `fn from_str(s: &str) -> Result<SmolStr, <Self as >::Err>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &String) -> bool`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **From**
+  - `fn from(s: Arc<str>) -> SmolStr`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &SmolStr) -> bool`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &str`
+- **From**
+  - `fn from(s: Box<str>) -> SmolStr`
+- **Deref**
+  - `fn deref(self: &Self) -> &str`
+- **FromIterator**
+  - `fn from_iter<I>(iter: I) -> SmolStr`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Ord**
+  - `fn cmp(self: &Self, other: &SmolStr) -> Ordering`
+- **Borrow**
+  - `fn borrow(self: &Self) -> &str`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &&'a str) -> bool`
+- **FromIterator**
+  - `fn from_iter<I>(iter: I) -> SmolStr`
+- **From**
   - `fn from(text: String) -> Self`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
 - **Default**
   - `fn default() -> SmolStr`
 - **FromIterator**
@@ -74,50 +116,8 @@ Note that a specialized interner might be a better solution for some use cases.
   - `fn hash<H>(self: &Self, hasher: & mut H)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &&'a String) -> bool`
-- **From**
-  - `fn from(s: Cow<'a, str>) -> SmolStr`
-- **From**
-  - `fn from(s: & mut str) -> SmolStr`
-- **FromIterator**
-  - `fn from_iter<I>(iter: I) -> SmolStr`
-- **From**
-  - `fn from(s: &str) -> SmolStr`
-- **FromStr**
-  - `fn from_str(s: &str) -> Result<SmolStr, <Self as >::Err>`
-- **From**
-  - `fn from(s: Arc<str>) -> SmolStr`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &SmolStr) -> Option<Ordering>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &String) -> bool`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &SmolStr) -> bool`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &str`
-- **From**
-  - `fn from(s: Box<str>) -> SmolStr`
-- **Deref**
-  - `fn deref(self: &Self) -> &str`
-- **FromIterator**
-  - `fn from_iter<I>(iter: I) -> SmolStr`
-- **Borrow**
-  - `fn borrow(self: &Self) -> &str`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Ord**
-  - `fn cmp(self: &Self, other: &SmolStr) -> Ordering`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &&'a str) -> bool`
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **FromIterator**
-  - `fn from_iter<I>(iter: I) -> SmolStr`
 
 
 

@@ -72,14 +72,14 @@ assert_eq!(drain_iter.next(), None);
 
 **Trait Implementations:**
 
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 
 
 
@@ -233,14 +233,14 @@ assert_eq!(map.len(), 6);
 
 **Methods:**
 
+- `fn or_default(self: Self) -> &'a  mut V` - Ensures a value is in the entry by inserting the default value if empty,
+- `fn or_default_entry(self: Self) -> OccupiedEntry<'a, K, V, S, A>` - Ensures a value is in the entry by inserting the default value if empty,
 - `fn insert(self: Self, value: V) -> OccupiedEntry<'a, K, V, S, A>` - Sets the value of the entry, and returns an `OccupiedEntry`.
 - `fn or_insert(self: Self, default: V) -> &'a  mut V` - Ensures a value is in the entry by inserting the default if empty, and returns
 - `fn or_insert_with<F>(self: Self, default: F) -> &'a  mut V` - Ensures a value is in the entry by inserting the result of the default function if empty,
 - `fn or_insert_with_key<F>(self: Self, default: F) -> &'a  mut V` - Ensures a value is in the entry by inserting, if empty, the result of the default function.
 - `fn key(self: &Self) -> &Q` - Returns a reference to this entry's key.
 - `fn and_modify<F>(self: Self, f: F) -> Self` - Provides in-place mutable access to an occupied entry before any
-- `fn or_default(self: Self) -> &'a  mut V` - Ensures a value is in the entry by inserting the default value if empty,
-- `fn or_default_entry(self: Self) -> OccupiedEntry<'a, K, V, S, A>` - Ensures a value is in the entry by inserting the default value if empty,
 
 **Trait Implementations:**
 
@@ -484,8 +484,8 @@ let timber_resources: HashMap<&str, i32> = [("Norway", 100), ("Denmark", 50), ("
 
 **Methods:**
 
-- `fn raw_entry_mut(self: & mut Self) -> RawEntryBuilderMut<K, V, S, A>` - Creates a raw entry builder for the `HashMap`.
-- `fn raw_entry(self: &Self) -> RawEntryBuilder<K, V, S, A>` - Creates a raw immutable entry builder for the `HashMap`.
+- `fn new() -> Self` - Creates an empty `HashMap`.
+- `fn with_capacity(capacity: usize) -> Self` - Creates an empty `HashMap` with the specified capacity.
 - `fn allocator(self: &Self) -> &A` - Returns a reference to the underlying allocator.
 - `fn with_hasher_in(hash_builder: S, alloc: A) -> Self` - Creates an empty `HashMap` which will use the given hash builder to hash
 - `fn with_capacity_and_hasher_in(capacity: usize, hash_builder: S, alloc: A) -> Self` - Creates an empty `HashMap` with the specified capacity, using `hash_builder`
@@ -506,8 +506,6 @@ let timber_resources: HashMap<&str, i32> = [("Norway", 100), ("Denmark", 50), ("
 - `fn into_values(self: Self) -> IntoValues<K, V, A>` - Creates a consuming iterator visiting all the values in arbitrary order.
 - `fn with_hasher(hash_builder: S) -> Self` - Creates an empty `HashMap` which will use the given hash builder to hash
 - `fn with_capacity_and_hasher(capacity: usize, hash_builder: S) -> Self` - Creates an empty `HashMap` with the specified capacity, using `hash_builder`
-- `fn new_in(alloc: A) -> Self` - Creates an empty `HashMap` using the given allocator.
-- `fn with_capacity_in(capacity: usize, alloc: A) -> Self` - Creates an empty `HashMap` with the specified capacity using the given allocator.
 - `fn reserve(self: & mut Self, additional: usize)` - Reserves capacity for at least `additional` more elements to be inserted
 - `fn try_reserve(self: & mut Self, additional: usize) -> Result<(), TryReserveError>` - Tries to reserve capacity for at least `additional` more elements to be inserted
 - `fn shrink_to_fit(self: & mut Self)` - Shrinks the capacity of the map as much as possible. It will drop
@@ -519,13 +517,9 @@ let timber_resources: HashMap<&str, i32> = [("Norway", 100), ("Denmark", 50), ("
 - `fn get_key_value_mut<Q>(self: & mut Self, k: &Q) -> Option<(&K, & mut V)>` - Returns the key-value pair corresponding to the supplied key, with a mutable reference to value.
 - `fn contains_key<Q>(self: &Self, k: &Q) -> bool` - Returns `true` if the map contains a value for the specified key.
 - `fn get_mut<Q>(self: & mut Self, k: &Q) -> Option<& mut V>` - Returns a mutable reference to the value corresponding to the key.
-- `fn get_disjoint_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]` - Attempts to get mutable references to `N` values in the map at once.
 - `fn get_many_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]` - Attempts to get mutable references to `N` values in the map at once.
-- `fn get_disjoint_unchecked_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]` - Attempts to get mutable references to `N` values in the map at once, without validating that
 - `fn get_many_unchecked_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<& mut V>; N]` - Attempts to get mutable references to `N` values in the map at once, without validating that
-- `fn get_disjoint_key_value_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]` - Attempts to get mutable references to `N` values in the map at once, with immutable
 - `fn get_many_key_value_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]` - Attempts to get mutable references to `N` values in the map at once, with immutable
-- `fn get_disjoint_key_value_unchecked_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]` - Attempts to get mutable references to `N` values in the map at once, with immutable
 - `fn get_many_key_value_unchecked_mut<Q, const N>(self: & mut Self, ks: [&Q; N]) -> [Option<(&K, & mut V)>; N]` - Attempts to get mutable references to `N` values in the map at once, with immutable
 - `fn insert(self: & mut Self, k: K, v: V) -> Option<V>` - Inserts a key-value pair into the map.
 - `fn insert_unique_unchecked(self: & mut Self, k: K, v: V) -> (&K, & mut V)` - Insert a key-value pair into the map without checking
@@ -533,40 +527,36 @@ let timber_resources: HashMap<&str, i32> = [("Norway", 100), ("Denmark", 50), ("
 - `fn remove<Q>(self: & mut Self, k: &Q) -> Option<V>` - Removes a key from the map, returning the value at the key if the key
 - `fn remove_entry<Q>(self: & mut Self, k: &Q) -> Option<(K, V)>` - Removes a key from the map, returning the stored key and value if the
 - `fn allocation_size(self: &Self) -> usize` - Returns the total amount of memory allocated internally by the hash
-- `fn new() -> Self` - Creates an empty `HashMap`.
-- `fn with_capacity(capacity: usize) -> Self` - Creates an empty `HashMap` with the specified capacity.
+- `fn new_in(alloc: A) -> Self` - Creates an empty `HashMap` using the given allocator.
+- `fn with_capacity_in(capacity: usize, alloc: A) -> Self` - Creates an empty `HashMap` with the specified capacity using the given allocator.
 
 **Traits:** Eq
 
 **Trait Implementations:**
 
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> IntoIter<K, V, A>` - Creates a consuming iterator, that is, one that moves each key-value
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **Serialize**
-  - `fn serialize<S>(self: &Self, serializer: S) -> Result<<S as >::Ok, <S as >::Error>`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iter: T)` - Inserts all new key-values from the iterator to existing `HashMap<K, V, S, A>`.
-- **Default**
-  - `fn default() -> Self` - Creates an empty `HashMap<K, V, S, A>`, with the `Default` value for the hasher and allocator.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
   - `fn clone_from(self: & mut Self, source: &Self)`
 - **Index**
   - `fn index(self: &Self, key: &Q) -> &V` - Returns a reference to the value corresponding to the supplied key.
+- **Default**
+  - `fn default() -> Self` - Creates an empty `HashMap<K, V, S, A>`, with the `Default` value for the hasher and allocator.
 - **FromIterator**
   - `fn from_iter<T>(iter: T) -> Self`
 - **From**
   - `fn from(arr: [(K, V); N]) -> Self` - # Examples
 - **Extend**
   - `fn extend<T>(self: & mut Self, iter: T)` - Inserts all new key-values from the iterator to existing `HashMap<K, V, S, A>`.
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iter: T)` - Inserts all new key-values from the iterator to existing `HashMap<K, V, S, A>`.
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> IntoIter<K, V, A>` - Creates a consuming iterator, that is, one that moves each key-value
 
 
 
@@ -614,8 +604,6 @@ assert_eq!(iter.next(), None);
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
@@ -624,6 +612,8 @@ assert_eq!(iter.next(), None);
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -725,16 +715,16 @@ assert_eq!(values.next(), None);
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<V>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Default**
   - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<V>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 
@@ -780,8 +770,6 @@ assert_eq!(iter.next(), None);
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **ExactSizeIterator**
@@ -792,6 +780,8 @@ assert_eq!(iter.next(), None);
   - `fn next(self: & mut Self) -> Option<(&'a K, &'a V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -836,8 +826,6 @@ assert_eq!(map.get(&2).unwrap(), &"Two Mississippi".to_owned());
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
@@ -846,6 +834,8 @@ assert_eq!(map.get(&2).unwrap(), &"Two Mississippi".to_owned());
   - `fn next(self: & mut Self) -> Option<(&'a K, &'a  mut V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -891,10 +881,6 @@ assert_eq!(keys.next(), None);
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
@@ -903,6 +889,10 @@ assert_eq!(keys.next(), None);
   - `fn next(self: & mut Self) -> Option<&'a K>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Default**
+  - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -1117,8 +1107,8 @@ assert!(map["b"] == 20 && map.len() == 2);
 ```
 
 **Generic Parameters:**
-- 'map
-- 'key
+- 'a
+- 'b
 - K
 - Q
 - V
@@ -1127,10 +1117,9 @@ assert!(map["b"] == 20 && map.len() == 2);
 
 **Methods:**
 
-- `fn key(self: &Self) -> &'key Q` - Gets a reference to the key that would be used when inserting a value
-- `fn insert(self: Self, value: V) -> &'map  mut V` - Sets the value of the entry with the `VacantEntryRef`'s key,
-- `fn insert_with_key(self: Self, key: K, value: V) -> &'map  mut V` - Sets the key and value of the entry and returns a mutable reference to
-- `fn insert_entry(self: Self, value: V) -> OccupiedEntry<'map, K, V, S, A>` - Sets the value of the entry with the [`VacantEntryRef`]'s key,
+- `fn key(self: &Self) -> &'b Q` - Gets a reference to the key that would be used when inserting a value
+- `fn insert(self: Self, value: V) -> &'a  mut V` - Sets the value of the entry with the `VacantEntryRef`'s key,
+- `fn insert_entry(self: Self, value: V) -> OccupiedEntry<'a, K, V, S, A>` - Sets the value of the entry with the [`VacantEntryRef`]'s key,
 
 **Trait Implementations:**
 
@@ -1237,8 +1226,6 @@ assert_eq!(map.get(&2).unwrap(), &"Two Mississippi".to_owned());
 
 **Trait Implementations:**
 
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -1247,6 +1234,8 @@ assert_eq!(map.get(&2).unwrap(), &"Two Mississippi".to_owned());
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Default**
   - `fn default() -> Self`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 
 
 

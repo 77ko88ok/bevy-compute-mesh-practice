@@ -6,6 +6,7 @@
 
 **Functions**
 
+- [`contains`](#contains) - Returns `true` if the set contains a value.
 - [`retain`](#retain) - Retains only the elements specified by the predicate.
 - [`try_reserve`](#try_reserve) - Tries to reserve capacity for at least `additional` more elements to be inserted
 - [`with_capacity_and_hasher`](#with_capacity_and_hasher) - Creates an empty `HashSet` with the specified capacity, using
@@ -14,6 +15,35 @@
 - [`with_hasher_in`](#with_hasher_in) - Creates a new empty hash set which will use the given hasher to hash
 
 ---
+
+## hashbrown::set::HashSet::contains
+
+*Function*
+
+Returns `true` if the set contains a value.
+
+The value may be any borrowed form of the set's value type, but
+[`Hash`] and [`Eq`] on the borrowed form *must* match those for
+the value type.
+
+# Examples
+
+```
+use hashbrown::HashSet;
+
+let set: HashSet<_> = [1, 2, 3].into_iter().collect();
+assert_eq!(set.contains(&1), true);
+assert_eq!(set.contains(&4), false);
+```
+
+[`Eq`]: https://doc.rust-lang.org/std/cmp/trait.Eq.html
+[`Hash`]: https://doc.rust-lang.org/std/hash/trait.Hash.html
+
+```rust
+fn contains<Q>(self: &Self, value: &Q) -> bool
+```
+
+
 
 ## hashbrown::set::HashSet::retain
 

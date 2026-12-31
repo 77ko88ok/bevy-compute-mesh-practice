@@ -37,7 +37,7 @@ let iter: std::vec::Drain<_> = v.drain(..);
 - `fn allocator(self: &Self) -> &A` - Returns a reference to the underlying allocator.
 - `fn keep_rest(self: Self)` - Keep unyielded elements in the source `Vec`.
 
-**Traits:** FusedIterator, Send, ExactSizeIterator, Sync
+**Traits:** ExactSizeIterator, Sync, FusedIterator, Send
 
 **Trait Implementations:**
 

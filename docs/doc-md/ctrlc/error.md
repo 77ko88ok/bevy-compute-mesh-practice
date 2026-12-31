@@ -23,6 +23,8 @@ Ctrl-C error.
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(e: io::Error) -> Error`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Display**
@@ -30,8 +32,6 @@ Ctrl-C error.
 - **Error**
   - `fn description(self: &Self) -> &str`
   - `fn cause(self: &Self) -> Option<&dyn std::error::Error>`
-- **From**
-  - `fn from(e: io::Error) -> Error`
 
 
 

@@ -57,12 +57,12 @@ Parallel::new()
 
 **Trait Implementations:**
 
-- **Drop**
-  - `fn drop(self: & mut Self)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 
 
 
@@ -102,10 +102,10 @@ future::block_on(local_ex.run(async {
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 

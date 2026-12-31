@@ -6,15 +6,13 @@
 
 **Structs**
 
-- [`AbsentEntry`](#absententry) - Type representing the absence of an entry, as returned by [`HashTable::find_entry`]
+- [`AbsentEntry`](#absententry) - Type representing the absence of an entry, as returned by [`HashTable::find_entry`].
 - [`Drain`](#drain) - A draining iterator over the items of a `HashTable`.
 - [`ExtractIf`](#extractif) - A draining iterator over entries of a `HashTable` which don't satisfy the predicate `f`.
 - [`HashTable`](#hashtable) - Low-level hash table with explicit hashing.
 - [`IntoIter`](#intoiter) - An owning iterator over the entries of a `HashTable` in arbitrary order.
 - [`Iter`](#iter) - An iterator over the entries of a `HashTable` in arbitrary order.
-- [`IterBuckets`](#iterbuckets) - An iterator producing the `usize` indices of all occupied buckets,
 - [`IterHash`](#iterhash) - An iterator over the entries of a `HashTable` that could match a given hash.
-- [`IterHashBuckets`](#iterhashbuckets) - An iterator producing the `usize` indices of all buckets which may match a hash.
 - [`IterHashMut`](#iterhashmut) - A mutable iterator over the entries of a `HashTable` that could match a given hash.
 - [`IterMut`](#itermut) - A mutable iterator over the entries of a `HashTable` in arbitrary order.
 - [`OccupiedEntry`](#occupiedentry) - A view into an occupied entry in a `HashTable`.
@@ -30,11 +28,10 @@
 
 *Struct*
 
-Type representing the absence of an entry, as returned by [`HashTable::find_entry`]
-and [`HashTable::get_bucket_entry`].
+Type representing the absence of an entry, as returned by [`HashTable::find_entry`].
 
 This type only exists due to [limitations] in Rust's NLL borrow checker. In
-the future, those methods will return an `Option<OccupiedEntry>` and this
+the future, `find_entry` will return an `Option<OccupiedEntry>` and this
 type will be removed.
 
 [limitations]: https://smallcultfollowing.com/babysteps/blog/2018/06/15/mir-based-borrow-check-nll-status-update/#polonius
@@ -282,49 +279,37 @@ doing this because it changes the runtime of hash table operations from
 - `fn find<impl FnMut(&T) -> bool>(self: &Self, hash: u64, eq: impl Trait) -> Option<&T>` - Returns a reference to an entry in the table with the given hash and
 - `fn find_mut<impl FnMut(&T) -> bool>(self: & mut Self, hash: u64, eq: impl Trait) -> Option<& mut T>` - Returns a mutable reference to an entry in the table with the given hash
 - `fn find_entry<impl FnMut(&T) -> bool>(self: & mut Self, hash: u64, eq: impl Trait) -> Result<OccupiedEntry<T, A>, AbsentEntry<T, A>>` - Returns an `OccupiedEntry` for an entry in the table with the given hash
-- `fn find_bucket_index<impl FnMut(&T) -> bool>(self: &Self, hash: u64, eq: impl Trait) -> Option<usize>` - Returns the bucket index in the table for an entry with the given hash
 - `fn entry<impl FnMut(&T) -> bool, impl Fn(&T) -> u64>(self: & mut Self, hash: u64, eq: impl Trait, hasher: impl Trait) -> Entry<T, A>` - Returns an `Entry` for an entry in the table with the given hash
-- `fn get_bucket_entry(self: & mut Self, index: usize) -> Result<OccupiedEntry<T, A>, AbsentEntry<T, A>>` - Returns an `OccupiedEntry` for the given bucket index in the table,
-- `fn get_bucket_entry_unchecked(self: & mut Self, index: usize) -> OccupiedEntry<T, A>` - Returns an `OccupiedEntry` for the given bucket index in the table,
-- `fn get_bucket(self: &Self, index: usize) -> Option<&T>` - Gets a reference to an entry in the table at the given bucket index,
-- `fn get_bucket_unchecked(self: &Self, index: usize) -> &T` - Gets a reference to an entry in the table at the given bucket index,
-- `fn get_bucket_mut(self: & mut Self, index: usize) -> Option<& mut T>` - Gets a mutable reference to an entry in the table at the given bucket index,
-- `fn get_bucket_unchecked_mut(self: & mut Self, index: usize) -> & mut T` - Gets a mutable reference to an entry in the table at the given bucket index,
 - `fn insert_unique<impl Fn(&T) -> u64>(self: & mut Self, hash: u64, value: T, hasher: impl Trait) -> OccupiedEntry<T, A>` - Inserts an element into the `HashTable` with the given hash value, but
 - `fn clear(self: & mut Self)` - Clears the table, removing all values.
 - `fn shrink_to_fit<impl Fn(&T) -> u64>(self: & mut Self, hasher: impl Trait)` - Shrinks the capacity of the table as much as possible. It will drop
 - `fn shrink_to<impl Fn(&T) -> u64>(self: & mut Self, min_capacity: usize, hasher: impl Trait)` - Shrinks the capacity of the table with a lower limit. It will drop
 - `fn reserve<impl Fn(&T) -> u64>(self: & mut Self, additional: usize, hasher: impl Trait)` - Reserves capacity for at least `additional` more elements to be inserted
 - `fn try_reserve<impl Fn(&T) -> u64>(self: & mut Self, additional: usize, hasher: impl Trait) -> Result<(), TryReserveError>` - Tries to reserve capacity for at least `additional` more elements to be inserted
-- `fn num_buckets(self: &Self) -> usize` - Returns the raw number of buckets allocated in the table.
 - `fn capacity(self: &Self) -> usize` - Returns the number of elements the table can hold without reallocating.
 - `fn len(self: &Self) -> usize` - Returns the number of elements in the table.
 - `fn is_empty(self: &Self) -> bool` - Returns `true` if the set contains no elements.
 - `fn iter(self: &Self) -> Iter<T>` - An iterator visiting all elements in arbitrary order.
 - `fn iter_mut(self: & mut Self) -> IterMut<T>` - An iterator visiting all elements in arbitrary order,
-- `fn iter_buckets(self: &Self) -> IterBuckets<T>` - An iterator producing the `usize` indices of all occupied buckets.
 - `fn iter_hash(self: &Self, hash: u64) -> IterHash<T>` - An iterator visiting all elements which may match a hash.
 - `fn iter_hash_mut(self: & mut Self, hash: u64) -> IterHashMut<T>` - A mutable iterator visiting all elements which may match a hash.
-- `fn iter_hash_buckets(self: &Self, hash: u64) -> IterHashBuckets<T>` - An iterator producing the `usize` indices of all buckets which may match a hash.
 - `fn retain<impl FnMut(&mut T) -> bool>(self: & mut Self, f: impl Trait)` - Retains only the elements specified by the predicate.
 - `fn drain(self: & mut Self) -> Drain<T, A>` - Clears the set, returning all elements in an iterator.
 - `fn extract_if<F>(self: & mut Self, f: F) -> ExtractIf<T, F, A>` - Drains elements which are true under the given predicate,
-- `fn get_disjoint_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]` - Attempts to get mutable references to `N` values in the map at once.
 - `fn get_many_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]` - Attempts to get mutable references to `N` values in the map at once.
-- `fn get_disjoint_unchecked_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]` - Attempts to get mutable references to `N` values in the map at once, without validating that
 - `fn get_many_unchecked_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]` - Attempts to get mutable references to `N` values in the map at once, without validating that
 - `fn allocation_size(self: &Self) -> usize` - Returns the total amount of memory allocated internally by the hash
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> IntoIter<T, A>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> IntoIter<T, A>`
 
 
 
@@ -351,16 +336,16 @@ The table cannot be used after calling that method.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Default**
   - `fn default() -> Self`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 
@@ -385,10 +370,6 @@ documentation for more.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
@@ -397,41 +378,10 @@ documentation for more.
   - `fn len(self: &Self) -> usize`
 - **Clone**
   - `fn clone(self: &Self) -> Iter<'a, T>`
-
-
-
-## hashbrown::table::IterBuckets
-
-*Struct*
-
-An iterator producing the `usize` indices of all occupied buckets,
-within the range `0..table.num_buckets()`.
-
-The order in which the iterator yields indices is unspecified
-and may change in the future.
-
-This `struct` is created by the [`HashTable::iter_buckets`] method. See its
-documentation for more.
-
-**Generic Parameters:**
-- 'a
-- T
-
-**Traits:** FusedIterator
-
-**Trait Implementations:**
-
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
-  - `fn next(self: & mut Self) -> Option<usize>`
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Default**
-  - `fn default() -> Self`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 
@@ -465,34 +415,6 @@ documentation for more.
   - `fn clone(self: &Self) -> IterHash<'a, T>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-
-
-
-## hashbrown::table::IterHashBuckets
-
-*Struct*
-
-An iterator producing the `usize` indices of all buckets which may match a hash.
-
-This `struct` is created by the [`HashTable::iter_hash_buckets`] method. See its
-documentation for more.
-
-**Generic Parameters:**
-- 'a
-- T
-
-**Traits:** FusedIterator
-
-**Trait Implementations:**
-
-- **Default**
-  - `fn default() -> Self`
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -548,8 +470,6 @@ documentation for more.
 
 **Trait Implementations:**
 
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
@@ -558,6 +478,8 @@ documentation for more.
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Default**
   - `fn default() -> Self`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 
 
 
@@ -628,7 +550,6 @@ assert_eq!(table.len(), 2);
 - `fn get_mut(self: & mut Self) -> & mut T` - Gets a mutable reference to the value in the entry.
 - `fn into_mut(self: Self) -> &'a  mut T` - Converts the `OccupiedEntry` into a mutable reference to the value in the entry
 - `fn into_table(self: Self) -> &'a  mut HashTable<T, A>` - Converts the `OccupiedEntry` into a mutable reference to the underlying
-- `fn bucket_index(self: &Self) -> usize` - Returns the bucket index in the table for this entry.
 
 **Traits:** Sync, Send
 

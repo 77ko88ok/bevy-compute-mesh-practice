@@ -155,14 +155,14 @@ Describes the level of access for a particular component as defined in an [`Acce
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -228,16 +228,16 @@ A set of [`ComponentId`]s.
 - **Clone**
   - `fn clone(self: &Self) -> Self`
   - `fn clone_from(self: & mut Self, source: &Self)`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iter: T)`
+- **FromIterator**
+  - `fn from_iter<T>(iter: T) -> Self`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **FromIterator**
-  - `fn from_iter<T>(iter: T) -> Self`
 
 
 
@@ -294,15 +294,15 @@ See comments the [`WorldQuery`](super::WorldQuery) impls of [`AnyOf`](super::Any
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
   - `fn clone_from(self: & mut Self, source: &Self)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 

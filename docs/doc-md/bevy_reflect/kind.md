@@ -41,7 +41,7 @@ or via [`ReflectRef::kind`],[`ReflectMut::kind`] or [`ReflectOwned::kind`].
 - `Enum` - An [enum-like] type.
 - `Opaque` - An opaque type.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
@@ -114,7 +114,6 @@ A [`ReflectMut`] is obtained via [`PartialReflect::reflect_mut`].
 
 **Methods:**
 
-- `fn kind(self: &Self) -> ReflectKind` - Returns the "kind" of this reflected type without any information.
 - `fn as_struct(self: Self) -> Result<&'a  mut dyn Struct, ReflectKindMismatchError>` - Attempts a cast to a [`Struct`] trait object.
 - `fn as_tuple_struct(self: Self) -> Result<&'a  mut dyn TupleStruct, ReflectKindMismatchError>` - Attempts a cast to a [`TupleStruct`] trait object.
 - `fn as_tuple(self: Self) -> Result<&'a  mut dyn Tuple, ReflectKindMismatchError>` - Attempts a cast to a [`Tuple`] trait object.
@@ -124,6 +123,7 @@ A [`ReflectMut`] is obtained via [`PartialReflect::reflect_mut`].
 - `fn as_set(self: Self) -> Result<&'a  mut dyn Set, ReflectKindMismatchError>` - Attempts a cast to a [`Set`] trait object.
 - `fn as_enum(self: Self) -> Result<&'a  mut dyn Enum, ReflectKindMismatchError>` - Attempts a cast to a [`Enum`] trait object.
 - `fn as_opaque(self: Self) -> Result<&'a  mut dyn PartialReflect, ReflectKindMismatchError>` - Attempts a cast to a [`PartialReflect`] trait object.
+- `fn kind(self: &Self) -> ReflectKind` - Returns the "kind" of this reflected type without any information.
 
 
 
@@ -195,7 +195,6 @@ A [`ReflectRef`] is obtained via [`PartialReflect::reflect_ref`].
 
 **Methods:**
 
-- `fn kind(self: &Self) -> ReflectKind` - Returns the "kind" of this reflected type without any information.
 - `fn as_struct(self: Self) -> Result<&'a dyn Struct, ReflectKindMismatchError>` - Attempts a cast to a [`Struct`] trait object.
 - `fn as_tuple_struct(self: Self) -> Result<&'a dyn TupleStruct, ReflectKindMismatchError>` - Attempts a cast to a [`TupleStruct`] trait object.
 - `fn as_tuple(self: Self) -> Result<&'a dyn Tuple, ReflectKindMismatchError>` - Attempts a cast to a [`Tuple`] trait object.
@@ -205,6 +204,7 @@ A [`ReflectRef`] is obtained via [`PartialReflect::reflect_ref`].
 - `fn as_set(self: Self) -> Result<&'a dyn Set, ReflectKindMismatchError>` - Attempts a cast to a [`Set`] trait object.
 - `fn as_enum(self: Self) -> Result<&'a dyn Enum, ReflectKindMismatchError>` - Attempts a cast to a [`Enum`] trait object.
 - `fn as_opaque(self: Self) -> Result<&'a dyn PartialReflect, ReflectKindMismatchError>` - Attempts a cast to a [`PartialReflect`] trait object.
+- `fn kind(self: &Self) -> ReflectKind` - Returns the "kind" of this reflected type without any information.
 
 **Trait Implementations:**
 

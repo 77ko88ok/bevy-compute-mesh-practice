@@ -67,12 +67,12 @@ during iteration. It may not necessarily visit added nodes or edges.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **Walker**
   - `fn walk_next(self: & mut Self, context: G) -> Option<<Self as >::Item>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -130,14 +130,14 @@ during iteration. It may not necessarily visit added nodes or edges.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Walker**
   - `fn walk_next(self: & mut Self, context: G) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -172,14 +172,14 @@ from it.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Walker**
   - `fn walk_next(self: & mut Self, context: G) -> Option<<Self as >::Item>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -207,12 +207,12 @@ graphs with possible cycles.
 
 **Trait Implementations:**
 
+- **Walker**
+  - `fn walk_next(self: & mut Self, context: G) -> Option<<Self as >::Item>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
-- **Walker**
-  - `fn walk_next(self: & mut Self, context: G) -> Option<<Self as >::Item>`
 
 
 
@@ -252,12 +252,12 @@ A walker and its context wrapped into an iterator.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

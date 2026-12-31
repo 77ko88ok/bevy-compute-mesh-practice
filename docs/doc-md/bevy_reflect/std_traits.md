@@ -106,10 +106,10 @@ A [`ReflectDiv`] for type `T` can be obtained via [`CreateTypeData::create_type_
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 
@@ -130,10 +130,10 @@ A [`ReflectDivAssign`] for type `T` can be obtained via [`CreateTypeData::create
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 
@@ -250,10 +250,10 @@ A [`ReflectSub`] for type `T` can be obtained via [`CreateTypeData::create_type_
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 
@@ -274,10 +274,10 @@ A [`ReflectSubAssign`] for type `T` can be obtained via [`CreateTypeData::create
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 

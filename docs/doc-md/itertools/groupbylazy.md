@@ -81,10 +81,10 @@ See [`.chunks()`](crate::Itertools::chunks) for more information.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
 
 
 

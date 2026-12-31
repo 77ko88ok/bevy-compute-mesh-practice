@@ -139,13 +139,13 @@ A draining iterator for `ArrayVec`.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Drop**
   - `fn drop(self: & mut Self)`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 
@@ -164,21 +164,21 @@ By-value iterator for `ArrayVec`.
 - `fn as_slice(self: &Self) -> &[T]` - Returns the remaining items of this iterator as a slice.
 - `fn as_mut_slice(self: & mut Self) -> & mut [T]` - Returns the remaining items of this iterator as a mutable slice.
 
-**Traits:** ExactSizeIterator
-
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> IntoIter<T, CAP>`
 - **Drop**
   - `fn drop(self: & mut Self)`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

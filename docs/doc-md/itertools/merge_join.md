@@ -70,13 +70,13 @@ See [`.merge_by()`](crate::Itertools::merge_by) for more information.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn fold<B, G>(self: Self, init: B, f: G) -> B`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn nth(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 

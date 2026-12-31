@@ -41,6 +41,40 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
+- **From**
+  - `fn from(small: NonMaxU32) -> Self`
+- **FromStr**
+  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
+- **From**
+  - `fn from(small: u64) -> Self`
+- **From**
+  - `fn from(small: NonMaxI8) -> Self`
+- **LowerHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **From**
+  - `fn from(small: u16) -> Self`
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: i64) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: NonMaxI64) -> Self`
+- **From**
+  - `fn from(small: i16) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxI128) -> <Self as >::Output`
+- **From**
+  - `fn from(small: NonMaxU64) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
@@ -65,46 +99,12 @@ An integer that is known not to equal its maximum value.
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxI128)`
 - **From**
   - `fn from(small: i8) -> Self`
+- **From**
+  - `fn from(small: NonMaxI32) -> Self`
 - **TryFrom**
   - `fn try_from(value: i128) -> Result<Self, <Self as >::Error>`
 - **From**
-  - `fn from(small: NonMaxI64) -> Self`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
-- **From**
-  - `fn from(small: NonMaxU32) -> Self`
-- **FromStr**
-  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
-- **From**
   - `fn from(small: NonMaxI16) -> Self`
-- **From**
-  - `fn from(small: NonMaxI8) -> Self`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
-- **From**
-  - `fn from(small: u64) -> Self`
-- **LowerHex**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
-- **From**
-  - `fn from(small: u16) -> Self`
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: i64) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: i16) -> Self`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxI128) -> <Self as >::Output`
-- **From**
-  - `fn from(small: NonMaxU64) -> Self`
-- **From**
-  - `fn from(small: NonMaxI32) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -122,10 +122,14 @@ An integer that is known not to equal its maximum value.
 - `fn new_unchecked(value: i16) -> Self` - Creates a new non-max without checking the value.
 - `fn get(self: &Self) -> i16` - Returns the value as a primitive type.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(small: i8) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxI16) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
@@ -136,6 +140,8 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: NonMaxI8) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Display**
@@ -160,12 +166,6 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: i8) -> Self`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxI16) -> <Self as >::Output`
-- **From**
-  - `fn from(small: NonMaxI8) -> Self`
 
 
 
@@ -187,12 +187,8 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(small: i8) -> Self`
 - **TryFrom**
   - `fn try_from(value: i32) -> Result<Self, <Self as >::Error>`
-- **From**
-  - `fn from(small: NonMaxI8) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
 - **From**
@@ -215,10 +211,10 @@ An integer that is known not to equal its maximum value.
   - `fn bitand(self: Self, rhs: NonMaxI32) -> <Self as >::Output`
 - **From**
   - `fn from(small: NonMaxU16) -> Self`
-- **From**
-  - `fn from(small: NonMaxI16) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(small: NonMaxI8) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
@@ -227,6 +223,8 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: NonMaxI16) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Display**
@@ -235,6 +233,8 @@ An integer that is known not to equal its maximum value.
   - `fn from(small: u8) -> Self`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxI32)`
+- **From**
+  - `fn from(small: i8) -> Self`
 
 
 
@@ -256,30 +256,6 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
-- **UpperHex**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Octal**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **From**
-  - `fn from(small: u16) -> Self`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: i32) -> Self`
-- **From**
-  - `fn from(small: NonMaxI16) -> Self`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, rhs: NonMaxI64)`
-- **From**
-  - `fn from(small: i8) -> Self`
-- **TryFrom**
-  - `fn try_from(value: i64) -> Result<Self, <Self as >::Error>`
-- **From**
-  - `fn from(small: NonMaxI32) -> Self`
-- **From**
-  - `fn from(small: NonMaxI8) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
 - **From**
@@ -295,11 +271,15 @@ An integer that is known not to equal its maximum value.
 - **Binary**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **From**
+  - `fn from(small: NonMaxI32) -> Self`
+- **From**
   - `fn from(small: u8) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **From**
   - `fn from(small: i16) -> Self`
+- **From**
+  - `fn from(small: NonMaxI16) -> Self`
 - **BitAnd**
   - `fn bitand(self: Self, rhs: NonMaxI64) -> <Self as >::Output`
 - **From**
@@ -312,6 +292,26 @@ An integer that is known not to equal its maximum value.
   - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
 - **From**
   - `fn from(small: NonMaxU8) -> Self`
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Octal**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **From**
+  - `fn from(small: u16) -> Self`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: i32) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: NonMaxI64)`
+- **From**
+  - `fn from(small: i8) -> Self`
+- **From**
+  - `fn from(small: NonMaxI8) -> Self`
+- **TryFrom**
+  - `fn try_from(value: i64) -> Result<Self, <Self as >::Error>`
 
 
 
@@ -333,20 +333,6 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **FromStr**
-  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
-- **Octal**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **TryFrom**
-  - `fn try_from(value: i8) -> Result<Self, <Self as >::Error>`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxI8) -> <Self as >::Output`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Display**
@@ -365,6 +351,20 @@ An integer that is known not to equal its maximum value.
   - `fn default() -> Self`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxI8)`
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **FromStr**
+  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
+- **Octal**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **TryFrom**
+  - `fn try_from(value: i8) -> Result<Self, <Self as >::Error>`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxI8) -> <Self as >::Output`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
 
 
 
@@ -386,12 +386,18 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxIsize) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **From**
-  - `fn from(small: NonMaxI16) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **From**
+  - `fn from(small: NonMaxI16) -> Self`
+- **From**
+  - `fn from(small: NonMaxI8) -> Self`
 - **From**
   - `fn from(small: u8) -> Self`
 - **Ord**
@@ -424,12 +430,6 @@ An integer that is known not to equal its maximum value.
   - `fn default() -> Self`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: NonMaxI8) -> Self`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxIsize) -> <Self as >::Output`
 
 
 
@@ -451,16 +451,14 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
-- **TryFrom**
-  - `fn try_from(value: u128) -> Result<Self, <Self as >::Error>`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
 - **From**
   - `fn from(small: u64) -> Self`
 - **From**
   - `fn from(small: u16) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
+- **From**
+  - `fn from(small: NonMaxU16) -> Self`
 - **BitAnd**
   - `fn bitand(self: Self, rhs: u128) -> <Self as >::Output`
 - **FromStr**
@@ -469,16 +467,12 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Default**
   - `fn default() -> Self`
-- **From**
-  - `fn from(small: NonMaxU32) -> Self`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAnd**
   - `fn bitand(self: Self, rhs: NonMaxU128) -> <Self as >::Output`
-- **From**
-  - `fn from(small: NonMaxU16) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
@@ -491,18 +485,24 @@ An integer that is known not to equal its maximum value.
   - `fn bitand_assign(self: & mut Self, rhs: u128)`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
-- **From**
-  - `fn from(small: NonMaxU64) -> Self`
 - **UpperHex**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **From**
+  - `fn from(small: NonMaxU32) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxU128)`
+- **From**
+  - `fn from(small: NonMaxU64) -> Self`
+- **TryFrom**
+  - `fn try_from(value: u128) -> Result<Self, <Self as >::Error>`
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
 
 
 
@@ -524,6 +524,30 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(small: u8) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: u16)`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Octal**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: NonMaxU16)`
+- **TryFrom**
+  - `fn try_from(value: u16) -> Result<Self, <Self as >::Error>`
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
 - **BitAnd**
@@ -540,30 +564,6 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAnd**
   - `fn bitand(self: Self, rhs: NonMaxU16) -> <Self as >::Output`
-- **From**
-  - `fn from(small: u8) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, rhs: u16)`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
-- **UpperHex**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
-- **Octal**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, rhs: NonMaxU16)`
-- **TryFrom**
-  - `fn try_from(value: u16) -> Result<Self, <Self as >::Error>`
 
 
 
@@ -581,18 +581,34 @@ An integer that is known not to equal its maximum value.
 - `fn new_unchecked(value: u32) -> Self` - Creates a new non-max without checking the value.
 - `fn get(self: &Self) -> u32` - Returns the value as a primitive type.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxU32) -> <Self as >::Output`
+- **From**
+  - `fn from(small: NonMaxU16) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(small: u8) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, rhs: u32)`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxU32)`
 - **TryFrom**
@@ -605,8 +621,6 @@ An integer that is known not to equal its maximum value.
   - `fn bitand(self: Self, rhs: u32) -> <Self as >::Output`
 - **FromStr**
   - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
-- **From**
-  - `fn from(small: NonMaxU16) -> Self`
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Default**
@@ -614,20 +628,6 @@ An integer that is known not to equal its maximum value.
 - **Binary**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxU32) -> <Self as >::Output`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **From**
-  - `fn from(small: u8) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, rhs: u32)`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
-- **UpperHex**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
@@ -650,8 +650,18 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Octal**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxU64)`
+- **From**
+  - `fn from(small: NonMaxU32) -> Self`
 - **TryFrom**
   - `fn try_from(value: u64) -> Result<Self, <Self as >::Error>`
 - **From**
@@ -664,18 +674,20 @@ An integer that is known not to equal its maximum value.
   - `fn bitand(self: Self, rhs: u64) -> <Self as >::Output`
 - **FromStr**
   - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(small: NonMaxU16) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAnd**
   - `fn bitand(self: Self, rhs: NonMaxU64) -> <Self as >::Output`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
@@ -686,18 +698,6 @@ An integer that is known not to equal its maximum value.
   - `fn bitand_assign(self: & mut Self, rhs: u64)`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> core::cmp::Ordering`
-- **From**
-  - `fn from(small: NonMaxU32) -> Self`
-- **UpperHex**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Octal**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **From**
-  - `fn from(small: NonMaxU16) -> Self`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -776,28 +776,10 @@ An integer that is known not to equal its maximum value.
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(small: u16) -> Self`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: usize) -> <Self as >::Output`
-- **FromStr**
-  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
-- **LowerHex**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(small: NonMaxU8) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **BitAnd**
-  - `fn bitand(self: Self, rhs: NonMaxUsize) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(small: NonMaxU8) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
@@ -816,10 +798,28 @@ An integer that is known not to equal its maximum value.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: NonMaxUsize)`
-- **From**
-  - `fn from(small: NonMaxU16) -> Self`
 - **TryFrom**
   - `fn try_from(value: usize) -> Result<Self, <Self as >::Error>`
+- **From**
+  - `fn from(small: NonMaxU16) -> Self`
+- **From**
+  - `fn from(small: u16) -> Self`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> Option<core::cmp::Ordering>`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: usize) -> <Self as >::Output`
+- **FromStr**
+  - `fn from_str(value: &str) -> Result<Self, <Self as >::Err>`
+- **LowerHex**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **BitAnd**
+  - `fn bitand(self: Self, rhs: NonMaxUsize) -> <Self as >::Output`
 
 
 

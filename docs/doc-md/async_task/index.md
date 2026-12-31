@@ -22,7 +22,7 @@ let (sender, receiver) = flume::unbounded();
 ```
 
 A task is created using either [`spawn()`], [`spawn_local()`], or [`spawn_unchecked()`] which
-return a [`Runnable`] and a [`Task`]:
+returns a [`Runnable`] and a [`Task`]:
 
 ```
 # let (sender, receiver) = flume::unbounded();
@@ -38,6 +38,9 @@ let (runnable, task) = async_task::spawn(future, schedule);
 
 // Push the task into the queue by invoking its schedule function.
 runnable.schedule();
+# let handle = std::thread::spawn(move || { for runnable in receiver { runnable.run(); }});
+# smol::future::block_on(task);
+# handle.join().unwrap();
 ```
 
 The [`Runnable`] is used to poll the task's future, and the [`Task`] is used to await its

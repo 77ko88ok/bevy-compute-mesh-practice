@@ -30,6 +30,8 @@ be stored in the [extensions] typemap.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **SpanData**
   - `fn id(self: &Self) -> Id`
   - `fn metadata(self: &Self) -> &'static Metadata<'static>`
@@ -37,8 +39,6 @@ be stored in the [extensions] typemap.
   - `fn extensions(self: &Self) -> Extensions`
   - `fn extensions_mut(self: &Self) -> ExtensionsMut`
   - `fn is_enabled_for(self: &Self, filter: FilterId) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

@@ -138,8 +138,6 @@ The lifetime parameters are as follows:
 
 **Trait Implementations:**
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<usize>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
@@ -147,6 +145,8 @@ The lifetime parameters are as follows:
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<usize>`
 
 
 

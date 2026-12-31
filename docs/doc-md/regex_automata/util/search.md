@@ -169,7 +169,7 @@ have a pattern ID of `0`.
 - `fn pattern(self: &Self) -> PatternID` - Returns the ID of the pattern that matched.
 - `fn offset(self: &Self) -> usize` - The position of the match.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
@@ -343,18 +343,18 @@ start offset as less than or equal to its end offset.
 - `fn is_empty(self: &Self) -> bool` - Returns true when the span in this match is empty.
 - `fn len(self: &Self) -> usize` - Returns the length of this match.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -425,14 +425,14 @@ with a [one-pass DFA](crate::dfa::onepass).
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Display**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -611,14 +611,14 @@ assert_eq!(expected, got);
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -771,7 +771,7 @@ which means things like `Span::from(5..10)` work.
 - `fn contains(self: &Self, offset: usize) -> bool` - Returns true when the given offset is contained within this span.
 - `fn offset(self: &Self, offset: usize) -> Span` - Returns a new span with `offset` added to this span's `start` and `end`
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 

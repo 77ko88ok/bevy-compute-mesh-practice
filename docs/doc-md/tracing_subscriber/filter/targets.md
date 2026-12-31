@@ -243,6 +243,9 @@ implementation for `&Targets`.
 
 **Trait Implementations:**
 
+- **Layer**
+  - `fn enabled(self: &Self, metadata: &Metadata, _: layer::Context<S>) -> bool`
+  - `fn register_callsite(self: &Self, metadata: &'static Metadata<'static>) -> Interest`
 - **Extend**
   - `fn extend<I>(self: & mut Self, iter: I)`
 - **IntoIterator**
@@ -265,9 +268,6 @@ implementation for `&Targets`.
   - `fn from_str(s: &str) -> Result<Self, <Self as >::Err>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Layer**
-  - `fn enabled(self: &Self, metadata: &Metadata, _: layer::Context<S>) -> bool`
-  - `fn register_callsite(self: &Self, metadata: &'static Metadata<'static>) -> Interest`
 
 
 

@@ -30,16 +30,16 @@ use a `Vec`.
 
 **Trait Implementations:**
 
+- **Display**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> FmtResult`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> FmtResult`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> FmtResult`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

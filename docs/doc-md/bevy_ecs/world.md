@@ -93,6 +93,16 @@ See [`Resource`] for usage.
 
 **Methods:**
 
+- `fn get_reflect(self: &Self, entity: Entity, type_id: TypeId) -> Result<&dyn Reflect, GetComponentReflectError>` - Retrieves a reference to the given `entity`'s [`Component`] of the given `type_id` using
+- `fn get_reflect_mut(self: & mut Self, entity: Entity, type_id: TypeId) -> Result<Mut<dyn Reflect>, GetComponentReflectError>` - Retrieves a mutable reference to the given `entity`'s [`Component`] of the given `type_id` using
+- `fn insert_reflect_resource(self: & mut Self, resource_id: ComponentId, reflected_resource: Box<dyn PartialReflect>)` - Inserts a reflected resource into the world. If the resource already exists, it is overwritten.
+- `fn add_schedule(self: & mut Self, schedule: Schedule)` - Adds the specified [`Schedule`] to the world.
+- `fn try_schedule_scope<R, impl ScheduleLabel, impl FnOnce(&mut World, &mut Schedule) -> R>(self: & mut Self, label: impl Trait, f: impl Trait) -> Result<R, TryRunScheduleError>` - Temporarily removes the schedule associated with `label` from the world,
+- `fn schedule_scope<R, impl ScheduleLabel, impl FnOnce(&mut World, &mut Schedule) -> R>(self: & mut Self, label: impl Trait, f: impl Trait) -> R` - Temporarily removes the schedule associated with `label` from the world,
+- `fn try_run_schedule<impl ScheduleLabel>(self: & mut Self, label: impl Trait) -> Result<(), TryRunScheduleError>` - Attempts to run the [`Schedule`] associated with the `label` a single time,
+- `fn run_schedule<impl ScheduleLabel>(self: & mut Self, label: impl Trait)` - Runs the [`Schedule`] associated with the `label` a single time.
+- `fn allow_ambiguous_component<T>(self: & mut Self)` - Ignore system order ambiguities caused by conflicts on [`Component`]s of type `T`.
+- `fn allow_ambiguous_resource<T>(self: & mut Self)` - Ignore system order ambiguities caused by conflicts on [`Resource`]s of type `T`.
 - `fn add_observer<M, impl IntoObserver<M>>(self: & mut Self, observer: impl Trait) -> EntityWorldMut` - Spawns a "global" [`Observer`] which will watch for the given event.
 - `fn trigger<'a, E>(self: & mut Self, event: E)` - Triggers the given [`Event`], which will run any [`Observer`]s watching for it.
 - `fn trigger_with<'a, E>(self: & mut Self, event: E, trigger: <E as >::Trigger)` - Triggers the given [`Event`] using the given [`Trigger`](crate::event::Trigger), which will run any [`Observer`]s watching for it.
@@ -241,18 +251,8 @@ See [`Resource`] for usage.
 - `fn get_mut_by_id(self: & mut Self, entity: Entity, component_id: ComponentId) -> Option<MutUntyped>` - Retrieves a mutable untyped reference to the given `entity`'s [`Component`] of the given [`ComponentId`].
 - `fn register_event_key<E>(self: & mut Self) -> EventKey` - Generates the [`EventKey`] for this event type.
 - `fn event_key<E>(self: &Self) -> Option<EventKey>` - Fetches the [`EventKey`] for this event type,
-- `fn get_reflect(self: &Self, entity: Entity, type_id: TypeId) -> Result<&dyn Reflect, GetComponentReflectError>` - Retrieves a reference to the given `entity`'s [`Component`] of the given `type_id` using
-- `fn get_reflect_mut(self: & mut Self, entity: Entity, type_id: TypeId) -> Result<Mut<dyn Reflect>, GetComponentReflectError>` - Retrieves a mutable reference to the given `entity`'s [`Component`] of the given `type_id` using
-- `fn insert_reflect_resource(self: & mut Self, resource_id: ComponentId, reflected_resource: Box<dyn PartialReflect>)` - Inserts a reflected resource into the world. If the resource already exists, it is overwritten.
-- `fn add_schedule(self: & mut Self, schedule: Schedule)` - Adds the specified [`Schedule`] to the world.
-- `fn try_schedule_scope<R, impl ScheduleLabel, impl FnOnce(&mut World, &mut Schedule) -> R>(self: & mut Self, label: impl Trait, f: impl Trait) -> Result<R, TryRunScheduleError>` - Temporarily removes the schedule associated with `label` from the world,
-- `fn schedule_scope<R, impl ScheduleLabel, impl FnOnce(&mut World, &mut Schedule) -> R>(self: & mut Self, label: impl Trait, f: impl Trait) -> R` - Temporarily removes the schedule associated with `label` from the world,
-- `fn try_run_schedule<impl ScheduleLabel>(self: & mut Self, label: impl Trait) -> Result<(), TryRunScheduleError>` - Attempts to run the [`Schedule`] associated with the `label` a single time,
-- `fn run_schedule<impl ScheduleLabel>(self: & mut Self, label: impl Trait)` - Runs the [`Schedule`] associated with the `label` a single time.
-- `fn allow_ambiguous_component<T>(self: & mut Self)` - Ignore system order ambiguities caused by conflicts on [`Component`]s of type `T`.
-- `fn allow_ambiguous_resource<T>(self: & mut Self)` - Ignore system order ambiguities caused by conflicts on [`Resource`]s of type `T`.
 
-**Traits:** Send, Sync
+**Traits:** Sync, Send
 
 **Trait Implementations:**
 

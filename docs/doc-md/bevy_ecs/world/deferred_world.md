@@ -49,16 +49,16 @@ This means that in order to add entities, for example, you will need to use comm
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **From**
+  - `fn from(world: &'w  mut DeferredWorld) -> DeferredWorld<'w>`
 - **SystemParam**
   - `fn init_state(_world: & mut World) -> <Self as >::State`
   - `fn init_access(_state: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, _world: & mut World)`
   - `fn get_param<'world, 'state>(_state: &'state  mut <Self as >::State, _system_meta: &SystemMeta, world: UnsafeWorldCell<'world>, _change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **From**
   - `fn from(world: &'w  mut World) -> DeferredWorld<'w>`
-- **From**
-  - `fn from(world: &'w  mut DeferredWorld) -> DeferredWorld<'w>`
 
 
 

@@ -71,6 +71,12 @@ fn project_replace(self: Pin<&mut Self>, replacement: Self) -> MyProjReplace;
 # }
 ```
 
+The `MyProjReplace` type is identical to the `Self` type, except that
+all pinned fields have been replaced by equivalent [`PhantomData`] types.
+
+This method is opt-in, because it is only supported for [`Sized`] types, and
+because it is incompatible with the [`PinnedDrop`](#pinned-drop).
+
 Also, note that the projection types returned by `project` and `project_ref` have
 an additional lifetime at the beginning of generics.
 
@@ -252,6 +258,7 @@ drop(Struct { was_dropped: &mut was_dropped, field: 42 });
 assert!(was_dropped);
 ```
 
+[`PhantomData`]: core::marker::PhantomData
 [`PhantomPinned`]: core::marker::PhantomPinned
 [`Pin::as_mut`]: core::pin::Pin::as_mut
 [`Pin`]: core::pin::Pin

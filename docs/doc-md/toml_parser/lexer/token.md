@@ -31,8 +31,6 @@ An unvalidated TOML Token
 
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **SourceIndex**
-  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
@@ -43,6 +41,8 @@ An unvalidated TOML Token
   - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **SourceIndex**
+  - `fn get<'i>(self: Self, source: &Source<'i>) -> Option<Raw<'i>>`
 
 
 

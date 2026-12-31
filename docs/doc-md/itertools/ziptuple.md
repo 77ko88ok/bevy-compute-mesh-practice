@@ -27,6 +27,14 @@ See [`multizip`] for more information.
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(t: (A, B, C, D, E, F, G, H, I, J)) -> Self`
+- **From**
+  - `fn from(t: (A, B, C, D, E, F, G)) -> Self`
+- **From**
+  - `fn from(t: (A, B, C, D)) -> Self`
+- **From**
+  - `fn from(t: (A)) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -107,14 +115,6 @@ See [`multizip`] for more information.
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-- **From**
-  - `fn from(t: (A, B, C, D, E, F, G, H, I, J)) -> Self`
-- **From**
-  - `fn from(t: (A, B, C, D, E, F, G)) -> Self`
-- **From**
-  - `fn from(t: (A, B, C, D)) -> Self`
-- **From**
-  - `fn from(t: (A)) -> Self`
 
 
 

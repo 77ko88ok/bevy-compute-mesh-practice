@@ -55,37 +55,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **Struct**
-  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
-  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
-  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
-  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
-  - `fn field_len(self: &Self) -> usize`
-  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
-  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
-- **Luminance**
-  - `fn with_luminance(self: &Self, lightness: f32) -> Self`
-  - `fn luminance(self: &Self) -> f32`
-  - `fn darker(self: &Self, amount: f32) -> Self`
-  - `fn lighter(self: &Self, amount: f32) -> Self`
-- **From**
-  - `fn from(_: Laba) -> Self`
-- **StableInterpolate**
-  - `fn interpolate_stable(self: &Self, other: &Self, t: f32) -> Self`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **From**
-  - `fn from(value: Oklaba) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **From**
-  - `fn from(value: Oklcha) -> Self`
-- **DivAssign**
-  - `fn div_assign(self: & mut Self, rhs: f32)`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -126,9 +97,11 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: Okhsva) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Mul**
   - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
+- **Neg**
+  - `fn neg(self: Self) -> <Self as >::Output`
 - **ColorToComponents**
   - `fn to_f32_array(self: Self) -> [f32; 4]`
   - `fn to_f32_array_no_alpha(self: Self) -> [f32; 3]`
@@ -138,8 +111,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn from_f32_array_no_alpha(color: [f32; 3]) -> Self`
   - `fn from_vec4(color: Vec4) -> Self`
   - `fn from_vec3(color: Vec3) -> Self`
-- **Neg**
-  - `fn neg(self: Self) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
@@ -152,8 +123,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
 - **Add**
   - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **From**
   - `fn from(value: Hsla) -> Self`
 - **Default**
@@ -180,6 +149,37 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 - **From**
   - `fn from(value: Srgba) -> Self`
+- **Struct**
+  - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn field_at(self: &Self, index: usize) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
+  - `fn field_at_mut(self: & mut Self, index: usize) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
+  - `fn name_at(self: &Self, index: usize) -> ::core::option::Option<&str>`
+  - `fn index_of_name(self: &Self, name: &str) -> ::core::option::Option<usize>`
+  - `fn field_len(self: &Self) -> usize`
+  - `fn iter_fields(self: &Self) -> bevy_reflect::structs::FieldIter`
+  - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
+- **Luminance**
+  - `fn with_luminance(self: &Self, lightness: f32) -> Self`
+  - `fn luminance(self: &Self) -> f32`
+  - `fn darker(self: &Self, amount: f32) -> Self`
+  - `fn lighter(self: &Self, amount: f32) -> Self`
+- **From**
+  - `fn from(value: Color) -> Self`
+- **From**
+  - `fn from(_: Laba) -> Self`
+- **StableInterpolate**
+  - `fn interpolate_stable(self: &Self, other: &Self, t: f32) -> Self`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **From**
+  - `fn from(value: Oklaba) -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **From**
+  - `fn from(value: Oklcha) -> Self`
+- **DivAssign**
+  - `fn div_assign(self: & mut Self, rhs: f32)`
 
 
 

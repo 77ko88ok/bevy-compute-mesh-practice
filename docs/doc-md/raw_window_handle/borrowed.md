@@ -41,16 +41,14 @@ a valid platform-specific display handle for its lifetime.
 - `fn borrow_raw(raw: RawDisplayHandle) -> Self` - Create a `DisplayHandle` from a [`RawDisplayHandle`].
 - `fn as_raw(self: &Self) -> RawDisplayHandle` - Get the underlying raw display handle.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **Borrow**
-  - `fn borrow(self: &Self) -> &RawDisplayHandle`
-- **HasDisplayHandle**
-  - `fn display_handle(self: &Self) -> Result<DisplayHandle, HandleError>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **HasDisplayHandle**
+  - `fn display_handle(self: &Self) -> Result<DisplayHandle, HandleError>`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
@@ -59,6 +57,8 @@ a valid platform-specific display handle for its lifetime.
   - `fn as_ref(self: &Self) -> &RawDisplayHandle`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Borrow**
+  - `fn borrow(self: &Self) -> &RawDisplayHandle`
 
 
 
@@ -158,12 +158,12 @@ This handle is guaranteed to be safe and valid.
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **HasWindowHandle**
+  - `fn window_handle(self: &Self) -> Result<Self, HandleError>`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &RawWindowHandle`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **HasWindowHandle**
-  - `fn window_handle(self: &Self) -> Result<Self, HandleError>`
 
 
 

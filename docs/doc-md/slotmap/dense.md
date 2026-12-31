@@ -69,9 +69,6 @@ See [crate documentation](crate) for more details.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-  - `fn clone_from(self: & mut Self, source: &Self)`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, key: K) -> & mut V`
 - **Default**
@@ -82,6 +79,9 @@ See [crate documentation](crate) for more details.
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+  - `fn clone_from(self: & mut Self, source: &Self)`
 
 
 
@@ -102,13 +102,13 @@ This iterator is created by [`DenseSlotMap::drain`].
 
 **Trait Implementations:**
 
-- **Drop**
-  - `fn drop(self: & mut Self)`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 
 
 
@@ -129,13 +129,13 @@ provided by the [`IntoIterator`] trait.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -156,13 +156,13 @@ This iterator is created by [`DenseSlotMap::iter`].
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<(K, &'a V)>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -204,7 +204,7 @@ This iterator is created by [`DenseSlotMap::keys`].
 - K
 - V
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
@@ -231,17 +231,17 @@ This iterator is created by [`DenseSlotMap::values`].
 - K
 - V
 
-**Traits:** FusedIterator, ExactSizeIterator
+**Traits:** ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<&'a V>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -258,7 +258,7 @@ This iterator is created by [`DenseSlotMap::values_mut`].
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 

@@ -41,8 +41,6 @@
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -53,6 +51,8 @@
   - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -103,13 +103,13 @@ For example, an edge from *1* to *2* is distinct from an edge from *2* to
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -126,13 +126,13 @@ For example, an edge from *1* to *2* is distinct from an edge from *2* to
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -174,6 +174,9 @@ Depends on crate feature `graphmap` (default).
 
 **Methods:**
 
+- `fn new() -> Self` - Create a new `GraphMap`
+- `fn with_capacity(nodes: usize, edges: usize) -> Self` - Create a new `GraphMap` with estimated capacity.
+- `fn with_capacity_and_hasher(nodes: usize, edges: usize, hasher: S) -> Self` - Create a new `GraphMap` with estimated capacity, and specified hasher.
 - `fn capacity(self: &Self) -> (usize, usize)` - Return the current node and edge capacity of the graph.
 - `fn is_directed(self: &Self) -> bool` - Whether the graph has directed edges.
 - `fn from_edges<I>(iterable: I) -> Self` - Create a new `GraphMap` from an iterable of edges.
@@ -197,40 +200,32 @@ Depends on crate feature `graphmap` (default).
 - `fn all_edges_mut(self: & mut Self) -> AllEdgesMut<N, E, Ty>` - Return an iterator over all edges of the graph in arbitrary order, with a mutable reference
 - `fn into_graph<Ix>(self: Self) -> Graph<N, E, Ty, Ix>` - Return a `Graph` that corresponds to this `GraphMap`.
 - `fn from_graph<Ix>(graph: Graph<N, E, Ty, Ix>) -> Self` - Creates a `GraphMap` that corresponds to the given `Graph`.
-- `fn new() -> Self` - Create a new `GraphMap`
-- `fn with_capacity(nodes: usize, edges: usize) -> Self` - Create a new `GraphMap` with estimated capacity.
-- `fn with_capacity_and_hasher(nodes: usize, edges: usize, hasher: S) -> Self` - Create a new `GraphMap` with estimated capacity, and specified hasher.
 
 **Traits:** GraphBase, GraphProp, NodeCompactIndexable, Data
 
 **Trait Implementations:**
 
-- **DataMap**
-  - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
-  - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
 - **Serialize**
   - `fn serialize<Ser>(self: &Self, serializer: Ser) -> Result<<Ser as >::Ok, <Ser as >::Error>` - Serializes the given `GraphMap` into the same format as the standard
-- **ToGraph6**
-  - `fn graph6_string(self: &Self) -> String`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iterable: I)`
-- **FromElements**
-  - `fn from_elements<I>(iterable: I) -> Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, index: (N, N)) -> & mut E`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Create**
   - `fn with_capacity(nodes: usize, edges: usize) -> Self`
+- **FromGraph6**
+  - `fn from_graph6_string(graph6_string: String) -> Self`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iterable: I)`
 - **EdgeCount**
   - `fn edge_count(self: &Self) -> usize`
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>` - Deserializes into a new `GraphMap` from the same format as the standard
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, index: (N, N)) -> & mut E`
 - **NodeCount**
   - `fn node_count(self: &Self) -> usize`
 - **GetAdjacencyMatrix**
   - `fn adjacency_matrix(self: &Self)`
   - `fn is_adjacent(self: &Self, _: &(), a: N, b: N) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **ToGraph6**
+  - `fn graph6_string(self: &Self) -> String`
 - **Visitable**
   - `fn visit_map(self: &Self) -> HashSet<N>`
   - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
@@ -238,24 +233,29 @@ Depends on crate feature `graphmap` (default).
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, ix: <Self as >::NodeId) -> usize`
   - `fn from_index(self: &Self, ix: usize) -> <Self as >::NodeId`
-- **Default**
-  - `fn default() -> Self`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>` - Deserializes into a new `GraphMap` from the same format as the standard
 - **Build**
   - `fn add_node(self: & mut Self, weight: <Self as >::NodeWeight) -> <Self as >::NodeId`
   - `fn add_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> Option<<Self as >::EdgeId>`
   - `fn update_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> <Self as >::EdgeId`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self`
-- **FromGraph6**
-  - `fn from_graph6_string(graph6_string: String) -> Self`
+- **Default**
+  - `fn default() -> Self`
 - **EdgeIndexable**
   - `fn edge_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, ix: <Self as >::EdgeId) -> usize`
   - `fn from_index(self: &Self, ix: usize) -> <Self as >::EdgeId`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **DataMap**
+  - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
+  - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
+- **FromIterator**
+  - `fn from_iter<I>(iterable: I) -> Self`
 - **Index**
   - `fn index(self: &Self, index: (N, N)) -> &E`
+- **FromElements**
+  - `fn from_elements<I>(iterable: I) -> Self`
 
 
 
@@ -270,13 +270,13 @@ Depends on crate feature `graphmap` (default).
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<N>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -313,13 +313,13 @@ Depends on crate feature `graphmap` (default).
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -363,10 +363,6 @@ A trait group for `GraphMap`'s node identifier.
 
 **Trait Implementations:**
 
-- **ExactSizeIterator**
-  - `fn len(self: &Self) -> usize`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn rfold<B, F>(self: Self, accum: B, f: F) -> B`
@@ -376,6 +372,10 @@ A trait group for `GraphMap`'s node identifier.
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **ExactSizeIterator**
+  - `fn len(self: &Self) -> usize`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

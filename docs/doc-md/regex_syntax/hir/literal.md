@@ -151,12 +151,12 @@ assert_eq!(expected, got);
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Default**
   - `fn default() -> Extractor`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -198,10 +198,6 @@ literal extraction ignores look-around assertions.)
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(byte: u8) -> Literal`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Ord**
   - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
 - **Clone**
@@ -214,6 +210,10 @@ literal extraction ignores look-around assertions.)
   - `fn from(ch: char) -> Literal`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **From**
+  - `fn from(byte: u8) -> Literal`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -323,14 +323,14 @@ assert_eq!(expected, seq);
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **FromIterator**
   - `fn from_iter<T>(it: T) -> Seq`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

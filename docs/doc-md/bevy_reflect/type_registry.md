@@ -62,10 +62,10 @@ A `ReflectDeserialize` for type `T` can be obtained via
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 
@@ -138,10 +138,10 @@ A `ReflectSerialize` for type `T` can be obtained via
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 
@@ -197,10 +197,10 @@ assert!(registration.data::<ReflectDefault>().is_some())
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 

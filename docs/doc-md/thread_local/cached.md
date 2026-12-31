@@ -75,12 +75,12 @@ obsoleted by performance improvements to [`ThreadLocal`] itself.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> CachedThreadLocal<T>`
 - **IntoIterator**
   - `fn into_iter(self: Self) -> CachedIntoIter<T>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

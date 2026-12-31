@@ -27,14 +27,14 @@ or want to manually insert all your sync points.
 
 **Trait Implementations:**
 
-- **ScheduleBuildPass**
-  - `fn add_dependency(self: & mut Self, from: NodeId, to: NodeId, options: Option<&<Self as >::EdgeOptions>)`
-  - `fn build(self: & mut Self, _world: & mut World, graph: & mut ScheduleGraph, dependency_flattened: FlattenedDependencies) -> Result<(), ScheduleBuildError>`
-  - `fn collapse_set(self: & mut Self, set: SystemSetKey, systems: &IndexSet<SystemKey, FixedHasher>, dependency_flattening: &DiGraph<NodeId>) -> impl Trait`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
+- **ScheduleBuildPass**
+  - `fn add_dependency(self: & mut Self, from: NodeId, to: NodeId, options: Option<&<Self as >::EdgeOptions>)`
+  - `fn build(self: & mut Self, _world: & mut World, graph: & mut ScheduleGraph, dependency_flattened: FlattenedDependencies) -> Result<(), ScheduleBuildError>`
+  - `fn collapse_set(self: & mut Self, set: SystemSetKey, systems: &IndexSet<SystemKey, FixedHasher>, dependency_flattening: &DiGraph<NodeId>) -> impl Trait`
 
 
 

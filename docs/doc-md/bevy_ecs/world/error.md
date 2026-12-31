@@ -28,18 +28,18 @@ An error that occurs when dynamically retrieving components from an entity.
 - `MissingComponent(crate::component::ComponentId)` - The component with the given [`ComponentId`] does not exist on the entity.
 - `AliasedMutability(crate::component::ComponentId)` - The component with the given [`ComponentId`] was requested mutably more than once.
 
-**Traits:** Eq, Copy, Error
+**Traits:** Error, Eq, Copy
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -56,7 +56,7 @@ An error that occurs when a specified [`Entity`] could not be despawned.
 **Trait Implementations:**
 
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
@@ -78,22 +78,22 @@ An error that occurs when fetching entities mutably from a world.
 - `NotSpawned(crate::EntityNotSpawnedError)` - The entity is not spawned.
 - `AliasedMutability(crate::Entity)` - The entity with the given ID was requested mutably more than once.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(source: EntityNotSpawnedError) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -109,18 +109,18 @@ An error that occurs when getting a resource of a given type in a world.
 - `NoResourceAccess(crate::component::ComponentId)` - Cannot get access to the resource with the given [`ComponentId`] in the world as it conflicts with an on going operation.
 - `Immutable(crate::component::ComponentId)` - Tried to mutably fetch an immutable resource.
 
-**Traits:** Error, Eq, Copy
+**Traits:** Copy, Error, Eq
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Display**
-  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Display**
+  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 
 
 
@@ -142,12 +142,12 @@ if any of the provided entities do not exist.
 
 **Trait Implementations:**
 
+- **Display**
+  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Display**
-  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 
 
 

@@ -124,10 +124,6 @@ Implementations of [`DerefMut`], [`AsMut`] and [`IntoIterator`] update change ti
 
 **Trait Implementations:**
 
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &[T]`
 - **Debug**
@@ -136,6 +132,10 @@ Implementations of [`DerefMut`], [`AsMut`] and [`IntoIterator`] update change ti
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut [T]`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 
 
 
@@ -166,8 +166,6 @@ Data type returned by [`ContiguousQueryData::fetch_contiguous`](crate::query::Co
 
 **Trait Implementations:**
 
-- **IntoIterator**
-  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Deref**
@@ -178,6 +176,8 @@ Data type returned by [`ContiguousQueryData::fetch_contiguous`](crate::query::Co
   - `fn from(value: ContiguousMut<'w, T>) -> Self`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &[T]`
+- **IntoIterator**
+  - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 
 
 
@@ -241,14 +241,6 @@ fn my_system(mut query: Query<(Mut<Name>, &mut Health)>) {
 
 **Trait Implementations:**
 
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &T`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **QueryData**
-  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
-  - `fn fetch<'w, 's>(state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, table_row: TableRow) -> Option<<Self as >::Item>`
-  - `fn iter_access(state: &<Self as >::State) -> impl Trait`
 - **From**
   - `fn from(other: ResMut<'w, T>) -> Mut<'w, T>` - Convert this `ResMut` into a `Mut`. This allows keeping the change-detection feature of `Mut`
 - **AsMut**
@@ -290,6 +282,14 @@ fn my_system(mut query: Query<(Mut<Name>, &mut Health)>) {
   - `fn update_archetypes(_state: & mut <Self as >::State, _world: UnsafeWorldCell)`
 - **ReleaseStateQueryData**
   - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &T`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **QueryData**
+  - `fn shrink<'wlong, 'wshort, 's>(item: <Self as >::Item) -> <Self as >::Item`
+  - `fn fetch<'w, 's>(state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entity: Entity, table_row: TableRow) -> Option<<Self as >::Item>`
+  - `fn iter_access(state: &<Self as >::State) -> impl Trait`
 
 
 
@@ -321,6 +321,12 @@ or are defined outside of rust this can be used.
 
 **Trait Implementations:**
 
+- **DetectChangesMut**
+  - `fn set_changed(self: & mut Self)`
+  - `fn set_added(self: & mut Self)`
+  - `fn set_last_changed(self: & mut Self, last_changed: Tick)`
+  - `fn set_last_added(self: & mut Self, last_added: Tick)`
+  - `fn bypass_change_detection(self: & mut Self) -> & mut <Self as >::Inner`
 - **DetectChanges**
   - `fn is_added(self: &Self) -> bool`
   - `fn is_changed(self: &Self) -> bool`
@@ -331,16 +337,10 @@ or are defined outside of rust this can be used.
   - `fn added(self: &Self) -> Tick`
   - `fn this_run(self: &Self) -> Tick`
   - `fn last_run(self: &Self) -> Tick`
-- **From**
-  - `fn from(value: Mut<'w, T>) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **DetectChangesMut**
-  - `fn set_changed(self: & mut Self)`
-  - `fn set_added(self: & mut Self)`
-  - `fn set_last_changed(self: & mut Self, last_changed: Tick)`
-  - `fn set_last_added(self: & mut Self, last_added: Tick)`
-  - `fn bypass_change_detection(self: & mut Self) -> & mut <Self as >::Inner`
+- **From**
+  - `fn from(value: Mut<'w, T>) -> Self`
 
 
 
@@ -370,6 +370,16 @@ and you want to handle that case yourself.
 
 **Trait Implementations:**
 
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &T`
+- **SystemParam**
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn init_access(component_id: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, _world: & mut World)`
+  - `fn get_param<'w, 's>(component_id: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **From**
+  - `fn from(other: NonSendMut<'w, T>) -> Self`
 - **DetectChanges**
   - `fn is_added(self: &Self) -> bool`
   - `fn is_changed(self: &Self) -> bool`
@@ -382,16 +392,6 @@ and you want to handle that case yourself.
   - `fn changed_by(self: &Self) -> MaybeLocation`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &T`
-- **SystemParam**
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn init_access(component_id: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, _world: & mut World)`
-  - `fn get_param<'w, 's>(component_id: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **From**
-  - `fn from(other: NonSendMut<'w, T>) -> Self`
 
 
 
@@ -428,18 +428,6 @@ and you want to handle that case yourself.
 
 **Trait Implementations:**
 
-- **DetectChanges**
-  - `fn is_added(self: &Self) -> bool`
-  - `fn is_changed(self: &Self) -> bool`
-  - `fn is_added_after(self: &Self, other: Tick) -> bool`
-  - `fn is_changed_after(self: &Self, other: Tick) -> bool`
-  - `fn last_changed(self: &Self) -> Tick`
-  - `fn added(self: &Self) -> Tick`
-  - `fn this_run(self: &Self) -> Tick`
-  - `fn last_run(self: &Self) -> Tick`
-  - `fn changed_by(self: &Self) -> MaybeLocation`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **DetectChangesMut**
   - `fn set_changed(self: & mut Self)`
   - `fn set_added(self: & mut Self)`
@@ -458,6 +446,18 @@ and you want to handle that case yourself.
   - `fn get_param<'w, 's>(component_id: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut T`
+- **DetectChanges**
+  - `fn is_added(self: &Self) -> bool`
+  - `fn is_changed(self: &Self) -> bool`
+  - `fn is_added_after(self: &Self, other: Tick) -> bool`
+  - `fn is_changed_after(self: &Self, other: Tick) -> bool`
+  - `fn last_changed(self: &Self) -> Tick`
+  - `fn added(self: &Self) -> Tick`
+  - `fn this_run(self: &Self) -> Tick`
+  - `fn last_run(self: &Self) -> Tick`
+  - `fn changed_by(self: &Self) -> MaybeLocation`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 
@@ -501,24 +501,10 @@ fn how_many_changed_2(query: Query<Ref<MyComponent>>) {
 - `fn new(value: &'w T, added: &'w Tick, changed: &'w Tick, last_run: Tick, this_run: Tick, caller: MaybeLocation<&'w &'static Location<'static>>) -> Ref<'w, T>` - Create a new `Ref` using provided values.
 - `fn set_ticks(self: & mut Self, last_run: Tick, this_run: Tick)` - Overwrite the `last_run` and `this_run` tick that are used for change detection.
 
-**Traits:** ReadOnlyQueryData, IterQueryData, Copy, SingleEntityQueryData, ArchetypeQueryData
+**Traits:** IterQueryData, Copy, SingleEntityQueryData, ArchetypeQueryData, ReadOnlyQueryData
 
 **Trait Implementations:**
 
-- **ReleaseStateQueryData**
-  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
-- **ContiguousQueryData**
-  - `fn fetch_contiguous<'w, 's>(_state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entities: &'w [Entity], range: Range<u32>) -> <Self as >::Contiguous`
-- **DetectChanges**
-  - `fn is_added(self: &Self) -> bool`
-  - `fn is_changed(self: &Self) -> bool`
-  - `fn is_added_after(self: &Self, other: Tick) -> bool`
-  - `fn is_changed_after(self: &Self, other: Tick) -> bool`
-  - `fn last_changed(self: &Self) -> Tick`
-  - `fn added(self: &Self) -> Tick`
-  - `fn this_run(self: &Self) -> Tick`
-  - `fn last_run(self: &Self) -> Tick`
-  - `fn changed_by(self: &Self) -> MaybeLocation`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **From**
@@ -546,6 +532,20 @@ fn how_many_changed_2(query: Query<Ref<MyComponent>>) {
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **ReleaseStateQueryData**
+  - `fn release_state<'w>(item: <Self as >::Item) -> <Self as >::Item`
+- **ContiguousQueryData**
+  - `fn fetch_contiguous<'w, 's>(_state: &'s <Self as >::State, fetch: & mut <Self as >::Fetch, entities: &'w [Entity], range: Range<u32>) -> <Self as >::Contiguous`
+- **DetectChanges**
+  - `fn is_added(self: &Self) -> bool`
+  - `fn is_changed(self: &Self) -> bool`
+  - `fn is_added_after(self: &Self, other: Tick) -> bool`
+  - `fn is_changed_after(self: &Self, other: Tick) -> bool`
+  - `fn last_changed(self: &Self) -> Tick`
+  - `fn added(self: &Self) -> Tick`
+  - `fn this_run(self: &Self) -> Tick`
+  - `fn last_run(self: &Self) -> Tick`
+  - `fn changed_by(self: &Self) -> MaybeLocation`
 
 
 
@@ -579,12 +579,6 @@ and you want to handle that case yourself.
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **SystemParam**
-  - `fn init_state(world: & mut World) -> <Self as >::State`
-  - `fn init_access(component_id: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, world: & mut World)`
-  - `fn get_param<'w, 's>(component_id: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 - **DetectChanges**
   - `fn is_added(self: &Self) -> bool`
   - `fn is_changed(self: &Self) -> bool`
@@ -601,6 +595,12 @@ and you want to handle that case yourself.
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **From**
   - `fn from(res: ResMut<'w, T>) -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **SystemParam**
+  - `fn init_state(world: & mut World) -> <Self as >::State`
+  - `fn init_access(component_id: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, world: & mut World)`
+  - `fn get_param<'w, 's>(component_id: &'s  mut <Self as >::State, system_meta: &SystemMeta, world: UnsafeWorldCell<'w>, change_tick: Tick) -> Result<<Self as >::Item, SystemParamValidationError>`
 
 
 
@@ -636,10 +636,6 @@ and you want to handle that case yourself.
 
 **Trait Implementations:**
 
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut T`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **DetectChangesMut**
   - `fn set_changed(self: & mut Self)`
   - `fn set_added(self: & mut Self)`
@@ -666,6 +662,10 @@ and you want to handle that case yourself.
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &T`
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut T`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 

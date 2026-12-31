@@ -212,8 +212,6 @@ An [`Access`] combined with an `offset` for more helpful error reporting.
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Struct**
   - `fn field(self: &Self, name: &str) -> ::core::option::Option<&dyn bevy_reflect::PartialReflect>`
   - `fn field_mut(self: & mut Self, name: &str) -> ::core::option::Option<& mut dyn bevy_reflect::PartialReflect>`
@@ -252,6 +250,8 @@ An [`Access`] combined with an `offset` for more helpful error reporting.
   - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
   - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
   - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **From**
@@ -335,6 +335,10 @@ let my_path = ParsedPath::from(path_elements);
 
 **Trait Implementations:**
 
+- **Index**
+  - `fn index(self: &Self, index: usize) -> &<Self as >::Output`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 - **Typed**
   - `fn type_info() -> &'static bevy_reflect::TypeInfo`
 - **TypePath**
@@ -356,8 +360,6 @@ let my_path = ParsedPath::from(path_elements);
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
 - **From**
   - `fn from(value: [OffsetAccess; N]) -> Self`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Clone**
@@ -394,6 +396,8 @@ let my_path = ParsedPath::from(path_elements);
   - `fn reflect_clone(self: &Self) -> ::core::result::Result<bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>, bevy_reflect::ReflectCloneError>`
 - **From**
   - `fn from(value: [Access<'static>; N]) -> Self`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **TryFrom**
   - `fn try_from(value: &'a str) -> Result<Self, <Self as >::Error>`
 - **Reflect**
@@ -404,10 +408,6 @@ let my_path = ParsedPath::from(path_elements);
   - `fn as_reflect(self: &Self) -> &dyn bevy_reflect::Reflect`
   - `fn as_reflect_mut(self: & mut Self) -> & mut dyn bevy_reflect::Reflect`
   - `fn set(self: & mut Self, value: bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>) -> ::core::result::Result<(), bevy_reflect::__macro_exports::alloc_utils::Box<dyn bevy_reflect::Reflect>>`
-- **Index**
-  - `fn index(self: &Self, index: usize) -> &<Self as >::Output`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
 
 
 
@@ -444,16 +444,16 @@ An error returned from a failed path string query.
 
 **Trait Implementations:**
 
+- **Display**
+  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 - **From**
   - `fn from(value: AccessError<'a>) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **Display**
-  - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
 
 
 

@@ -68,26 +68,6 @@ and [`Eq`], and it also implements [`PartialOrd`], [`Ord`], and [`Hash`].
 
 **Trait Implementations:**
 
-- **Serialize**
-  - `fn serialize<T>(self: &Self, serializer: T) -> Result<<T as >::Ok, <T as >::Error>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &[(K2, V2); N]) -> bool`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeTo<usize>) -> & mut Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeInclusive<usize>) -> &Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::Range<usize>) -> & mut Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeToInclusive<usize>) -> & mut Self`
-- **Index**
-  - `fn index(self: &Self, range: ops::RangeTo<usize>) -> &Self`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, range: ops::RangeFrom<usize>) -> & mut Self`
-- **Index**
-  - `fn index(self: &Self, range: ops::Range<usize>) -> &Self`
 - **IndexMut**
   - `fn index_mut(self: & mut Self, range: (Bound<usize>, Bound<usize>)) -> & mut Self`
 - **Index**
@@ -116,6 +96,26 @@ and [`Eq`], and it also implements [`PartialOrd`], [`Ord`], and [`Hash`].
   - `fn index(self: &Self, range: ops::RangeFull) -> &Self`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, other: &Self) -> Option<Ordering>`
+- **Serialize**
+  - `fn serialize<T>(self: &Self, serializer: T) -> Result<<T as >::Ok, <T as >::Error>`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &[(K2, V2); N]) -> bool`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeTo<usize>) -> & mut Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeInclusive<usize>) -> &Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::Range<usize>) -> & mut Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeToInclusive<usize>) -> & mut Self`
+- **Index**
+  - `fn index(self: &Self, range: ops::RangeTo<usize>) -> &Self`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, range: ops::RangeFrom<usize>) -> & mut Self`
+- **Index**
+  - `fn index(self: &Self, range: ops::Range<usize>) -> &Self`
 
 
 

@@ -31,16 +31,16 @@ A enumeration of all error outcomes that might happen when running [`try_apply`]
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(source: ReflectCloneError) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **From**
-  - `fn from(source: ReflectCloneError) -> Self`
+  - `fn from(value: ReflectKindMismatchError) -> Self`
 - **Display**
   - `fn fmt(self: &Self, __formatter: & mut ::core::fmt::Formatter) -> ::core::fmt::Result`
-- **From**
-  - `fn from(value: ReflectKindMismatchError) -> Self`
 - **Error**
-  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private21::Error>`
+  - `fn source(self: &Self) -> ::core::option::Option<&dyn ::thiserror::__private23::Error>`
 
 
 

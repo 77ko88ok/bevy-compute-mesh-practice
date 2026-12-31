@@ -48,12 +48,12 @@ See [`Query::par_iter`], [`MessageReader::par_read`] for more information.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 

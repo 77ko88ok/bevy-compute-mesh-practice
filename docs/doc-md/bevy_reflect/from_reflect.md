@@ -107,10 +107,10 @@ assert_eq!(Foo(123), concrete.take::<Foo>().unwrap());
 
 **Trait Implementations:**
 
-- **CreateTypeData**
-  - `fn create_type_data(_input: ()) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **CreateTypeData**
+  - `fn create_type_data(_input: ()) -> Self`
 
 
 

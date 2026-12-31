@@ -93,16 +93,16 @@ assert_eq!(future::block_on(task), 3);
 - `fn is_finished(self: &Self) -> bool` - Returns `true` if the current task is finished.
 - `fn metadata(self: &Self) -> &M` - Get the metadata associated with this task.
 
-**Traits:** Sync, Send
+**Traits:** Send, Sync
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Drop**
   - `fn drop(self: & mut Self)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

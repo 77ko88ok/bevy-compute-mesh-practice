@@ -104,14 +104,14 @@ impl Future for Flag {
 - `fn wake(self: &Self)` - Calls `wake` on the last `Waker` passed to `register`.
 - `fn take(self: &Self) -> Option<Waker>` - Returns the last `Waker` passed to `register`, so that the user can wake it.
 
-**Traits:** Send, Sync
+**Traits:** Sync, Send
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

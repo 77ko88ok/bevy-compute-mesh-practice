@@ -138,6 +138,8 @@ fn invalid_resource_system(filtered: FilteredResources, res_mut_a: ResMut<A>) { 
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(resources: &'w FilteredResourcesMut<'s>) -> Self`
 - **SystemParam**
   - `fn init_state(_world: & mut World) -> <Self as >::State`
   - `fn init_access(access: &<Self as >::State, system_meta: & mut SystemMeta, system_access: & mut SystemAccess, world: & mut World)`
@@ -150,8 +152,6 @@ fn invalid_resource_system(filtered: FilteredResources, res_mut_a: ResMut<A>) { 
   - `fn from(resources: FilteredResourcesMut<'w, 's>) -> Self`
 - **From**
   - `fn from(value: &'w  mut World) -> Self`
-- **From**
-  - `fn from(resources: &'w FilteredResourcesMut<'s>) -> Self`
 
 
 

@@ -395,7 +395,7 @@ for more details.
 - `fn get_owned(self: Arc<Self>, key: usize) -> Option<OwnedRef<T, C>>` - Return an owned reference to the value associated with the given key.
 - `fn clear(self: &Self, key: usize) -> bool` - Remove the value using the storage associated with the given key from the pool, returning
 
-**Traits:** Send, Sync
+**Traits:** Sync, Send
 
 **Trait Implementations:**
 
@@ -462,16 +462,16 @@ mutably.
 
 **Trait Implementations:**
 
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **PartialEq**
   - `fn eq(self: &Self, other: &T) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Drop**
   - `fn drop(self: & mut Self)`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 

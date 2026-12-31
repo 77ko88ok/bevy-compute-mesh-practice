@@ -201,14 +201,14 @@ offset as less than or equal to its end offset.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -357,7 +357,7 @@ to create a span where `start > end`.
 - `fn contains(self: &Self, offset: usize) -> bool` - Returns true when the given offset is contained within this span.
 - `fn offset(self: &Self, offset: usize) -> Span` - Returns a new span with `offset` added to this span's `start` and `end`
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 

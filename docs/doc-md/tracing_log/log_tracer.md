@@ -49,14 +49,14 @@ A simple "logger" that converts all log records into `tracing` `Event`s.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Log**
   - `fn enabled(self: &Self, metadata: &log::Metadata) -> bool`
   - `fn log(self: &Self, record: &log::Record)`
   - `fn flush(self: &Self)`
 - **Default**
   - `fn default() -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

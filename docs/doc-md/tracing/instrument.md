@@ -51,6 +51,7 @@ trait's documentation for details.
 
 **Methods:**
 
+- `fn span_and_inner_pin_mut(self: Pin<& mut Self>) -> (& mut Span, Pin<& mut T>)` - Get both a mutable reference to the `Span` that this type is
 - `fn span(self: &Self) -> &Span` - Borrows the `Span` that this type is instrumented by.
 - `fn span_mut(self: & mut Self) -> & mut Span` - Mutably borrows the `Span` that this type is instrumented by.
 - `fn inner(self: &Self) -> &T` - Borrows the wrapped type.
@@ -61,14 +62,14 @@ trait's documentation for details.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Drop**
   - `fn drop(self: & mut Self)`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

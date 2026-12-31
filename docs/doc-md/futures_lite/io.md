@@ -100,6 +100,14 @@ async_reader.read_to_string(&mut contents).await?;
 
 **Trait Implementations:**
 
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Ord**
+  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **AsyncWrite**
@@ -114,14 +122,6 @@ async_reader.read_to_string(&mut contents).await?;
 - **AsyncRead**
   - `fn poll_read(self: Pin<& mut Self>, _: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
   - `fn poll_read_vectored(self: Pin<& mut Self>, _: & mut Context, bufs: & mut [IoSliceMut]) -> Poll<Result<usize>>`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Ord**
-  - `fn cmp(self: &Self, other: &Self) -> $crate::cmp::Ordering`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, other: &Self) -> $crate::option::Option<$crate::cmp::Ordering>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -213,6 +213,15 @@ poll_fn(|cx| poll_for_io(cx)).await;
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **BorrowMut**
+  - `fn borrow_mut(self: & mut Self) -> & mut T`
+- **AsRef**
+  - `fn as_ref(self: &Self) -> &T`
+- **Read**
+  - `fn read(self: & mut Self, buf: & mut [u8]) -> Result<usize>`
+  - `fn read_vectored(self: & mut Self, bufs: & mut [IoSliceMut]) -> Result<usize>`
 - **AsMut**
   - `fn as_mut(self: & mut Self) -> & mut T`
 - **Borrow**
@@ -223,15 +232,6 @@ poll_fn(|cx| poll_for_io(cx)).await;
   - `fn write(self: & mut Self, buf: &[u8]) -> Result<usize>`
   - `fn write_vectored(self: & mut Self, bufs: &[IoSlice]) -> Result<usize>`
   - `fn flush(self: & mut Self) -> Result<()>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **BorrowMut**
-  - `fn borrow_mut(self: & mut Self) -> & mut T`
-- **AsRef**
-  - `fn as_ref(self: &Self) -> &T`
-- **Read**
-  - `fn read(self: & mut Self, buf: & mut [u8]) -> Result<usize>`
-  - `fn read_vectored(self: & mut Self, bufs: & mut [IoSliceMut]) -> Result<usize>`
 
 
 
@@ -350,6 +350,11 @@ blocking_reader.read_to_string(&mut contents)?;
 
 **Trait Implementations:**
 
+- **Read**
+  - `fn read(self: & mut Self, buf: & mut [u8]) -> Result<usize>`
+- **BufRead**
+  - `fn fill_buf(self: & mut Self) -> Result<&[u8]>`
+  - `fn consume(self: & mut Self, amt: usize)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Seek**
@@ -357,11 +362,6 @@ blocking_reader.read_to_string(&mut contents)?;
 - **Write**
   - `fn write(self: & mut Self, buf: &[u8]) -> Result<usize>`
   - `fn flush(self: & mut Self) -> Result<()>`
-- **Read**
-  - `fn read(self: & mut Self, buf: & mut [u8]) -> Result<usize>`
-- **BufRead**
-  - `fn fill_buf(self: & mut Self) -> Result<&[u8]>`
-  - `fn consume(self: & mut Self, amt: usize)`
 
 
 
@@ -434,17 +434,15 @@ reader.read_line(&mut line).await?;
 
 **Methods:**
 
-- `fn new(inner: R) -> BufReader<R>` - Creates a buffered reader with the default buffer capacity.
-- `fn with_capacity(capacity: usize, inner: R) -> BufReader<R>` - Creates a buffered reader with the specified capacity.
 - `fn get_ref(self: &Self) -> &R` - Gets a reference to the underlying reader.
 - `fn get_mut(self: & mut Self) -> & mut R` - Gets a mutable reference to the underlying reader.
 - `fn buffer(self: &Self) -> &[u8]` - Returns a reference to the internal buffer.
 - `fn into_inner(self: Self) -> R` - Unwraps the buffered reader, returning the underlying reader.
+- `fn new(inner: R) -> BufReader<R>` - Creates a buffered reader with the default buffer capacity.
+- `fn with_capacity(capacity: usize, inner: R) -> BufReader<R>` - Creates a buffered reader with the specified capacity.
 
 **Trait Implementations:**
 
-- **AsyncSeek**
-  - `fn poll_seek(self: Pin<& mut Self>, cx: & mut Context, pos: SeekFrom) -> Poll<Result<u64>>` - Seeks to an offset, in bytes, in the underlying reader.
 - **AsyncWrite**
   - `fn poll_write(self: Pin<& mut Self>, cx: & mut Context, buf: &[u8]) -> Poll<Result<usize>>`
   - `fn poll_flush(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Result<()>>`
@@ -457,6 +455,8 @@ reader.read_line(&mut line).await?;
 - **AsyncBufRead**
   - `fn poll_fill_buf<'a>(self: Pin<&'a  mut Self>, cx: & mut Context) -> Poll<Result<&'a [u8]>>`
   - `fn consume(self: Pin<& mut Self>, amt: usize)`
+- **AsyncSeek**
+  - `fn poll_seek(self: Pin<& mut Self>, cx: & mut Context, pos: SeekFrom) -> Poll<Result<u64>>` - Seeks to an offset, in bytes, in the underlying reader.
 
 
 
@@ -581,10 +581,10 @@ Future for the [`AsyncWriteExt::close()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -633,18 +633,6 @@ assert_eq!(bytes, b"Hello");
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **AsyncSeek**
-  - `fn poll_seek(self: Pin<& mut Self>, _: & mut Context, pos: SeekFrom) -> Poll<Result<u64>>`
-- **AsyncWrite**
-  - `fn poll_write(self: Pin<& mut Self>, _: & mut Context, buf: &[u8]) -> Poll<Result<usize>>`
-  - `fn poll_write_vectored(self: Pin<& mut Self>, _: & mut Context, bufs: &[IoSlice]) -> Poll<Result<usize>>`
-  - `fn poll_flush(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<()>>`
-  - `fn poll_close(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Result<()>>`
-- **AsyncRead**
-  - `fn poll_read(self: Pin<& mut Self>, _cx: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
-  - `fn poll_read_vectored(self: Pin<& mut Self>, _: & mut Context, bufs: & mut [IoSliceMut]) -> Poll<Result<usize>>`
 - **AsyncBufRead**
   - `fn poll_fill_buf(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<&[u8]>>`
   - `fn consume(self: Pin<& mut Self>, amt: usize)`
@@ -660,6 +648,18 @@ assert_eq!(bytes, b"Hello");
   - `fn poll_write(self: Pin<& mut Self>, _: & mut Context, buf: &[u8]) -> Poll<Result<usize>>`
   - `fn poll_close(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Result<()>>`
   - `fn poll_flush(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<()>>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **AsyncSeek**
+  - `fn poll_seek(self: Pin<& mut Self>, _: & mut Context, pos: SeekFrom) -> Poll<Result<u64>>`
+- **AsyncWrite**
+  - `fn poll_write(self: Pin<& mut Self>, _: & mut Context, buf: &[u8]) -> Poll<Result<usize>>`
+  - `fn poll_write_vectored(self: Pin<& mut Self>, _: & mut Context, bufs: &[IoSlice]) -> Poll<Result<usize>>`
+  - `fn poll_flush(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<()>>`
+  - `fn poll_close(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Result<()>>`
+- **AsyncRead**
+  - `fn poll_read(self: Pin<& mut Self>, _cx: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
+  - `fn poll_read_vectored(self: Pin<& mut Self>, _: & mut Context, bufs: & mut [IoSliceMut]) -> Poll<Result<usize>>`
 
 
 
@@ -671,13 +671,13 @@ Reader for the [`empty()`] function.
 
 **Trait Implementations:**
 
+- **AsyncRead**
+  - `fn poll_read(self: Pin<& mut Self>, _: & mut Context, _: & mut [u8]) -> Poll<Result<usize>>`
 - **AsyncBufRead**
   - `fn poll_fill_buf<'a>(self: Pin<&'a  mut Self>, _: & mut Context) -> Poll<Result<&'a [u8]>>`
   - `fn consume(self: Pin<& mut Self>, _: usize)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **AsyncRead**
-  - `fn poll_read(self: Pin<& mut Self>, _: & mut Context, _: & mut [u8]) -> Poll<Result<usize>>`
 
 
 
@@ -693,10 +693,10 @@ Future for the [`AsyncBufReadExt::fill_buf()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -712,10 +712,10 @@ Future for the [`AsyncWriteExt::flush()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -768,10 +768,10 @@ Future for the [`AsyncReadExt::read()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -788,11 +788,11 @@ The read half returned by [`split()`].
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **AsyncRead**
   - `fn poll_read(self: Pin<& mut Self>, cx: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
   - `fn poll_read_vectored(self: Pin<& mut Self>, cx: & mut Context, bufs: & mut [IoSliceMut]) -> Poll<Result<usize>>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -808,10 +808,10 @@ Future for the [`AsyncBufReadExt::read_line()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -846,10 +846,10 @@ Future for the [`AsyncReadExt::read_to_string()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -899,10 +899,10 @@ Reader for the [`repeat()`] function.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **AsyncRead**
   - `fn poll_read(self: Pin<& mut Self>, _: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -918,10 +918,10 @@ Future for the [`AsyncSeekExt::seek()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -933,12 +933,12 @@ Writer for the [`sink()`] function.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **AsyncWrite**
   - `fn poll_write(self: Pin<& mut Self>, _: & mut Context, buf: &[u8]) -> Poll<Result<usize>>`
   - `fn poll_flush(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<()>>`
   - `fn poll_close(self: Pin<& mut Self>, _: & mut Context) -> Poll<Result<()>>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -979,13 +979,13 @@ Reader for the [`AsyncReadExt::take()`] method.
 
 **Trait Implementations:**
 
-- **AsyncRead**
-  - `fn poll_read(self: Pin<& mut Self>, cx: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
 - **AsyncBufRead**
   - `fn poll_fill_buf(self: Pin<& mut Self>, cx: & mut Context) -> Poll<Result<&[u8]>>`
   - `fn consume(self: Pin<& mut Self>, amt: usize)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **AsyncRead**
+  - `fn poll_read(self: Pin<& mut Self>, cx: & mut Context, buf: & mut [u8]) -> Poll<Result<usize>>`
 
 
 
@@ -1001,10 +1001,10 @@ Future for the [`AsyncWriteExt::write_all()`] method.
 
 **Trait Implementations:**
 
-- **Future**
-  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Future**
+  - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
 
 
 
@@ -1020,10 +1020,10 @@ Future for the [`AsyncWriteExt::write()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -1061,10 +1061,10 @@ Future for the [`AsyncWriteExt::write_vectored()`] method.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Future**
   - `fn poll(self: Pin<& mut Self>, cx: & mut Context) -> Poll<<Self as >::Output>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

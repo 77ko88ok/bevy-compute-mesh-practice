@@ -73,12 +73,12 @@ needle.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<usize>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

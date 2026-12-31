@@ -77,6 +77,12 @@ assert_eq!(None, value);
   - `fn reflect_partial_cmp(self: &Self, value: &dyn PartialReflect) -> Option<::core::cmp::Ordering>`
   - `fn debug(self: &Self, f: & mut Formatter) -> core::fmt::Result`
   - `fn is_dynamic(self: &Self) -> bool`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Enum**
@@ -91,12 +97,6 @@ assert_eq!(None, value);
   - `fn variant_name(self: &Self) -> &str`
   - `fn variant_index(self: &Self) -> usize`
   - `fn variant_type(self: &Self) -> VariantType`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
 - **Default**
   - `fn default() -> Self`
 

@@ -36,6 +36,8 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Clone**
@@ -43,8 +45,6 @@ See its documentation for more.
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -104,11 +104,11 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -130,8 +130,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
 - **Clone**
@@ -139,6 +137,8 @@ See its documentation for more.
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -162,6 +162,9 @@ This `struct` is created by the [`IndexSet::into_iter`] method
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
 - **ExactSizeIterator**
@@ -177,9 +180,6 @@ This `struct` is created by the [`IndexSet::into_iter`] method
   - `fn collect<C>(self: Self) -> C`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 
 
 
@@ -204,6 +204,9 @@ See its documentation for more.
 
 **Trait Implementations:**
 
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -219,9 +222,6 @@ See its documentation for more.
   - `fn nth(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
   - `fn last(self: Self) -> Option<<Self as >::Item>`
   - `fn collect<C>(self: Self) -> C`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
 
 
 
@@ -244,15 +244,15 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **ExactSizeIterator**
   - `fn len(self: &Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 
 
 
@@ -275,9 +275,6 @@ See its documentation for more.
 
 **Trait Implementations:**
 
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn rfold<B, F>(self: Self, init: B, f: F) -> B`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
@@ -286,6 +283,9 @@ See its documentation for more.
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn rfold<B, F>(self: Self, init: B, f: F) -> B`
 
 
 

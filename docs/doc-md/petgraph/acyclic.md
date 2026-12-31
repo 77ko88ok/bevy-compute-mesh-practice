@@ -57,8 +57,6 @@ a graph type that does not support it or would create a cycle).
 
 **Methods:**
 
-- `fn get_position<'a>(self: &'a Self, id: <G as >::NodeId) -> TopologicalPosition` - Get the position of a node in the topological sort.
-- `fn at_position(self: &Self, pos: TopologicalPosition) -> Option<<G as >::NodeId>` - Get the node at a given position in the topological sort, if it exists.
 - `fn try_from_graph(graph: G) -> Result<Self, Cycle<<G as >::NodeId>>` - Wrap a graph into an acyclic graph.
 - `fn try_add_edge(self: & mut Self, a: <G as >::NodeId, b: <G as >::NodeId, weight: <G as >::EdgeWeight) -> Result<<G as >::EdgeId, AcyclicEdgeError<<G as >::NodeId>>` - Add an edge to the graph using [`Build::add_edge`].
 - `fn try_update_edge(self: & mut Self, a: <G as >::NodeId, b: <G as >::NodeId, weight: <G as >::EdgeWeight) -> Result<<G as >::EdgeId, AcyclicEdgeError<<G as >::NodeId>>` - Add or update an edge in a graph using [`Build::update_edge`].
@@ -72,34 +70,21 @@ a graph type that does not support it or would create a cycle).
 - `fn range<'r, impl RangeBounds<TopologicalPosition> + 'r>(self: &'r Self, range: impl Trait) -> impl Trait` - Get an iterator over the nodes within the range of positions.
 - `fn inner(self: &Self) -> &G` - Get the underlying graph.
 - `fn into_inner(self: Self) -> G` - Consume the `Acyclic` wrapper and return the underlying graph.
+- `fn get_position<'a>(self: &'a Self, id: <G as >::NodeId) -> TopologicalPosition` - Get the position of a node in the topological sort.
+- `fn at_position(self: &Self, pos: TopologicalPosition) -> Option<<G as >::NodeId>` - Get the node at a given position in the topological sort, if it exists.
 
-**Traits:** NodeCompactIndexable, GraphProp, GraphBase, Data
+**Traits:** GraphProp, GraphBase, Data, NodeCompactIndexable
 
 **Trait Implementations:**
 
-- **Visitable**
-  - `fn visit_map(self: &Self) -> <Self as >::Map`
-  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
-- **EdgeCount**
-  - `fn edge_count(self: &Self) -> usize`
-- **NodeIndexable**
-  - `fn node_bound(self: &Self) -> usize`
-  - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
-  - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
 - **NodeCount**
   - `fn node_count(self: &Self) -> usize`
-- **Default**
-  - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **TryFrom**
+  - `fn try_from(graph: StableDiGraph<N, E, Ix>) -> Result<Self, <Self as >::Error>`
 - **Build**
   - `fn add_node(self: & mut Self, weight: <Self as >::NodeWeight) -> <Self as >::NodeId`
   - `fn add_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> Option<<Self as >::EdgeId>`
   - `fn update_edge(self: & mut Self, a: <Self as >::NodeId, b: <Self as >::NodeId, weight: <Self as >::EdgeWeight) -> <Self as >::EdgeId`
-- **TryFrom**
-  - `fn try_from(graph: DiGraph<N, E, Ix>) -> Result<Self, <Self as >::Error>`
-- **TryFrom**
-  - `fn try_from(graph: StableDiGraph<N, E, Ix>) -> Result<Self, <Self as >::Error>`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **DataMapMut**
@@ -107,6 +92,8 @@ a graph type that does not support it or would create a cycle).
   - `fn edge_weight_mut(self: & mut Self, id: <Self as >::EdgeId) -> Option<& mut <Self as >::EdgeWeight>`
 - **Create**
   - `fn with_capacity(nodes: usize, edges: usize) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **DataMap**
   - `fn node_weight(self: &Self, id: <Self as >::NodeId) -> Option<&<Self as >::NodeWeight>`
   - `fn edge_weight(self: &Self, id: <Self as >::EdgeId) -> Option<&<Self as >::EdgeWeight>`
@@ -117,8 +104,21 @@ a graph type that does not support it or would create a cycle).
   - `fn edge_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, a: <Self as >::EdgeId) -> usize`
   - `fn from_index(self: &Self, i: usize) -> <Self as >::EdgeId`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
+- **Visitable**
+  - `fn visit_map(self: &Self) -> <Self as >::Map`
+  - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
+- **EdgeCount**
+  - `fn edge_count(self: &Self) -> usize`
+- **NodeIndexable**
+  - `fn node_bound(self: &Self) -> usize`
+  - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
+  - `fn from_index(self: &Self, i: usize) -> <Self as >::NodeId`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **TryFrom**
+  - `fn try_from(graph: DiGraph<N, E, Ix>) -> Result<Self, <Self as >::Error>`
 
 
 
@@ -138,14 +138,14 @@ An error that can occur during edge addition for acyclic graphs.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **From**
   - `fn from(cycle: Cycle<N>) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 

@@ -21,10 +21,22 @@ Bits from `Features` in array form
 
 **Tuple Struct**: `([u64; 2])`
 
-**Traits:** Eq, Copy, Bits
+**Traits:** Bits, Eq, Copy
 
 **Trait Implementations:**
 
+- **ParseHex**
+  - `fn parse_hex(input: &str) -> Result<Self, ParseError>`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Default**
+  - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **BitOr**
   - `fn bitor(self: Self, other: Self) -> Self`
 - **BitAnd**
@@ -38,19 +50,7 @@ Bits from `Features` in array form
 - **From**
   - `fn from(value: Features) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
-- **ParseHex**
-  - `fn parse_hex(input: &str) -> Result<Self, ParseError>`
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Default**
-  - `fn default() -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 
@@ -76,6 +76,10 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
 
 **Methods:**
 
+- `fn all_webgpu_mask() -> Self` - Mask of all features which are part of the upstream WebGPU standard.
+- `fn all_native_mask() -> Self` - Mask of all features that are only available when targeting native (not web).
+- `fn all_experimental_mask() -> Self` - Mask of all features which are experimental.
+- `fn allowed_vertex_formats_for_blas(self: &Self) -> Vec<VertexFormat>` - Vertex formats allowed for creating and building BLASes
 - `fn bits(self: &Self) -> FeatureBits` - Gets the set flags as a container holding an array of bits.
 - `fn empty() -> Self` - Returns self with no flags set.
 - `fn all() -> Self` - Returns self with all flags set.
@@ -100,19 +104,11 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
 - `fn iter(self: &Self) -> bitflags::iter::Iter<Features>` - Returns an iterator over the set flags.
 - `fn iter_names(self: &Self) -> bitflags::iter::IterNames<Features>` - Returns an iterator over the set flags and their names.
 - `fn as_str(self: &Self) -> Option<&'static str>` - If the argument is a single [`Features`] flag, returns the corresponding
-- `fn all_webgpu_mask() -> Self` - Mask of all features which are part of the upstream WebGPU standard.
-- `fn all_native_mask() -> Self` - Mask of all features that are only available when targeting native (not web).
-- `fn all_experimental_mask() -> Self` - Mask of all features which are experimental.
-- `fn allowed_vertex_formats_for_blas(self: &Self) -> Vec<VertexFormat>` - Vertex formats allowed for creating and building BLASes
 
 **Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **Deserialize**
-  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, other: Self)`
 - **Flags**
   - `fn bits(self: &Self) -> FeatureBits`
   - `fn from_bits_retain(bits: FeatureBits) -> Self`
@@ -142,8 +138,6 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
   - `fn bitand(self: Self, other: Self) -> Self`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self`
-- **From**
-  - `fn from(features_wgpu: FeaturesWGPU) -> Self`
 - **Not**
   - `fn not(self: Self) -> Self`
 - **Sub**
@@ -154,6 +148,12 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
   - `fn default() -> Self`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)`
+- **From**
+  - `fn from(features_wgpu: FeaturesWGPU) -> Self`
+- **Deserialize**
+  - `fn deserialize<D>(deserializer: D) -> Result<Self, <D as >::Error>`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, other: Self)`
 
 
 
@@ -207,56 +207,56 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
 
 **Trait Implementations:**
 
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u64`
-  - `fn from_bits_retain(bits: u64) -> FeaturesWGPU`
-  - `fn all_named() -> FeaturesWGPU`
 - **Binary**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **UpperHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
 - **BitOr**
   - `fn bitor(self: Self, other: FeaturesWGPU) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Default**
+  - `fn default() -> Self`
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
 - **Sub**
   - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
+- **Flags**
+  - `fn bits(self: &Self) -> u64`
+  - `fn from_bits_retain(bits: u64) -> FeaturesWGPU`
+  - `fn all_named() -> FeaturesWGPU`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **BitAnd**
   - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
 
 
 
@@ -306,56 +306,56 @@ https://gpuweb.github.io/gpuweb/#enumdef-gpufeaturename).
 
 **Trait Implementations:**
 
-- **Binary**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **UpperHex**
-  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **BitOr**
-  - `fn bitor(self: Self, other: FeaturesWebGPU) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
-- **BitAndAssign**
-  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
-- **Sub**
-  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Flags**
+  - `fn bits(self: &Self) -> u64`
+  - `fn from_bits_retain(bits: u64) -> FeaturesWebGPU`
+  - `fn all_named() -> FeaturesWebGPU`
 - **FromIterator**
   - `fn from_iter<T>(iterator: T) -> Self` - The bitwise or (`|`) of the bits in each flags value.
 - **LowerHex**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **BitXorAssign**
   - `fn bitxor_assign(self: & mut Self, other: Self)` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 - **BitAnd**
   - `fn bitand(self: Self, other: Self) -> Self` - The bitwise and (`&`) of the bits in `self` and `other`.
-- **Hash**
-  - `fn hash<__H>(self: &Self, state: & mut __H)`
+- **Serialize**
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **Extend**
   - `fn extend<T>(self: & mut Self, iterator: T)` - The bitwise or (`|`) of the bits in each flags value.
 - **IntoIterator**
   - `fn into_iter(self: Self) -> <Self as >::IntoIter`
 - **Octal**
   - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
-- **Default**
-  - `fn default() -> Self`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, other: Self)` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **BitXor**
   - `fn bitxor(self: Self, other: Self) -> Self` - The bitwise exclusive-or (`^`) of the bits in `self` and `other`.
-- **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Hash**
+  - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, other: Self)` - The intersection of `self` with the complement of `other` (`&!`).
 - **Not**
   - `fn not(self: Self) -> Self` - The bitwise negation (`!`) of the bits in `self`, truncating the result.
-- **Flags**
-  - `fn bits(self: &Self) -> u64`
-  - `fn from_bits_retain(bits: u64) -> FeaturesWebGPU`
-  - `fn all_named() -> FeaturesWebGPU`
+- **Binary**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **UpperHex**
+  - `fn fmt(self: &Self, f: & mut $crate::__private::core::fmt::Formatter) -> $crate::__private::core::fmt::Result`
+- **BitOr**
+  - `fn bitor(self: Self, other: FeaturesWebGPU) -> Self` - The bitwise or (`|`) of the bits in `self` and `other`.
+- **Default**
+  - `fn default() -> Self`
+- **BitAndAssign**
+  - `fn bitand_assign(self: & mut Self, other: Self)` - The bitwise and (`&`) of the bits in `self` and `other`.
+- **Sub**
+  - `fn sub(self: Self, other: Self) -> Self` - The intersection of `self` with the complement of `other` (`&!`).
+- **Deserialize**
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 
 
 

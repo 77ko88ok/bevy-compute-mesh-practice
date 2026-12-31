@@ -60,14 +60,6 @@ A list of reflected values.
   - `fn reflect_partial_cmp(self: &Self, value: &dyn PartialReflect) -> Option<::core::cmp::Ordering>`
   - `fn debug(self: &Self, f: & mut Formatter) -> core::fmt::Result`
   - `fn is_dynamic(self: &Self) -> bool`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **FromIterator**
-  - `fn from_iter<I>(values: I) -> Self`
 - **List**
   - `fn get(self: &Self, index: usize) -> Option<&dyn PartialReflect>`
   - `fn get_mut(self: & mut Self, index: usize) -> Option<& mut dyn PartialReflect>`
@@ -78,6 +70,14 @@ A list of reflected values.
   - `fn len(self: &Self) -> usize`
   - `fn iter(self: &Self) -> ListIter`
   - `fn drain(self: & mut Self) -> Vec<Box<dyn PartialReflect>>`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **FromIterator**
+  - `fn from_iter<I>(values: I) -> Self`
 - **FromIterator**
   - `fn from_iter<I>(values: I) -> Self`
 - **IntoIterator**
@@ -167,10 +167,10 @@ A container for compile-time list info.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

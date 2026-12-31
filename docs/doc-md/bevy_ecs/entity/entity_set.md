@@ -155,6 +155,9 @@ This wrapper can provide an [`EntitySetIterator`] implementation when an instanc
 
 **Methods:**
 
+- `fn into_slice(self: Self) -> &'a  mut UniqueEntityEquivalentSlice<T>` - Views the underlying data as a mutable subslice of the original data.
+- `fn as_slice(self: &Self) -> &UniqueEntityEquivalentSlice<T>` - Views the underlying data as a subslice of the original data.
+- `fn as_slice(self: &Self) -> &UniqueEntityEquivalentSlice<T>` - Returns the remaining items of this iterator as a slice.
 - `fn from_iter_unchecked(iter: I) -> Self` - Constructs a [`UniqueEntityIter`] from an iterator unsafely.
 - `fn from_iter_ref_unchecked(iter: &I) -> &Self` - Constructs a [`UniqueEntityIter`] from an iterator unsafely.
 - `fn from_iter_mut_unchecked(iter: & mut I) -> & mut Self` - Constructs a [`UniqueEntityIter`] from an iterator unsafely.
@@ -167,14 +170,18 @@ This wrapper can provide an [`EntitySetIterator`] implementation when an instanc
 - `fn as_slice(self: &Self) -> &UniqueEntityEquivalentSlice<T>` - Returns an immutable slice of all elements that have not been yielded
 - `fn as_mut_slice(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>` - Returns a mutable slice of all elements that have not been yielded yet.
 - `fn as_slice(self: &Self) -> &'a UniqueEntityEquivalentSlice<T>` - Views the underlying data as a subslice of the original data.
-- `fn into_slice(self: Self) -> &'a  mut UniqueEntityEquivalentSlice<T>` - Views the underlying data as a mutable subslice of the original data.
-- `fn as_slice(self: &Self) -> &UniqueEntityEquivalentSlice<T>` - Views the underlying data as a subslice of the original data.
-- `fn as_slice(self: &Self) -> &UniqueEntityEquivalentSlice<T>` - Returns the remaining items of this iterator as a slice.
 
 **Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
+- **AsMut**
+  - `fn as_mut(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>`
+- **DoubleEndedIterator**
+  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
+  - `fn rfold<B, F>(self: Self, init: B, f: F) -> B`
+  - `fn rfind<P>(self: & mut Self, predicate: P) -> Option<<Self as >::Item>`
 - **AsRef**
   - `fn as_ref(self: &Self) -> &[T]`
 - **Default**
@@ -220,13 +227,6 @@ This wrapper can provide an [`EntitySetIterator`] implementation when an instanc
   - `fn as_ref(self: &Self) -> &UniqueEntityEquivalentSlice<T>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> core::fmt::Result`
-- **AsMut**
-  - `fn as_mut(self: & mut Self) -> & mut UniqueEntityEquivalentSlice<T>`
-- **DoubleEndedIterator**
-  - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn nth_back(self: & mut Self, n: usize) -> Option<<Self as >::Item>`
-  - `fn rfold<B, F>(self: Self, init: B, f: F) -> B`
-  - `fn rfind<P>(self: & mut Self, predicate: P) -> Option<<Self as >::Item>`
 
 
 

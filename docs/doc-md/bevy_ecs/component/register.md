@@ -72,10 +72,10 @@ Use this only if you need to know the id of a component but do not need to modif
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

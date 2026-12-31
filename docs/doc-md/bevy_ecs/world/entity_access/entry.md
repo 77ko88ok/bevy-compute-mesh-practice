@@ -36,11 +36,11 @@ This `enum` can only be constructed from the [`entry`] method on [`EntityWorldMu
 
 **Methods:**
 
-- `fn and_modify<F>(self: Self, f: F) -> Self` - Provides in-place mutable access to an occupied entry.
-- `fn or_default(self: Self) -> OccupiedComponentEntry<'w, 'a, T>` - Ensures the entry has this component by inserting the default value if empty, and
 - `fn insert_entry(self: Self, component: T) -> OccupiedComponentEntry<'w, 'a, T>` - Replaces the component of the entry, and returns an [`OccupiedComponentEntry`].
 - `fn or_insert(self: Self, default: T) -> OccupiedComponentEntry<'w, 'a, T>` - Ensures the entry has this component by inserting the given default if empty, and
 - `fn or_insert_with<F>(self: Self, default: F) -> OccupiedComponentEntry<'w, 'a, T>` - Ensures the entry has this component by inserting the result of the default function if
+- `fn and_modify<F>(self: Self, f: F) -> Self` - Provides in-place mutable access to an occupied entry.
+- `fn or_default(self: Self) -> OccupiedComponentEntry<'w, 'a, T>` - Ensures the entry has this component by inserting the default value if empty, and
 
 
 
@@ -59,11 +59,11 @@ The contained entity must have the component type parameter if we have this stru
 
 **Methods:**
 
+- `fn get_mut(self: & mut Self) -> Mut<T>` - Gets a mutable reference to the component in the entry.
+- `fn into_mut(self: Self) -> Mut<'a, T>` - Converts the [`OccupiedComponentEntry`] into a mutable reference to the value in the entry with
 - `fn get(self: &Self) -> &T` - Gets a reference to the component in the entry.
 - `fn insert(self: & mut Self, component: T)` - Replaces the component of the entry.
 - `fn take(self: Self) -> T` - Removes the component from the entry and returns it.
-- `fn get_mut(self: & mut Self) -> Mut<T>` - Gets a mutable reference to the component in the entry.
-- `fn into_mut(self: Self) -> Mut<'a, T>` - Converts the [`OccupiedComponentEntry`] into a mutable reference to the value in the entry with
 
 
 

@@ -26,8 +26,6 @@ information.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
@@ -36,6 +34,8 @@ information.
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn count(self: Self) -> usize`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut ::std::fmt::Formatter) -> ::std::fmt::Result`
 
 
 

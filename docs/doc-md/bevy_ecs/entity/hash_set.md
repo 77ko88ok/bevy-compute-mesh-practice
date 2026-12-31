@@ -40,18 +40,18 @@ This struct is created by the [`drain`] method on [`EntityEquivalentHashSet`]. S
 - `fn from_drain_unchecked<S>(drain: hash_set::Drain<'a, K>) -> Drain<'a, K, S>` - Constructs a [`Drain<'a, K, S>`] from a [`hash_set::Drain<'a, K>`] unsafely.
 - `fn into_inner(self: Self) -> hash_set::Drain<'a, K>` - Returns the inner [`Drain`](hash_set::Drain).
 
-**Traits:** EntitySetIterator, FusedIterator, ExactSizeIterator
+**Traits:** FusedIterator, ExactSizeIterator, EntitySetIterator
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -81,6 +81,32 @@ A [`HashSet`] pre-configured to use [`EntityHash`] hashing.
 
 **Trait Implementations:**
 
+- **SubAssign**
+  - `fn sub_assign(self: & mut Self, rhs: &Self)`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **FromIterator**
+  - `fn from_iter<I>(iterable: I) -> Self`
+- **FromEntitySetIterator**
+  - `fn from_entity_set_iter<I>(set_iter: I) -> Self`
+- **DerefMut**
+  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Typed**
+  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
+- **BitXorAssign**
+  - `fn bitxor_assign(self: & mut Self, rhs: &Self)`
+- **TypePath**
+  - `fn type_path() -> &'static str`
+  - `fn short_type_path() -> &'static str`
+  - `fn type_ident() -> ::core::option::Option<&'static str>`
+  - `fn crate_name() -> ::core::option::Option<&'static str>`
+  - `fn module_path() -> ::core::option::Option<&'static str>`
+- **Extend**
+  - `fn extend<I>(self: & mut Self, iter: I)`
+- **From**
+  - `fn from(value: HashSet<K, EntityHash>) -> Self`
 - **PartialReflect**
   - `fn get_represented_type_info(self: &Self) -> ::core::option::Option<&'static bevy_reflect::TypeInfo>`
   - `fn try_apply(self: & mut Self, value: &dyn bevy_reflect::PartialReflect) -> ::core::result::Result<(), bevy_reflect::ApplyError>`
@@ -104,7 +130,7 @@ A [`HashSet`] pre-configured to use [`EntityHash`] hashing.
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **BitOrAssign**
   - `fn bitor_assign(self: & mut Self, rhs: &Self)`
 - **Reflect**
@@ -132,36 +158,10 @@ A [`HashSet`] pre-configured to use [`EntityHash`] hashing.
 - **BitAndAssign**
   - `fn bitand_assign(self: & mut Self, rhs: &Self)`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **GetTypeRegistration**
   - `fn get_type_registration() -> bevy_reflect::TypeRegistration`
   - `fn register_type_dependencies(registry: & mut bevy_reflect::TypeRegistry)`
-- **SubAssign**
-  - `fn sub_assign(self: & mut Self, rhs: &Self)`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **FromIterator**
-  - `fn from_iter<I>(iterable: I) -> Self`
-- **DerefMut**
-  - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
-- **FromEntitySetIterator**
-  - `fn from_entity_set_iter<I>(set_iter: I) -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Typed**
-  - `fn type_info() -> &'static bevy_reflect::TypeInfo`
-- **BitXorAssign**
-  - `fn bitxor_assign(self: & mut Self, rhs: &Self)`
-- **TypePath**
-  - `fn type_path() -> &'static str`
-  - `fn short_type_path() -> &'static str`
-  - `fn type_ident() -> ::core::option::Option<&'static str>`
-  - `fn crate_name() -> ::core::option::Option<&'static str>`
-  - `fn module_path() -> ::core::option::Option<&'static str>`
-- **Extend**
-  - `fn extend<I>(self: & mut Self, iter: I)`
-- **From**
-  - `fn from(value: HashSet<K, EntityHash>) -> Self`
 
 
 
@@ -196,17 +196,17 @@ This struct is created by the [`extract_if`] method on [`EntityEquivalentHashSet
 - `fn from_extract_if_unchecked<S>(extract_if: hash_set::ExtractIf<'a, K, F>) -> ExtractIf<'a, K, F, S>` - Constructs a [`ExtractIf<'a, K, F, S>`] from a [`hash_set::ExtractIf<'a, K, F>`] unsafely.
 - `fn into_inner(self: Self) -> hash_set::ExtractIf<'a, K, F>` - Returns the inner [`ExtractIf`](hash_set::ExtractIf).
 
-**Traits:** FusedIterator, EntitySetIterator
+**Traits:** EntitySetIterator, FusedIterator
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 
@@ -231,20 +231,20 @@ This struct is created by the [`into_iter`] method on [`EntityEquivalentHashSet`
 - `fn from_into_iter_unchecked<S>(into_iter: hash_set::IntoIter<K>) -> IntoIter<K, S>` - Constructs a [`IntoIter<K, S>`] from a [`hash_set::IntoIter<K>`] unsafely.
 - `fn into_inner(self: Self) -> hash_set::IntoIter<K>` - Returns the inner [`IntoIter`](hash_set::IntoIter).
 
-**Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
+**Traits:** EntitySetIterator, FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
   - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
 - **Default**
   - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 
@@ -270,22 +270,22 @@ This struct is created by the [`iter`] method on [`EntityEquivalentHashSet`]. Se
 - `fn from_iter_unchecked<S>(iter: hash_set::Iter<'a, K>) -> Iter<'a, K, S>` - Constructs a [`Iter<'a, K, S>`] from a [`hash_set::Iter<'a, K>`] unsafely.
 - `fn into_inner(self: Self) -> hash_set::Iter<'a, K>` - Returns the inner [`Iter`](hash_set::Iter).
 
-**Traits:** FusedIterator, EntitySetIterator, ExactSizeIterator
+**Traits:** EntitySetIterator, ExactSizeIterator, FusedIterator
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn fold<B, F>(self: Self, init: B, f: F) -> B`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut Formatter) -> fmt::Result`
 
 
 

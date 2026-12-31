@@ -6,40 +6,14 @@
 
 **Functions**
 
-- [`capacity`](#capacity) - Returns the number of elements the table can hold without reallocating.
 - [`entry`](#entry) - Returns an `Entry` for an entry in the table with the given hash
 - [`extract_if`](#extract_if) - Drains elements which are true under the given predicate,
 - [`find_entry`](#find_entry) - Returns an `OccupiedEntry` for an entry in the table with the given hash
-- [`get_bucket`](#get_bucket) - Gets a reference to an entry in the table at the given bucket index,
-- [`get_bucket_entry`](#get_bucket_entry) - Returns an `OccupiedEntry` for the given bucket index in the table,
-- [`get_bucket_mut`](#get_bucket_mut) - Gets a mutable reference to an entry in the table at the given bucket index,
-- [`get_disjoint_mut`](#get_disjoint_mut) - Attempts to get mutable references to `N` values in the map at once.
-- [`iter_buckets`](#iter_buckets) - An iterator producing the `usize` indices of all occupied buckets.
-- [`iter_hash_buckets`](#iter_hash_buckets) - An iterator producing the `usize` indices of all buckets which may match a hash.
+- [`get_many_mut`](#get_many_mut) - Attempts to get mutable references to `N` values in the map at once.
 - [`retain`](#retain) - Retains only the elements specified by the predicate.
 - [`try_reserve`](#try_reserve) - Tries to reserve capacity for at least `additional` more elements to be inserted
 
 ---
-
-## hashbrown::table::HashTable::capacity
-
-*Function*
-
-Returns the number of elements the table can hold without reallocating.
-
-# Examples
-
-```
-use hashbrown::HashTable;
-let table: HashTable<i32> = HashTable::with_capacity(100);
-assert!(table.capacity() >= 100);
-```
-
-```rust
-fn capacity(self: &Self) -> usize
-```
-
-
 
 ## hashbrown::table::HashTable::entry
 
@@ -192,129 +166,7 @@ fn find_entry<impl FnMut(&T) -> bool>(self: & mut Self, hash: u64, eq: impl Trai
 
 
 
-## hashbrown::table::HashTable::get_bucket
-
-*Function*
-
-Gets a reference to an entry in the table at the given bucket index,
-or `None` if it is unoccupied or out of bounds.
-
-# Examples
-
-```
-# #[cfg(feature = "nightly")]
-# fn test() {
-use hashbrown::{HashTable, DefaultHashBuilder};
-use std::hash::BuildHasher;
-
-let mut table = HashTable::new();
-let hasher = DefaultHashBuilder::default();
-let hasher = |val: &_| hasher.hash_one(val);
-table.insert_unique(hasher(&1), (1, 'a'), |val| hasher(&val.0));
-table.insert_unique(hasher(&2), (2, 'b'), |val| hasher(&val.0));
-table.insert_unique(hasher(&3), (3, 'c'), |val| hasher(&val.0));
-
-let index = table.find_bucket_index(hasher(&2), |val| val.0 == 2).unwrap();
-assert_eq!(table.get_bucket(index), Some(&(2, 'b')));
-# }
-# fn main() {
-#     #[cfg(feature = "nightly")]
-#     test()
-# }
-```
-
-```rust
-fn get_bucket(self: &Self, index: usize) -> Option<&T>
-```
-
-
-
-## hashbrown::table::HashTable::get_bucket_entry
-
-*Function*
-
-Returns an `OccupiedEntry` for the given bucket index in the table,
-or `AbsentEntry` if it is unoccupied or out of bounds.
-
-# Examples
-
-```
-# #[cfg(feature = "nightly")]
-# fn test() {
-use hashbrown::{HashTable, DefaultHashBuilder};
-use std::hash::BuildHasher;
-
-let mut table = HashTable::new();
-let hasher = DefaultHashBuilder::default();
-let hasher = |val: &_| hasher.hash_one(val);
-table.insert_unique(hasher(&1), (1, 'a'), |val| hasher(&val.0));
-table.insert_unique(hasher(&2), (2, 'b'), |val| hasher(&val.0));
-table.insert_unique(hasher(&3), (3, 'c'), |val| hasher(&val.0));
-
-let index = table.find_bucket_index(hasher(&2), |val| val.0 == 2).unwrap();
-
-assert!(table.get_bucket_entry(usize::MAX).is_err());
-
-let occupied_entry = table.get_bucket_entry(index).unwrap();
-assert_eq!(occupied_entry.get(), &(2, 'b'));
-assert_eq!(occupied_entry.remove().0, (2, 'b'));
-
-assert!(table.find(hasher(&2), |val| val.0 == 2).is_none());
-# }
-# fn main() {
-#     #[cfg(feature = "nightly")]
-#     test()
-# }
-```
-
-```rust
-fn get_bucket_entry(self: & mut Self, index: usize) -> Result<OccupiedEntry<T, A>, AbsentEntry<T, A>>
-```
-
-
-
-## hashbrown::table::HashTable::get_bucket_mut
-
-*Function*
-
-Gets a mutable reference to an entry in the table at the given bucket index,
-or `None` if it is unoccupied or out of bounds.
-
-# Examples
-
-```
-# #[cfg(feature = "nightly")]
-# fn test() {
-use hashbrown::{HashTable, DefaultHashBuilder};
-use std::hash::BuildHasher;
-
-let mut table = HashTable::new();
-let hasher = DefaultHashBuilder::default();
-let hasher = |val: &_| hasher.hash_one(val);
-table.insert_unique(hasher(&1), (1, 'a'), |val| hasher(&val.0));
-table.insert_unique(hasher(&2), (2, 'b'), |val| hasher(&val.0));
-table.insert_unique(hasher(&3), (3, 'c'), |val| hasher(&val.0));
-
-let index = table.find_bucket_index(hasher(&2), |val| val.0 == 2).unwrap();
-assert_eq!(table.get_bucket(index), Some(&(2, 'b')));
-if let Some((_key, value)) = table.get_bucket_mut(index) {
-    *value = 'B';
-}
-assert_eq!(table.get_bucket(index), Some(&(2, 'B')));
-# }
-# fn main() {
-#     #[cfg(feature = "nightly")]
-#     test()
-# }
-```
-
-```rust
-fn get_bucket_mut(self: & mut Self, index: usize) -> Option<& mut T>
-```
-
-
-
-## hashbrown::table::HashTable::get_disjoint_mut
+## hashbrown::table::HashTable::get_many_mut
 
 *Function*
 
@@ -352,7 +204,7 @@ for (k, v) in [
 }
 
 let keys = ["Athenæum", "Library of Congress"];
-let got = libraries.get_disjoint_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
 assert_eq!(
     got,
     [Some(&mut ("Athenæum", 1807)), Some(&mut ("Library of Congress", 1800))],
@@ -360,7 +212,7 @@ assert_eq!(
 
 // Missing keys result in None
 let keys = ["Athenæum", "New York Public Library"];
-let got = libraries.get_disjoint_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
 assert_eq!(got, [Some(&mut ("Athenæum", 1807)), None]);
 # }
 # fn main() {
@@ -387,7 +239,7 @@ for (k, v) in [
 
 // Duplicate keys result in a panic!
 let keys = ["Athenæum", "Athenæum"];
-let got = libraries.get_disjoint_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
+let got = libraries.get_many_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] == val.0);
 # }
 # fn main() {
 #     #[cfg(feature = "nightly")]
@@ -398,92 +250,7 @@ let got = libraries.get_disjoint_mut(keys.map(|k| hasher(&k)), |i, val| keys[i] 
 ```
 
 ```rust
-fn get_disjoint_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]
-```
-
-
-
-## hashbrown::table::HashTable::iter_buckets
-
-*Function*
-
-An iterator producing the `usize` indices of all occupied buckets.
-
-The order in which the iterator yields indices is unspecified
-and may change in the future.
-
-# Examples
-
-```
-# #[cfg(feature = "nightly")]
-# fn test() {
-use hashbrown::{HashTable, DefaultHashBuilder};
-use std::hash::BuildHasher;
-
-let mut table = HashTable::new();
-let hasher = DefaultHashBuilder::default();
-let hasher = |val: &_| hasher.hash_one(val);
-table.insert_unique(hasher(&"a"), "a", hasher);
-table.insert_unique(hasher(&"b"), "b", hasher);
-
-// Will print in an arbitrary order.
-for index in table.iter_buckets() {
-    println!("{index}: {}", table.get_bucket(index).unwrap());
-}
-# }
-# fn main() {
-#     #[cfg(feature = "nightly")]
-#     test()
-# }
-```
-
-```rust
-fn iter_buckets(self: &Self) -> IterBuckets<T>
-```
-
-
-
-## hashbrown::table::HashTable::iter_hash_buckets
-
-*Function*
-
-An iterator producing the `usize` indices of all buckets which may match a hash.
-
-This iterator may return indices from the table that have a hash value
-different than the one provided. You should always validate the returned
-values before using them.
-
-The order in which the iterator yields indices is unspecified
-and may change in the future.
-
-# Examples
-
-```
-# #[cfg(feature = "nightly")]
-# fn test() {
-use hashbrown::{HashTable, DefaultHashBuilder};
-use std::hash::BuildHasher;
-
-let mut table = HashTable::new();
-let hasher = DefaultHashBuilder::default();
-let hasher = |val: &_| hasher.hash_one(val);
-table.insert_unique(hasher(&"a"), "a", hasher);
-table.insert_unique(hasher(&"a"), "b", hasher);
-table.insert_unique(hasher(&"b"), "c", hasher);
-
-// Will print the indices with "a" and "b" (and possibly "c") in an arbitrary order.
-for index in table.iter_hash_buckets(hasher(&"a")) {
-    println!("{index}: {}", table.get_bucket(index).unwrap());
-}
-# }
-# fn main() {
-#     #[cfg(feature = "nightly")]
-#     test()
-# }
-```
-
-```rust
-fn iter_hash_buckets(self: &Self, hash: u64) -> IterHashBuckets<T>
+fn get_many_mut<const N, impl FnMut(usize, &T) -> bool>(self: & mut Self, hashes: [u64; N], eq: impl Trait) -> [Option<& mut T>; N]
 ```
 
 

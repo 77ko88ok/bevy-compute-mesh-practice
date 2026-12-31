@@ -88,10 +88,10 @@ dropped or [`BufferedChannel::chunk_size`] is reached.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Drop**
   - `fn drop(self: & mut Self)`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -112,12 +112,12 @@ dropped.
 
 **Trait Implementations:**
 
-- **Drop**
-  - `fn drop(self: & mut Self)`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
 - **Deref**
   - `fn deref(self: &Self) -> &<Self as >::Target`
+- **Drop**
+  - `fn drop(self: & mut Self)`
 
 
 

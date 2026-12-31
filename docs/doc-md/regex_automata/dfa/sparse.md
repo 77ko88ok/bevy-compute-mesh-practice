@@ -61,14 +61,6 @@ assert_eq!(expected, dfa.try_search_fwd(&Input::new("foo12345"))?);
 
 **Methods:**
 
-- `fn as_ref<'a>(self: &'a Self) -> DFA<&'a [u8]>` - Cheaply return a borrowed version of this sparse DFA. Specifically, the
-- `fn to_owned(self: &Self) -> DFA<alloc::vec::Vec<u8>>` - Return an owned version of this sparse DFA. Specifically, the DFA
-- `fn start_kind(self: &Self) -> StartKind` - Returns the starting state configuration for this DFA.
-- `fn starts_for_each_pattern(self: &Self) -> bool` - Returns true only if this DFA has starting states for each pattern.
-- `fn byte_classes(self: &Self) -> &ByteClasses` - Returns the equivalence classes that make up the alphabet for this DFA.
-- `fn memory_usage(self: &Self) -> usize` - Returns the memory usage, in bytes, of this DFA.
-- `fn from_bytes(slice: &'a [u8]) -> Result<(DFA<&'a [u8]>, usize), DeserializeError>` - Safely deserialize a sparse DFA with a specific state identifier
-- `fn from_bytes_unchecked(slice: &'a [u8]) -> Result<(DFA<&'a [u8]>, usize), DeserializeError>` - Deserialize a DFA with a specific state identifier representation in
 - `fn new(pattern: &str) -> Result<DFA<Vec<u8>>, BuildError>` - Parse the given regular expression using a default configuration and
 - `fn new_many<P>(patterns: &[P]) -> Result<DFA<Vec<u8>>, BuildError>` - Parse the given regular expressions using a default configuration and
 - `fn always_match() -> Result<DFA<Vec<u8>>, BuildError>` - Create a new DFA that matches every input.
@@ -81,9 +73,19 @@ assert_eq!(expected, dfa.try_search_fwd(&Input::new("foo12345"))?);
 - `fn write_to_native_endian(self: &Self, dst: & mut [u8]) -> Result<usize, SerializeError>` - Serialize this DFA as raw bytes to the given slice, in native endian
 - `fn write_to_len(self: &Self) -> usize` - Return the total number of bytes required to serialize this DFA.
 - `fn set_prefilter(self: & mut Self, prefilter: Option<Prefilter>)` - Set or unset the prefilter attached to this DFA.
+- `fn as_ref<'a>(self: &'a Self) -> DFA<&'a [u8]>` - Cheaply return a borrowed version of this sparse DFA. Specifically, the
+- `fn to_owned(self: &Self) -> DFA<alloc::vec::Vec<u8>>` - Return an owned version of this sparse DFA. Specifically, the DFA
+- `fn start_kind(self: &Self) -> StartKind` - Returns the starting state configuration for this DFA.
+- `fn starts_for_each_pattern(self: &Self) -> bool` - Returns true only if this DFA has starting states for each pattern.
+- `fn byte_classes(self: &Self) -> &ByteClasses` - Returns the equivalence classes that make up the alphabet for this DFA.
+- `fn memory_usage(self: &Self) -> usize` - Returns the memory usage, in bytes, of this DFA.
+- `fn from_bytes(slice: &'a [u8]) -> Result<(DFA<&'a [u8]>, usize), DeserializeError>` - Safely deserialize a sparse DFA with a specific state identifier
+- `fn from_bytes_unchecked(slice: &'a [u8]) -> Result<(DFA<&'a [u8]>, usize), DeserializeError>` - Deserialize a DFA with a specific state identifier representation in
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Automaton**
   - `fn is_special_state(self: &Self, id: StateID) -> bool`
   - `fn is_dead_state(self: &Self, id: StateID) -> bool`
@@ -106,8 +108,6 @@ assert_eq!(expected, dfa.try_search_fwd(&Input::new("foo12345"))?);
   - `fn get_prefilter(self: &Self) -> Option<&Prefilter>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

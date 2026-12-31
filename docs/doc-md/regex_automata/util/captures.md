@@ -106,10 +106,6 @@ assert_eq!(Some(Span::from(8..10)), caps.get_group_by_name("d"));
 
 **Methods:**
 
-- `fn clear(self: & mut Self)` - Clear this `Captures` value.
-- `fn set_pattern(self: & mut Self, pid: Option<PatternID>)` - Set the pattern on this `Captures` value.
-- `fn slots(self: &Self) -> &[Option<NonMaxUsize>]` - Returns the underlying slots, where each slot stores a single offset.
-- `fn slots_mut(self: & mut Self) -> & mut [Option<NonMaxUsize>]` - Returns the underlying slots as a mutable slice, where each slot stores
 - `fn all(group_info: GroupInfo) -> Captures` - Create new storage for the offsets of all matching capturing groups.
 - `fn matches(group_info: GroupInfo) -> Captures` - Create new storage for only the full match spans of a pattern. This
 - `fn empty(group_info: GroupInfo) -> Captures` - Create new storage for only tracking which pattern matched. No offsets
@@ -127,6 +123,10 @@ assert_eq!(Some(Span::from(8..10)), caps.get_group_by_name("d"));
 - `fn interpolate_bytes_into(self: &Self, haystack: &[u8], replacement: &[u8], dst: & mut Vec<u8>)` - Interpolates the capture references in `replacement` with the
 - `fn extract<'h, const N>(self: &Self, haystack: &'h str) -> (&'h str, [&'h str; N])` - This is a convenience routine for extracting the substrings
 - `fn extract_bytes<'h, const N>(self: &Self, haystack: &'h [u8]) -> (&'h [u8], [&'h [u8]; N])` - This is a convenience routine for extracting the substrings
+- `fn clear(self: & mut Self)` - Clear this `Captures` value.
+- `fn set_pattern(self: & mut Self, pid: Option<PatternID>)` - Set the pattern on this `Captures` value.
+- `fn slots(self: &Self) -> &[Option<NonMaxUsize>]` - Returns the underlying slots, where each slot stores a single offset.
+- `fn slots_mut(self: & mut Self) -> & mut [Option<NonMaxUsize>]` - Returns the underlying slots as a mutable slice, where each slot stores
 
 **Trait Implementations:**
 
@@ -362,12 +362,12 @@ assert_eq!(None, info.slots(PatternID::must(1), 1));
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -436,14 +436,14 @@ from which this iterator was created.
 
 **Trait Implementations:**
 
-- **Iterator**
-  - `fn next(self: & mut Self) -> Option<Option<&'a str>>`
-  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-  - `fn count(self: Self) -> usize`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Iterator**
+  - `fn next(self: & mut Self) -> Option<Option<&'a str>>`
+  - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+  - `fn count(self: Self) -> usize`
 
 
 

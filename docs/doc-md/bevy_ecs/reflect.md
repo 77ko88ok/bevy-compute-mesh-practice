@@ -31,18 +31,18 @@ type registrations relevant to a whole app.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
-- **Deref**
-  - `fn deref(self: &Self) -> &<Self as >::Target`
 - **DerefMut**
   - `fn deref_mut(self: & mut Self) -> & mut <Self as >::Target`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
+- **Default**
+  - `fn default() -> Self`
+- **Deref**
+  - `fn deref(self: &Self) -> &<Self as >::Target`
 
 
 

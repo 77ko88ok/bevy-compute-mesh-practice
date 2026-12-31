@@ -46,16 +46,10 @@ this type is serialized/deserialized as the `VAL` const parameter.
 - `fn eq<const OTHER>(self: Self, _other: Bool<OTHER>) -> Result<TypeEq<Bool<VAL>, Bool<OTHER>>, TypeNe<Bool<VAL>, Bool<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: Bool<OTHER>) -> crate::TypeCmp<Bool<VAL>, Bool<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Eq, Copy, ConstMarker
+**Traits:** ConstMarker, Eq, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, _: &Bool<R>) -> Option<core::cmp::Ordering>`
-- **Default**
-  - `fn default() -> Self`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **Ord**
@@ -64,6 +58,12 @@ this type is serialized/deserialized as the `VAL` const parameter.
   - `fn eq(self: &Self, _: &Bool<R>) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, _: &Bool<R>) -> Option<core::cmp::Ordering>`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -90,12 +90,10 @@ this type is serialized/deserialized as the `VAL` const parameter.
 - `fn eq<const OTHER>(self: Self, _other: Char<OTHER>) -> Result<TypeEq<Char<VAL>, Char<OTHER>>, TypeNe<Char<VAL>, Char<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: Char<OTHER>) -> crate::TypeCmp<Char<VAL>, Char<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Eq, ConstMarker, Copy
+**Traits:** Copy, ConstMarker, Eq
 
 **Trait Implementations:**
 
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, _: &Char<R>) -> Option<core::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, _: &Char<R>) -> bool`
 - **Clone**
@@ -108,6 +106,8 @@ this type is serialized/deserialized as the `VAL` const parameter.
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, _: &Char<R>) -> Option<core::cmp::Ordering>`
 
 
 
@@ -147,12 +147,10 @@ assert_eq!(serde_json::to_string(&I128::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: I128<OTHER>) -> Result<TypeEq<I128<VAL>, I128<OTHER>>, TypeNe<I128<VAL>, I128<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: I128<OTHER>) -> crate::TypeCmp<I128<VAL>, I128<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** ConstMarker, Copy, Eq
+**Traits:** Copy, ConstMarker, Eq
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
@@ -165,6 +163,8 @@ assert_eq!(serde_json::to_string(&I128::<92>).unwrap(), "92");
   - `fn clone(self: &Self) -> Self`
 - **Ord**
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -208,8 +208,6 @@ assert_eq!(serde_json::to_string(&I16::<92>).unwrap(), "92");
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, _: &I16<R>) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Ord**
@@ -222,6 +220,8 @@ assert_eq!(serde_json::to_string(&I16::<92>).unwrap(), "92");
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, _: &I16<R>) -> Option<core::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, _: &I16<R>) -> bool`
 
 
 
@@ -265,10 +265,6 @@ assert_eq!(serde_json::to_string(&I32::<92>).unwrap(), "92");
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, _: &I32<R>) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Ord**
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
@@ -279,6 +275,10 @@ assert_eq!(serde_json::to_string(&I32::<92>).unwrap(), "92");
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, _: &I32<R>) -> Option<core::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, _: &I32<R>) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -322,10 +322,6 @@ assert_eq!(serde_json::to_string(&I64::<92>).unwrap(), "92");
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
@@ -336,6 +332,10 @@ assert_eq!(serde_json::to_string(&I64::<92>).unwrap(), "92");
   - `fn eq(self: &Self, _: &I64<R>) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -375,14 +375,10 @@ assert_eq!(serde_json::to_string(&I8::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: I8<OTHER>) -> Result<TypeEq<I8<VAL>, I8<OTHER>>, TypeNe<I8<VAL>, I8<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: I8<OTHER>) -> crate::TypeCmp<I8<VAL>, I8<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Eq, ConstMarker, Copy
+**Traits:** ConstMarker, Copy, Eq
 
 **Trait Implementations:**
 
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, _: &I8<R>) -> Option<core::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, _: &I8<R>) -> bool`
 - **Clone**
@@ -393,6 +389,10 @@ assert_eq!(serde_json::to_string(&I8::<92>).unwrap(), "92");
   - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, _: &I8<R>) -> Option<core::cmp::Ordering>`
 
 
 
@@ -432,12 +432,10 @@ assert_eq!(serde_json::to_string(&Isize::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: Isize<OTHER>) -> Result<TypeEq<Isize<VAL>, Isize<OTHER>>, TypeNe<Isize<VAL>, Isize<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: Isize<OTHER>) -> crate::TypeCmp<Isize<VAL>, Isize<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** ConstMarker, Copy, Eq
+**Traits:** ConstMarker, Eq, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
@@ -450,6 +448,8 @@ assert_eq!(serde_json::to_string(&Isize::<92>).unwrap(), "92");
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -489,12 +489,10 @@ assert_eq!(serde_json::to_string(&U128::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: U128<OTHER>) -> Result<TypeEq<U128<VAL>, U128<OTHER>>, TypeNe<U128<VAL>, U128<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: U128<OTHER>) -> crate::TypeCmp<U128<VAL>, U128<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Copy, Eq, ConstMarker
+**Traits:** Eq, ConstMarker, Copy
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
@@ -507,6 +505,8 @@ assert_eq!(serde_json::to_string(&U128::<92>).unwrap(), "92");
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 
 
 
@@ -546,16 +546,10 @@ assert_eq!(serde_json::to_string(&U16::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: U16<OTHER>) -> Result<TypeEq<U16<VAL>, U16<OTHER>>, TypeNe<U16<VAL>, U16<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: U16<OTHER>) -> crate::TypeCmp<U16<VAL>, U16<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** ConstMarker, Copy, Eq
+**Traits:** Copy, Eq, ConstMarker
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, _: &U16<R>) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Ord**
-  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
   - `fn default() -> Self`
 - **Debug**
@@ -564,6 +558,12 @@ assert_eq!(serde_json::to_string(&U16::<92>).unwrap(), "92");
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, _: &U16<R>) -> Option<core::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, _: &U16<R>) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 
 
 
@@ -603,14 +603,10 @@ assert_eq!(serde_json::to_string(&U32::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: U32<OTHER>) -> Result<TypeEq<U32<VAL>, U32<OTHER>>, TypeNe<U32<VAL>, U32<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: U32<OTHER>) -> crate::TypeCmp<U32<VAL>, U32<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Copy, ConstMarker, Eq
+**Traits:** Copy, Eq, ConstMarker
 
 **Trait Implementations:**
 
-- **Ord**
-  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
 - **Hash**
@@ -621,6 +617,10 @@ assert_eq!(serde_json::to_string(&U32::<92>).unwrap(), "92");
   - `fn eq(self: &Self, _: &U32<R>) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Ord**
+  - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -660,7 +660,7 @@ assert_eq!(serde_json::to_string(&U64::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: U64<OTHER>) -> Result<TypeEq<U64<VAL>, U64<OTHER>>, TypeNe<U64<VAL>, U64<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: U64<OTHER>) -> crate::TypeCmp<U64<VAL>, U64<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Copy, ConstMarker, Eq
+**Traits:** Copy, Eq, ConstMarker
 
 **Trait Implementations:**
 
@@ -717,14 +717,10 @@ assert_eq!(serde_json::to_string(&U8::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: U8<OTHER>) -> Result<TypeEq<U8<VAL>, U8<OTHER>>, TypeNe<U8<VAL>, U8<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: U8<OTHER>) -> crate::TypeCmp<U8<VAL>, U8<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** ConstMarker, Copy, Eq
+**Traits:** Copy, ConstMarker, Eq
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, _: &U8<R>) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Ord**
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
@@ -735,6 +731,10 @@ assert_eq!(serde_json::to_string(&U8::<92>).unwrap(), "92");
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **PartialOrd**
   - `fn partial_cmp(self: &Self, _: &U8<R>) -> Option<core::cmp::Ordering>`
+- **PartialEq**
+  - `fn eq(self: &Self, _: &U8<R>) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -774,16 +774,10 @@ assert_eq!(serde_json::to_string(&Usize::<92>).unwrap(), "92");
 - `fn eq<const OTHER>(self: Self, _other: Usize<OTHER>) -> Result<TypeEq<Usize<VAL>, Usize<OTHER>>, TypeNe<Usize<VAL>, Usize<OTHER>>>` - Compares `self` and `other` for equality.
 - `fn equals<const OTHER>(self: Self, _other: Usize<OTHER>) -> crate::TypeCmp<Usize<VAL>, Usize<OTHER>>` - Compares `self` and `other` for equality.
 
-**Traits:** Copy, Eq, ConstMarker
+**Traits:** ConstMarker, Copy, Eq
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
-- **Hash**
-  - `fn hash<H>(self: &Self, state: & mut H)`
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, _: &Usize<R>) -> Option<core::cmp::Ordering>`
 - **PartialEq**
   - `fn eq(self: &Self, _: &Usize<R>) -> bool`
 - **Clone**
@@ -792,6 +786,12 @@ assert_eq!(serde_json::to_string(&Usize::<92>).unwrap(), "92");
   - `fn cmp(self: &Self, _: &Self) -> core::cmp::Ordering`
 - **Default**
   - `fn default() -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, fmt: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Hash**
+  - `fn hash<H>(self: &Self, state: & mut H)`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, _: &Usize<R>) -> Option<core::cmp::Ordering>`
 
 
 

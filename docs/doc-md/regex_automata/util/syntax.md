@@ -65,12 +65,12 @@ are instead provided here as one cohesive unit.
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Config`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

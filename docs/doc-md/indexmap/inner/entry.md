@@ -42,12 +42,12 @@ It is part of the [`Entry`] enum.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **From**
   - `fn from(other: IndexedEntry<'a, K, V>) -> Self`
 - **MutableEntryKey**
   - `fn key_mut(self: & mut Self) -> & mut <Self as >::Key`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

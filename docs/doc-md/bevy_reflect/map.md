@@ -36,6 +36,8 @@ An unordered mapping between reflected values.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Map**
   - `fn get(self: &Self, key: &dyn PartialReflect) -> Option<&dyn PartialReflect>`
   - `fn get_mut(self: & mut Self, key: &dyn PartialReflect) -> Option<& mut dyn PartialReflect>`
@@ -76,8 +78,6 @@ An unordered mapping between reflected values.
   - `fn module_path() -> ::core::option::Option<&'static str>`
 - **FromIterator**
   - `fn from_iter<I>(items: I) -> Self`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -160,10 +160,10 @@ A container for compile-time map info.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

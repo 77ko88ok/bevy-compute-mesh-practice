@@ -36,17 +36,17 @@ A builder that creates a new task.
 
 - `fn new() -> Builder<()>` - Creates a new task builder.
 - `fn metadata<M>(self: Self, metadata: M) -> Builder<M>` - Adds metadata to the task.
+- `fn spawn_unchecked<'a, F, Fut, S>(self: Self, future: F, schedule: S) -> (Runnable<M>, Task<<Fut as >::Output, M>)` - Creates a new task without [`Send`], [`Sync`], and `'static` bounds.
 - `fn propagate_panic(self: Self, propagate_panic: bool) -> Builder<M>` - Propagates panics that occur in the task.
 - `fn spawn<F, Fut, S>(self: Self, future: F, schedule: S) -> (Runnable<M>, Task<<Fut as >::Output, M>)` - Creates a new task.
 - `fn spawn_local<F, Fut, S>(self: Self, future: F, schedule: S) -> (Runnable<M>, Task<<Fut as >::Output, M>)` - Creates a new thread-local task.
-- `fn spawn_unchecked<'a, F, Fut, S>(self: Self, future: F, schedule: S) -> (Runnable<M>, Task<<Fut as >::Output, M>)` - Creates a new task without [`Send`], [`Sync`], and `'static` bounds.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -99,6 +99,7 @@ assert_eq!(smol::future::block_on(task), 3);
 **Methods:**
 
 - `fn metadata(self: &Self) -> &M` - Get the metadata associated with this task.
+- `fn is_cancelled(self: &Self) -> bool` - Returns `true` if the [`Task`] handle has been dropped or cancelled.
 - `fn schedule(self: Self)` - Schedules the task.
 - `fn run(self: Self) -> bool` - Runs the task by polling its future.
 - `fn waker(self: &Self) -> Waker` - Returns a waker associated with this task.
@@ -237,12 +238,12 @@ let (runnable, task) = async_task::spawn(future, WithInfo(schedule));
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from(value: F) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Schedule**
   - `fn schedule(self: &Self, runnable: Runnable<M>, info: ScheduleInfo)`
+- **From**
+  - `fn from(value: F) -> Self`
 
 
 

@@ -26,11 +26,11 @@ An iterator that moves out of a `ThreadLocal`.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<T>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -70,11 +70,11 @@ Mutable iterator over the contents of a `ThreadLocal`.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<&'a  mut T>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

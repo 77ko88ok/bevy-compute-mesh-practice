@@ -21,7 +21,7 @@ Raw display handle for OpenHarmony.
 
 - `fn new() -> Self` - Create a new empty display handle.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 

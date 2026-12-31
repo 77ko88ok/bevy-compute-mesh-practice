@@ -70,14 +70,14 @@ target—is disabled by default.
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
-- **Default**
-  - `fn default() -> Self`
 
 
 
@@ -96,10 +96,10 @@ The default [`FormatFields`] implementation.
 
 - **Default**
   - `fn default() -> Self`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **MakeVisitor**
   - `fn make_visitor(self: &Self, target: Writer<'a>) -> <Self as >::Visitor`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -123,12 +123,12 @@ The [visitor] produced by [`DefaultFields`]'s [`MakeVisitor`] implementation.
 
 - **VisitFmt**
   - `fn writer(self: & mut Self) -> & mut dyn fmt::Write`
+- **VisitOutput**
+  - `fn finish(self: Self) -> fmt::Result`
 - **Visit**
   - `fn record_str(self: & mut Self, field: &Field, value: &str)`
   - `fn record_error(self: & mut Self, field: &Field, value: &dyn std::error::Error)`
   - `fn record_debug(self: & mut Self, field: &Field, value: &dyn fmt::Debug)`
-- **VisitOutput**
-  - `fn finish(self: Self) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
@@ -173,10 +173,10 @@ The [visitor] produced by [`FieldFn`]'s [`MakeVisitor`] implementation.
 
 **Trait Implementations:**
 
-- **Visit**
-  - `fn record_debug(self: & mut Self, field: &Field, value: &dyn fmt::Debug)`
 - **VisitOutput**
   - `fn finish(self: Self) -> fmt::Result`
+- **Visit**
+  - `fn record_debug(self: & mut Self, field: &Field, value: &dyn fmt::Debug)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **VisitFmt**

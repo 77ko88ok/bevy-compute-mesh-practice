@@ -34,12 +34,12 @@ their behavior is identical.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Builder`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -119,8 +119,6 @@ It is also possible to implement your own version of `try_find`. See the
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Automaton**
   - `fn start_state(self: &Self, anchored: Anchored) -> Result<StateID, MatchError>`
   - `fn next_state(self: &Self, anchored: Anchored, sid: StateID, byte: u8) -> StateID`
@@ -139,6 +137,8 @@ It is also possible to implement your own version of `try_find`. See the
   - `fn prefilter(self: &Self) -> Option<&Prefilter>`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut core::fmt::Formatter) -> core::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

@@ -208,12 +208,12 @@ Specifies miscellaneous settings for schedule construction.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -247,18 +247,18 @@ Policy to use when removing systems.
 - `RemoveSetAndSystemsAllowBreakages` - Remove the set and any systems in the set.
 - `RemoveSystemsOnlyAllowBreakages` - Remove only the systems in the set.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -278,6 +278,7 @@ The order isn't optimized; calling `ScheduleGraph::build_schedule` will return a
 
 **Methods:**
 
+- `fn get_node_name(self: &Self, id: &NodeId) -> String` - Returns the name of the node with the given [`NodeId`]. Resolves
 - `fn new() -> Self` - Creates an empty [`ScheduleGraph`] with default settings.
 - `fn hierarchy(self: &Self) -> &Dag<NodeId>` - Returns the [`Dag`] of the hierarchy.
 - `fn dependency(self: &Self) -> &Dag<NodeId>` - Returns the [`Dag`] of the dependencies in the schedule.
@@ -286,7 +287,6 @@ The order isn't optimized; calling `ScheduleGraph::build_schedule` will return a
 - `fn remove_systems_in_set<M, impl IntoSystemSet<M>>(self: & mut Self, system_set: impl Trait, policy: ScheduleCleanupPolicy) -> Result<usize, ScheduleError>` - Remove all systems in a set and any dependencies on those systems and set.
 - `fn initialize(self: & mut Self, world: & mut World)` - Initializes any newly-added systems and conditions by calling
 - `fn build_schedule(self: & mut Self, world: & mut World, ignored_ambiguities: &BTreeSet<ComponentId>) -> Result<(SystemSchedule, ScheduleBuildMetadata), ScheduleBuildError>` - Builds an execution-optimized [`SystemSchedule`] from the current state
-- `fn get_node_name(self: &Self, id: &NodeId) -> String` - Returns the name of the node with the given [`NodeId`]. Resolves
 
 **Trait Implementations:**
 
@@ -354,12 +354,12 @@ Resource that stores [`Schedule`]s mapped to [`ScheduleLabel`]s excluding the cu
 
 **Trait Implementations:**
 
+- **Default**
+  - `fn default() -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
-- **Default**
-  - `fn default() -> Self`
 
 
 

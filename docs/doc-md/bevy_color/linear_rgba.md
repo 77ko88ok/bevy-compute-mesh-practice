@@ -56,28 +56,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 
 **Trait Implementations:**
 
-- **Mul**
-  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
-- **Neg**
-  - `fn neg(self: Self) -> <Self as >::Output`
-- **From**
-  - `fn from(_: Xyza) -> Self`
-- **From**
-  - `fn from(value: Oklcha) -> Self`
-- **From**
-  - `fn from(value: Okhwba) -> Self`
-- **Sub**
-  - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
-- **From**
-  - `fn from(value: Okhsla) -> Self`
-- **Add**
-  - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
-- **Mix**
-  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
-- **From**
-  - `fn from(value: Lcha) -> Self`
 - **ColorToComponents**
   - `fn to_f32_array(self: Self) -> [f32; 4]`
   - `fn to_f32_array_no_alpha(self: Self) -> [f32; 3]`
@@ -122,8 +100,6 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn to_dynamic_struct(self: &Self) -> ::core::result::Result<bevy_reflect::structs::DynamicStruct, bevy_reflect::ReflectCloneError>`
 - **From**
   - `fn from(value: Hsva) -> Self`
-- **EuclideanDistance**
-  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **From**
   - `fn from(value: Hwba) -> Self`
 - **Typed**
@@ -145,9 +121,11 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
 - **From**
   - `fn from(value: Oklaba) -> Self`
 - **Deserialize**
-  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private229::Result<Self, <__D as >::Error>`
+  - `fn deserialize<__D>(__deserializer: __D) -> _serde::__private230::Result<Self, <__D as >::Error>`
 - **WriteInto**
   - `fn write_into<B>(self: &Self, writer: & mut encase::private::Writer<B>)`
+- **EuclideanDistance**
+  - `fn distance_squared(self: &Self, other: &Self) -> f32`
 - **Reflect**
   - `fn into_any(self: bevy_reflect::__macro_exports::alloc_utils::Box<Self>) -> bevy_reflect::__macro_exports::alloc_utils::Box<dyn ::core::any::Any>`
   - `fn as_any(self: &Self) -> &dyn ::core::any::Any`
@@ -182,10 +160,8 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn mul_assign(self: & mut Self, rhs: f32)`
 - **From**
   - `fn from(value: Hsla) -> Self`
-- **From**
-  - `fn from(value: Color) -> Self`
 - **Serialize**
-  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private229::Result<<__S as >::Ok, <__S as >::Error>`
+  - `fn serialize<__S>(self: &Self, __serializer: __S) -> _serde::__private230::Result<<__S as >::Ok, <__S as >::Error>`
 - **SubAssign**
   - `fn sub_assign(self: & mut Self, rhs: Self)`
 - **AddAssign**
@@ -194,6 +170,30 @@ For example, the [sRGB](crate::Srgba) space is defined by its relationship with 
   - `fn div(self: Self, rhs: f32) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Mul**
+  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
+- **Neg**
+  - `fn neg(self: Self) -> <Self as >::Output`
+- **From**
+  - `fn from(_: Xyza) -> Self`
+- **From**
+  - `fn from(value: Oklcha) -> Self`
+- **From**
+  - `fn from(value: Color) -> Self`
+- **From**
+  - `fn from(value: Okhwba) -> Self`
+- **Sub**
+  - `fn sub(self: Self, rhs: Self) -> <Self as >::Output`
+- **From**
+  - `fn from(value: Okhsla) -> Self`
+- **Add**
+  - `fn add(self: Self, rhs: Self) -> <Self as >::Output`
+- **Mix**
+  - `fn mix(self: &Self, other: &Self, factor: f32) -> Self`
+- **From**
+  - `fn from(value: Lcha) -> Self`
 
 
 

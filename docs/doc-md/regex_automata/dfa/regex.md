@@ -276,9 +276,6 @@ assert_eq!(expected, got);
 
 **Methods:**
 
-- `fn forward(self: &Self) -> &A` - Return the underlying DFA responsible for forward matching.
-- `fn reverse(self: &Self) -> &A` - Return the underlying DFA responsible for reverse matching.
-- `fn pattern_len(self: &Self) -> usize` - Returns the total number of patterns matched by this regex.
 - `fn try_search(self: &Self, input: &Input) -> Result<Option<Match>, MatchError>` - Returns the start and end offset of the leftmost match. If no match
 - `fn builder() -> Builder` - Return a builder for configuring the construction of a `Regex`.
 - `fn new(pattern: &str) -> Result<Regex, BuildError>` - Parse the given regular expression using the default configuration and
@@ -288,6 +285,9 @@ assert_eq!(expected, got);
 - `fn is_match<'h, I>(self: &Self, input: I) -> bool` - Returns true if and only if this regex matches the given haystack.
 - `fn find<'h, I>(self: &Self, input: I) -> Option<Match>` - Returns the start and end offset of the leftmost match. If no match
 - `fn find_iter<'r, 'h, I>(self: &'r Self, input: I) -> FindMatches<'r, 'h, A>` - Returns an iterator over all non-overlapping leftmost matches in the
+- `fn forward(self: &Self) -> &A` - Return the underlying DFA responsible for forward matching.
+- `fn reverse(self: &Self) -> &A` - Return the underlying DFA responsible for reverse matching.
+- `fn pattern_len(self: &Self) -> usize` - Returns the total number of patterns matched by this regex.
 
 **Trait Implementations:**
 

@@ -72,24 +72,12 @@ Fast iteration of the outgoing edges of a node.
 - `fn new() -> Self` - Create an empty `Csr`.
 - `fn with_nodes(n: usize) -> Self` - Create a new `Csr` with `n` nodes. `N` must implement [`Default`] for the weight of each node.
 
-**Traits:** GraphBase, NodeCompactIndexable, Data, GraphProp
+**Traits:** NodeCompactIndexable, Data, GraphProp, GraphBase
 
 **Trait Implementations:**
 
-- **NodeCount**
-  - `fn node_count(self: &Self) -> usize`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **Index**
-  - `fn index(self: &Self, ix: NodeIndex<Ix>) -> &N`
-- **IndexMut**
-  - `fn index_mut(self: & mut Self, ix: NodeIndex<Ix>) -> & mut N`
-- **FromGraph6**
-  - `fn from_graph6_string(graph6_string: String) -> Self`
-- **ToGraph6**
-  - `fn graph6_string(self: &Self) -> String`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Default**
+  - `fn default() -> Self`
 - **Visitable**
   - `fn visit_map(self: &Self) -> FixedBitSet`
   - `fn reset_map(self: &Self, map: & mut <Self as >::Map)`
@@ -97,10 +85,22 @@ Fast iteration of the outgoing edges of a node.
   - `fn node_bound(self: &Self) -> usize`
   - `fn to_index(self: &Self, a: <Self as >::NodeId) -> usize`
   - `fn from_index(self: &Self, ix: usize) -> <Self as >::NodeId`
-- **Default**
-  - `fn default() -> Self`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **EdgeCount**
   - `fn edge_count(self: &Self) -> usize`
+- **Index**
+  - `fn index(self: &Self, ix: NodeIndex<Ix>) -> &N`
+- **IndexMut**
+  - `fn index_mut(self: & mut Self, ix: NodeIndex<Ix>) -> & mut N`
+- **NodeCount**
+  - `fn node_count(self: &Self) -> usize`
+- **FromGraph6**
+  - `fn from_graph6_string(graph6_string: String) -> Self`
+- **ToGraph6**
+  - `fn graph6_string(self: &Self) -> String`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -113,18 +113,18 @@ The error type for fallible operations with `Csr`.
 **Variants:**
 - `IndicesOutBounds(usize, usize)` - Both vertex indexes go outside the graph.
 
-**Traits:** Copy, Error, Eq
+**Traits:** Error, Eq, Copy
 
 **Trait Implementations:**
 
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Display**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -156,13 +156,13 @@ Csr edge index type, a plain integer.
 
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **EdgeRef**
   - `fn source(self: &Self) -> <Self as >::NodeId`
   - `fn target(self: &Self) -> <Self as >::NodeId`
   - `fn weight(self: &Self) -> &E`
   - `fn id(self: &Self) -> <Self as >::EdgeId`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -199,13 +199,13 @@ Csr edge index type, a plain integer.
 
 **Trait Implementations:**
 
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 
@@ -217,10 +217,10 @@ Csr creation error: edges were not in sorted order.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 
@@ -286,6 +286,8 @@ Iterator over all nodes of a graph.
 
 **Trait Implementations:**
 
+- **Debug**
+  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Iterator**
   - `fn next(self: & mut Self) -> Option<<Self as >::Item>`
   - `fn size_hint(self: &Self) -> (usize, Option<usize>)`
@@ -293,8 +295,6 @@ Iterator over all nodes of a graph.
   - `fn clone(self: &Self) -> Self`
 - **DoubleEndedIterator**
   - `fn next_back(self: & mut Self) -> Option<<Self as >::Item>`
-- **Debug**
-  - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 
 
 

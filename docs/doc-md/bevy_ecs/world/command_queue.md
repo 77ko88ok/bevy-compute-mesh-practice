@@ -25,7 +25,7 @@ Densely and efficiently stores a queue of heterogenous types implementing [`Comm
 - `fn is_empty(self: &Self) -> bool` - Returns false if there are any commands in the queue
 - `fn silence_drop_warning(self: & mut Self)` - Silences drop warning if commands are unapplied.
 
-**Traits:** Send, Sync
+**Traits:** Sync, Send
 
 **Trait Implementations:**
 

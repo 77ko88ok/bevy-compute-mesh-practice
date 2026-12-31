@@ -58,14 +58,6 @@ if needed.
 
 **Trait Implementations:**
 
-- **PartialOrd**
-  - `fn partial_cmp(self: &Self, rhs: &Self) -> Option<cmp::Ordering>`
-  - `fn lt(self: &Self, rhs: &Self) -> bool`
-  - `fn le(self: &Self, rhs: &Self) -> bool`
-  - `fn gt(self: &Self, rhs: &Self) -> bool`
-  - `fn ge(self: &Self, rhs: &Self) -> bool`
-- **Hash**
-  - `fn hash<H>(self: &Self, h: & mut H)`
 - **TryFrom**
   - `fn try_from(f: &'a str) -> Result<Self, <Self as >::Error>`
 - **PartialEq**
@@ -108,6 +100,14 @@ if needed.
   - `fn borrow(self: &Self) -> &str`
 - **TryFrom**
   - `fn try_from(f: fmt::Arguments<'a>) -> Result<Self, <Self as >::Error>`
+- **PartialOrd**
+  - `fn partial_cmp(self: &Self, rhs: &Self) -> Option<cmp::Ordering>`
+  - `fn lt(self: &Self, rhs: &Self) -> bool`
+  - `fn le(self: &Self, rhs: &Self) -> bool`
+  - `fn gt(self: &Self, rhs: &Self) -> bool`
+  - `fn ge(self: &Self, rhs: &Self) -> bool`
+- **Hash**
+  - `fn hash<H>(self: &Self, h: & mut H)`
 
 
 

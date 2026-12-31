@@ -34,12 +34,12 @@ to update all of the messages.
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
+- **Default**
+  - `fn default() -> Self`
 
 
 
@@ -54,18 +54,18 @@ Controls whether or not the messages in an [`MessageRegistry`] should be updated
 - `Waiting` - We need to wait until at least one pass of the fixed update schedules to update the messages.
 - `Ready` - At least one pass of the fixed update schedules has occurred, and the messages are ready to be updated.
 
-**Traits:** Eq, Copy
+**Traits:** Copy, Eq
 
 **Trait Implementations:**
 
-- **Default**
-  - `fn default() -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
+- **Default**
+  - `fn default() -> Self`
 
 
 

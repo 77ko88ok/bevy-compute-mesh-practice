@@ -74,6 +74,8 @@ A marker component for entities that have a Resource component.
   - `fn type_ident() -> ::core::option::Option<&'static str>`
   - `fn crate_name() -> ::core::option::Option<&'static str>`
   - `fn module_path() -> ::core::option::Option<&'static str>`
+- **FromReflect**
+  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 - **Component**
   - `fn register_required_components(_requiree: bevy_ecs::component::ComponentId, required_components: & mut bevy_ecs::component::RequiredComponentsRegistrator)`
   - `fn on_insert() -> ::core::option::Option<bevy_ecs::lifecycle::ComponentHook>`
@@ -81,8 +83,6 @@ A marker component for entities that have a Resource component.
   - `fn on_despawn() -> ::core::option::Option<bevy_ecs::lifecycle::ComponentHook>`
   - `fn clone_behavior() -> bevy_ecs::component::ComponentCloneBehavior`
   - `fn relationship_accessor() -> ::core::option::Option<bevy_ecs::relationship::ComponentRelationshipAccessor<Self>>`
-- **FromReflect**
-  - `fn from_reflect(reflect: &dyn bevy_reflect::PartialReflect) -> ::core::option::Option<Self>`
 
 
 

@@ -151,11 +151,11 @@ requires something like XQuartz be used).
 - **From**
   - `fn from(value: XcbDisplayHandle) -> Self`
 - **From**
+  - `fn from(handle: DisplayHandle) -> Self`
+- **From**
   - `fn from(value: DrmDisplayHandle) -> Self`
 - **From**
   - `fn from(value: UiKitDisplayHandle) -> Self`
-- **From**
-  - `fn from(handle: DisplayHandle) -> Self`
 - **From**
   - `fn from(value: WaylandDisplayHandle) -> Self`
 - **From**
@@ -164,12 +164,12 @@ requires something like XQuartz be used).
   - `fn from(value: HaikuDisplayHandle) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
-- **From**
-  - `fn from(value: AppKitDisplayHandle) -> Self`
 - **Clone**
   - `fn clone(self: &Self) -> Self`
 - **From**
   - `fn from(value: OrbitalDisplayHandle) -> Self`
+- **From**
+  - `fn from(value: AppKitDisplayHandle) -> Self`
 - **Hash**
   - `fn hash<__H>(self: &Self, state: & mut __H)`
 - **From**

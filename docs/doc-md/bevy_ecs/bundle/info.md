@@ -30,10 +30,14 @@ For a specific [`World`], this stores a unique value identifying a type of a reg
 
 - `fn index(self: Self) -> usize` - Returns the index of the associated [`Bundle`] type.
 
-**Traits:** Copy, Eq
+**Traits:** Eq, Copy
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
+- **PartialEq**
+  - `fn eq(self: &Self, other: &Self) -> bool`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
 - **Hash**
@@ -41,10 +45,6 @@ For a specific [`World`], this stores a unique value identifying a type of a reg
 - **SparseSetIndex**
   - `fn sparse_set_index(self: &Self) -> usize`
   - `fn get_sparse_set_index(value: usize) -> Self`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
-- **PartialEq**
-  - `fn eq(self: &Self, other: &Self) -> bool`
 
 
 
@@ -104,10 +104,10 @@ What to do on insertion if a component already exists.
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

@@ -80,12 +80,12 @@ This `struct` is created from the [`get_index_entry`][crate::IndexMap::get_index
 
 **Trait Implementations:**
 
+- **From**
+  - `fn from(other: OccupiedEntry<'a, K, V>) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **MutableEntryKey**
   - `fn key_mut(self: & mut Self) -> & mut <Self as >::Key`
-- **From**
-  - `fn from(other: OccupiedEntry<'a, K, V>) -> Self`
 
 
 

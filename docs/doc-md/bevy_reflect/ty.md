@@ -77,14 +77,14 @@ assert_eq!(
 
 **Trait Implementations:**
 
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 - **Hash**
   - `fn hash<H>(self: &Self, state: & mut H)`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut Formatter) -> core::fmt::Result`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 
 
 

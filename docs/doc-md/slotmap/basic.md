@@ -57,7 +57,7 @@ provided by the [`IntoIterator`] trait.
 - K
 - V
 
-**Traits:** ExactSizeIterator, FusedIterator
+**Traits:** FusedIterator, ExactSizeIterator
 
 **Trait Implementations:**
 

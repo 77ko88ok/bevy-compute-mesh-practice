@@ -203,8 +203,6 @@ configured using the builder.
 
 **Trait Implementations:**
 
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **Default**
   - `fn default() -> Self`
 - **Layer**
@@ -232,6 +230,8 @@ configured using the builder.
   - `fn on_close(self: &Self, id: span::Id, ctx: Context<S>)`
 - **FromStr**
   - `fn from_str(spec: &str) -> Result<Self, <Self as >::Err>`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 
@@ -244,16 +244,16 @@ environment variable.
 
 **Trait Implementations:**
 
+- **Error**
+  - `fn source(self: &Self) -> Option<&dyn Error>`
+- **Display**
+  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 - **From**
   - `fn from(p: crate::filter::directive::ParseError) -> Self`
 - **From**
   - `fn from(v: env::VarError) -> Self`
 - **Debug**
   - `fn fmt(self: &Self, f: & mut $crate::fmt::Formatter) -> $crate::fmt::Result`
-- **Error**
-  - `fn source(self: &Self) -> Option<&dyn Error>`
-- **Display**
-  - `fn fmt(self: &Self, f: & mut fmt::Formatter) -> fmt::Result`
 
 
 

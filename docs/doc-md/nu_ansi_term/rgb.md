@@ -33,16 +33,6 @@
 
 **Trait Implementations:**
 
-- **From**
-  - `fn from((r, g, b): (u8, u8, u8)) -> Self`
-- **Sub**
-  - `fn sub(self: Self, rhs: Rgb) -> <Self as >::Output`
-- **Add**
-  - `fn add(self: Self, rhs: &Rgb) -> <Self as >::Output`
-- **Mul**
-  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
-- **Neg**
-  - `fn neg(self: Self) -> <Self as >::Output`
 - **PartialEq**
   - `fn eq(self: &Self, other: &Self) -> bool`
 - **Sub**
@@ -59,6 +49,16 @@
   - `fn add(self: Self, rhs: Rgb) -> <Self as >::Output`
 - **From**
   - `fn from((r, g, b): (f32, f32, f32)) -> Self`
+- **From**
+  - `fn from((r, g, b): (u8, u8, u8)) -> Self`
+- **Sub**
+  - `fn sub(self: Self, rhs: Rgb) -> <Self as >::Output`
+- **Add**
+  - `fn add(self: Self, rhs: &Rgb) -> <Self as >::Output`
+- **Mul**
+  - `fn mul(self: Self, rhs: f32) -> <Self as >::Output`
+- **Neg**
+  - `fn neg(self: Self) -> <Self as >::Output`
 
 
 

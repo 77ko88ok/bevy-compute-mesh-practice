@@ -83,6 +83,8 @@ A [`System`] that takes the output of `S` and transforms it by applying `Func` t
 
 **Trait Implementations:**
 
+- **Clone**
+  - `fn clone(self: &Self) -> Self`
 - **System**
   - `fn name(self: &Self) -> DebugName`
   - `fn flags(self: &Self) -> super::SystemStateFlags`
@@ -94,8 +96,6 @@ A [`System`] that takes the output of `S` and transforms it by applying `Func` t
   - `fn default_system_sets(self: &Self) -> Vec<InternedSystemSet>`
   - `fn get_last_run(self: &Self) -> crate::change_detection::Tick`
   - `fn set_last_run(self: & mut Self, last_run: crate::change_detection::Tick)`
-- **Clone**
-  - `fn clone(self: &Self) -> Self`
 
 
 

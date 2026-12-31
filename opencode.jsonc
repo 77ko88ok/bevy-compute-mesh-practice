@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "share": "disabled",
+
+  "permissions": [
+    // 既定は拒否（先に書く）
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "deny" },    
+    // opencode.jsonの編集権限を削除
+    { "action": "edit", "resource": "*opencode.json",  "effect": "deny" },
+    { "action": "edit", "resource": "*opencode.jsonc", "effect": "deny" },
+
+    // ツールでアクセスさせたい外部ディレクトリ（後に書く）
+    { "action": "external_directory", "resource": "~/.cargo/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.rustup/*", "effect": "allow" },
+    // 外部ディレクトリの編集権限は削除
+    { "action": "edit", "resource": "~/.cargo/*", "effect": "deny" },
+    { "action": "edit", "resource": "~/.rustup/*", "effect": "deny" },
+
+    // 実行OKのshell
+    { "action": "shell", "resource": "cargo check", "effect": "allow" },
+
+    // websearch
+    { "action": "websearch","resource": "*", "effect": "allow"},
+  ],
+
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 16000 },
+  },
+
+  "providers": {},
+
+  "mcp": {},
+
+  "plugins": []
+}
