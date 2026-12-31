@@ -7,7 +7,7 @@ edition = "2024"
 bevy = {version = "0.20" , default-features = false, features = ["3d", "ui"]} #, "bevy_remote"]} #, "dynamic_linking"]}
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-bevy_mod_debugdump = "0.17.0"
+bevy_mod_debugdump = { path = "../bevy_mod_debugdump_arranged" }
 
 [profile.dev]
 opt-level = 1

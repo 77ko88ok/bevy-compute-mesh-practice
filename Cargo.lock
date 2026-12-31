@@ -1321,12 +1321,11 @@ checksum = "bff34eb29ff4b8a8688bc7299f14fb6b597461ca80fec03ed7d22939ab33e48f"
 [[package]]
 name = "bevy_mod_debugdump"
 version = "0.17.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4478e56a0fc891dfda59ca90ca8e439e7cfc0daed3bfc4b30d3a0f5a8e72d0e"
 dependencies = [
  "bevy_app",
  "bevy_color",
  "bevy_ecs",
+ "bevy_extract",
  "bevy_log",
  "bevy_platform",
  "bevy_utils",

@@ -21,6 +21,9 @@
     // 実行OKのshell
     { "action": "shell", "resource": "cargo check", "effect": "allow" },
 
+    // 本プロジェクトのみ
+    { "action": "external_directory", "resource": "../bevy_mod_debugdump_arranged/*", "effect": "allow"},
+
     // websearch
     { "action": "websearch","resource": "*", "effect": "allow"},
   ],

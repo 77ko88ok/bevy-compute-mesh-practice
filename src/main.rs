@@ -86,10 +86,17 @@ fn main() {
     .add_systems(Startup, setup);
 
     
-    //bevy_mod_debugdump .. in progress
-    //schedule_graph_dot(app: &mut app, Update);
-    //app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
-    //bevy_mod_debugdump::print_schedule_graph(&mut app, RenderGraph);
+    //bevy_mod_debugdump
+    // 例: cargo run -- dump-schedule RenderGraph -o render_graph.dot
+    //     cargo run -- dump-schedule Core3d -o core3d.dot
+    //     cargo run -- dump-schedule renderapp::Core3d -o core3d.dot
+    app.add_plugins(bevy_mod_debugdump::CommandLineArgs);
+    //let dot = bevy_mod_debugdump::schedule_graph_dot_sub_app(
+    //    &mut app,
+    //    bevy::render::RenderApp,
+    //    bevy::render::RenderGraph,
+    //    &bevy_mod_debugdump::schedule_graph::Settings::default(),
+    //);
 
 
     // bevy_debug_view
